@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HustleXP: your to-do list, handled</title>
+<meta name="description" content="Describe what needs doing. Review a local business’s quote before choosing and paying. Serving the Eastside: Redmond, Bellevue, Kirkland, Sammamish and Issaquah.">
+<link rel="preload" href="../../../assets/fonts/manrope-variable.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/archivo-condensed-75.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="video/hero-tv.webp" as="image" fetchpriority="high">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+@font-face {
+  font-family: "Manrope";
+  src: url(../../../assets/fonts/manrope-variable.ttf) format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+/* Display face (round G, founder's pick from type-options.webp): Archivo at 75% width, SIL OFL 1.1, local file
+   (the variable font pinned to wdth 75, wght 700-800 with fontTools: 24 KB). H1, section heads and the wordmark only. */
+@font-face {
+  font-family: "Archivo Condensed";
+  src: url(fonts/archivo-condensed-75.woff2) format("woff2");
+  font-weight: 700 800;
+  font-display: swap;
+}
+/* Round H: round G with the founder's six calls on it (7/10): no header orb, no visible video controls, Nextdoor
+   recommendations, the hero clip recomposed, How it works plays once on view, no dissolving loops. */
+:root {
+  --canvas: #07060b;
+  --inset: #0d0b14;
+  --card: #15121b;
+  --raised: #1e1a28;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --track: rgba(255, 255, 255, 0.14);
+  --ink: #f5f4f2;
+  --ink-muted: #d1ccd5;
+  --ink-dim: #b5afbd;
+  --ink-quiet: #8f899a;
+  --violet: #7b1afb;
+  --violet-press: #6610e0;
+  --violet-ink: #4a0fa8;
+  --on-violet-soft: #f1eaff;
+  --lit: #b69cff;
+  --lit-tint: rgba(182, 156, 255, 0.14);
+  --lift: 0 24px 48px -12px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.35);
+  --display: "Archivo Condensed", "Manrope", system-ui, sans-serif;
+  /* four radii */
+  --r-ctl: 10px;
+  --r-card: 20px;
+  --r-panel: 28px;
+  --r-pill: 999px;
+  /* seven sizes */
+  --fs-display: 88px;
+  --fs-head: 48px;
+  --fs-total: 32px;
+  --fs-title: 20px;
+  --fs-body: 16px;
+  --fs-ui: 14px;
+  --fs-label: 12px;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --fast: 120ms;
+  --base: 200ms;
+  --slow: 320ms;
+  --wrap: 1344px;
+  --gut: 48px;
+  --sec: 120px;
+  --head-gap: 40px;
+  --hang: 24px;   /* the one overlap: every surface that crosses an edge crosses it by 24 */
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--canvas); color: var(--ink); -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+body { margin: 0; background: var(--canvas); font-family: "Manrope", system-ui, sans-serif; font-size: var(--fs-body); line-height: 1.55; font-weight: 500; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, p, ol, ul, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+h1, h2, h3, h4 { font-weight: 600; }
+ol, ul { list-style: none; }
+img { display: block; max-width: 100%; }
+button, textarea, input { font: inherit; color: inherit; }
+a { color: var(--lit); }
+:focus-visible { outline: 2px solid var(--lit); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+html:not(.js) .needs-js { display: none !important; }
+main { overflow-x: clip; }
+.wrap { max-width: calc(var(--wrap) + 2 * var(--gut)); margin: 0 auto; padding: 0 var(--gut); }
+.skip { position: absolute; left: 16px; top: -100px; z-index: 50; padding: 12px 16px; border-radius: var(--r-pill); background: var(--ink); color: var(--canvas); font-weight: 600; text-decoration: none; }
+.skip:focus { top: 12px; }
+p, li, dd, figcaption { text-wrap: pretty; }
+
+/* ================= shared components (one of each) ================= */
+/* section head: one grammar (a short sentence with a period), one line where it fits */
+.sec { padding-top: var(--sec); }
+.sec-h { font-family: var(--display); font-size: var(--fs-head); line-height: 1.02; font-weight: 800; letter-spacing: 0; word-spacing: 0.04em; color: var(--ink); text-wrap: balance; }
+.title { font-size: var(--fs-title); line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; }
+.label { font-size: var(--fs-label); line-height: 1.4; font-weight: 600; color: var(--ink-dim); }
+
+/* primary button: violet pill, 48. One working violet button per screen. */
+.btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border: 1px solid transparent; border-radius: var(--r-pill); background: var(--violet); color: #ffffff; font-size: var(--fs-body); font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--base) var(--ease); } /* avoid-ai-design-ignore: C2 (the one flat violet action per screen: the mark's middle face, white 6.2:1) */
+.btn-primary:hover { background: var(--violet-press); } /* avoid-ai-design-ignore: C2 (pressed state of the mark-violet primary) */
+.on-violet .btn-primary { background: #ffffff; color: var(--violet-ink); }
+.on-violet .btn-primary:hover { background: var(--on-violet-soft); }
+/* secondary button: outline pill, 44 */
+.btn-sec { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: var(--r-pill); background: transparent; color: var(--ink); font-size: var(--fs-ui); font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer; transition: border-color var(--fast) var(--ease), background-color var(--fast) var(--ease); }
+.btn-sec:hover { border-color: rgba(255, 255, 255, 0.36); }
+.btn-sec[aria-pressed="true"] { border-color: var(--lit); background: var(--lit-tint); } /* avoid-ai-design-ignore: C2 (lit = selected, the mark's lit edge; system.md) */
+/* chip: 24 pill, neutral or lit */
+.chip { flex: none; display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: var(--r-pill); font-size: var(--fs-label); font-weight: 600; line-height: 1; color: var(--ink-dim); white-space: nowrap; }
+.chip-lit { border-color: transparent; background: var(--lit-tint); color: var(--lit); }
+/* check: 20 circle; pending = ring + dot */
+.check { position: relative; flex: none; width: 20px; height: 20px; display: grid; place-items: center; border-radius: var(--r-ctl); background: var(--lit-tint); color: var(--lit); transition: background-color var(--base) var(--ease), box-shadow var(--base) var(--ease); }
+.check svg { width: 12px; height: 12px; transition: opacity var(--base) var(--ease), transform var(--base) var(--ease); }
+.check.is-pending { background: transparent; box-shadow: inset 0 0 0 1px var(--line-strong); }
+.check.is-pending svg { opacity: 0; transform: scale(0.6); }
+.check.is-pending::after { content: ""; position: absolute; width: 6px; height: 6px; border-radius: var(--r-pill); background: var(--ink-dim); animation: hx-pulse 1s var(--ease) infinite; }
+@keyframes hx-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+/* lifecycle: the page's one progress model, four named steps (Describe, Quote, Approve, Done) */
+.life { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
+.life li { padding-top: 10px; position: relative; font-size: var(--fs-label); line-height: 1.3; font-weight: 600; color: var(--ink-dim); transition: color var(--slow) var(--ease); }
+.life li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; border-radius: var(--r-pill); background: var(--track); transition: background-color var(--slow) var(--ease); }
+.life li.done::before { background: var(--violet); }
+.life li.now { color: var(--ink); }
+.life li.now::before { background: var(--lit); }
+/* in-flow card */
+.card { border: 1px solid var(--line); border-radius: var(--r-card); background: var(--card); }
+/* product surface (floating card): the raised step, the strong hairline, the one elevation */
+.surface { border: 1px solid var(--line-strong); border-radius: var(--r-card); background: var(--raised); box-shadow: var(--lift); color: var(--ink); } /* avoid-ai-design-ignore: K2 (North Star rule 2: product surfaces floating over photos and fields carry the one elevation token) */
+/* photo frame */
+.frame { position: relative; overflow: hidden; border-radius: var(--r-card); background: var(--card); }
+.frame::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--line-strong); pointer-events: none; }
+.frame img { width: 100%; height: 100%; object-fit: cover; }
+/* live video: a muted loop that fills its frame (no layout shift: the frame has the size, the video covers it) */
+.vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--card); }
+.vid.is-next { opacity: 0; transition: opacity var(--slow) var(--ease); }
+.vid.is-next.is-on { opacity: 1; }
+/* the pause control (round H): never seen at rest or on hover; it appears only when it has keyboard focus, so the
+   videos always play for everyone and keyboard users can still stop them (reduced motion shows the poster only) */
+.vctl { position: absolute; z-index: 2; top: 12px; right: 12px; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: var(--r-pill); background: rgba(7, 6, 11, 0.66); color: #ffffff; cursor: pointer; transition: background-color var(--fast) var(--ease); }
+.vctl:not(:focus-visible) { opacity: 0; pointer-events: none; }
+.reduce-video .vctl { display: none; }
+
+/* proof chip: a real product state floating over a photo (raised, one elevation) */
+.proof { position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 8px 18px 8px 8px; border: 1px solid var(--line-strong); border-radius: var(--r-pill); background: var(--raised); box-shadow: var(--lift); white-space: nowrap; } /* avoid-ai-design-ignore: K2 (the proof chip is a product surface over a photo: the one elevation) */
+.proof .p-ic { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: var(--r-pill); background: var(--lit-tint); color: var(--lit); }
+.proof .p-ic svg { width: 18px; height: 18px; }
+.proof > span:last-child { display: grid; }
+.proof b { font-size: var(--fs-ui); line-height: 1.3; font-weight: 600; color: var(--ink); }
+.proof small { font-size: var(--fs-label); line-height: 1.35; font-weight: 500; color: var(--ink-dim); }
+
+/* ================= the product's orb: HustleXP's identity in the chat =================
+   Copied exactly from the product (wt-states src/index.css .hx-orb, IntakeOrb.tsx). It is product UI and the founder
+   asked for it, so its own lit gradient, rim light and sheen are a justified exception to the no-gradient/no-glow rule. */
+.hx-orb {
+  --hx-orb-size: 22px;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--hx-orb-size);
+  height: var(--hx-orb-size);
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 26%, #ddd2ff 0%, #a78bfa 24%, #7c3aed 58%, #3b1687 100%); /* avoid-ai-design-ignore: C1 (the product's orb, IntakeOrb.tsx: its own lit sphere, kept exactly; founder request, brief G item 4) */
+  box-shadow:
+    0 0 0 1px rgba(196, 181, 253, 0.16),
+    0 0 10px -3px rgba(139, 92, 246, 0.8),
+    inset 0 -3px 6px rgba(20, 8, 48, 0.55); /* the product's orb rim light, verbatim */
+  animation: hx-orb-breathe 2.6s ease-in-out infinite;
+}
+.hx-orb__sheen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.hx-orb__sheen::before {
+  content: '';
+  position: absolute;
+  inset: -45%;
+  background: conic-gradient(from 0deg, transparent 0 60%, rgba(255, 255, 255, 0.36) 78%, transparent 94%); /* the product's orb sheen, verbatim */
+  mix-blend-mode: screen;
+  animation: hx-orb-spin 3.2s linear infinite;
+}
+.hx-orb__eyes {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--hx-orb-size) * 0.17);
+  animation: hx-orb-read 3.6s ease-in-out infinite;
+}
+.hx-orb__eye {
+  width: calc(var(--hx-orb-size) * 0.12);
+  height: calc(var(--hx-orb-size) * 0.3);
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.6); /* the product's orb eyes, verbatim */
+  animation: hx-orb-blink 4.2s ease-in-out infinite;
+}
+@keyframes hx-orb-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@keyframes hx-orb-spin { to { transform: rotate(360deg); } }
+@keyframes hx-orb-read { 0%, 8%, 92%, 100% { transform: translateX(-9%); } 42%, 58% { transform: translateX(9%); } }
+@keyframes hx-orb-blink { 0%, 44%, 50%, 100% { transform: scaleY(1); } 47% { transform: scaleY(0.12); } }
+/* page rules around it (round H): the orb appears only inside the conversation, beside the thinking row while HustleXP
+   works on a message; no orb in the chat header. Every orb holds still while the example is paused or off screen. */
+.is-paused .hx-orb, .is-paused .hx-orb *, .is-paused .hx-orb *::before { animation-play-state: paused; }
+
+/* ================= product UI at app scale (hero, How it works, the business card) ================= */
+.ui-title { font-size: var(--fs-body); line-height: 1.35; font-weight: 600; letter-spacing: -0.005em; }
+.bubble { max-width: 86%; padding: 8px 12px; border-radius: var(--r-card) var(--r-card) var(--r-ctl) var(--r-card); background: var(--violet); font-size: var(--fs-ui); line-height: 1.45; color: #ffffff; overflow-wrap: anywhere; text-wrap: balance; }
+.say { font-size: var(--fs-ui); line-height: 1.5; color: var(--ink); max-width: 34ch; text-wrap: balance; }
+/* business identity: monogram, name, true meta line */
+.q-head { display: flex; align-items: center; gap: 12px; }
+.mono { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: var(--r-ctl); background: var(--lit-tint); color: var(--lit); font-size: var(--fs-ui); font-weight: 600; letter-spacing: 0.02em; }
+.q-id { min-width: 0; }
+.q-name { font-size: var(--fs-ui); line-height: 1.35; font-weight: 600; color: var(--ink); }
+.q-meta span + span::before { content: "\00B7"; margin: 0 6px; }
+.q-meta { font-size: var(--fs-label); line-height: 1.4; font-weight: 500; color: var(--ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.q-scope { margin-top: 12px; font-size: var(--fs-ui); line-height: 1.45; color: var(--ink-muted); }
+.q-label { margin-top: 14px; }
+.q-amount { margin-top: 2px; font-size: var(--fs-total); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: lining-nums proportional-nums; }
+.rows { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); display: grid; gap: 4px; font-size: var(--fs-ui); line-height: 1.45; }
+.rows > div { display: flex; justify-content: space-between; gap: 12px; color: var(--ink-muted); }
+.rows dd { color: var(--ink); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.q-act { margin-top: 14px; }
+/* the in-illustration action: an outline control, never a violet primary */
+.q-btn { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 44px; border: 1px solid var(--line-strong); border-radius: var(--r-pill); font-size: var(--fs-ui); font-weight: 600; color: var(--ink); overflow: hidden; transition: border-color var(--base) var(--ease), background-color var(--base) var(--ease), transform var(--fast) var(--ease); }
+.q-btn .q-sel { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; opacity: 0; transition: opacity var(--base) var(--ease); }
+.q-btn .q-choose { transition: opacity var(--base) var(--ease); }
+.q-btn .q-sel .check { background: var(--lit); color: var(--canvas); } /* avoid-ai-design-ignore: C2 (lit = selected: the chosen quote's check, the mark's lit edge) */
+.q-next { margin-left: 4px; font-size: var(--fs-label); font-weight: 500; color: var(--ink-dim); }
+.q-btn.is-chosen { border-color: var(--lit); background: var(--lit-tint); } /* avoid-ai-design-ignore: C2 (lit = selected, the chosen quote) */
+.q-btn.is-chosen .q-choose { opacity: 0; }
+.q-btn.is-chosen .q-sel { opacity: 1; }
+.q-btn.is-pressed { transform: scale(0.98); }
+.facts { display: grid; gap: 4px; font-size: var(--fs-ui); line-height: 1.45; }
+.facts > div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; }
+.facts dt { color: var(--ink-dim); }
+.facts dd { color: var(--ink); }
+
+/* ================= nav ================= */
+.nav { position: sticky; top: 0; z-index: 20; height: 72px; background: var(--canvas); transition: box-shadow var(--base) var(--ease); }
+.nav.is-stuck { box-shadow: 0 1px 0 var(--line); }
+.nav-in { height: 100%; display: flex; align-items: center; gap: 24px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: 0.005em; }
+/* the bolt, cropped to its own bounds (glyph 715 x 1179 inside a 1254 canvas) */
+.brand-mark { position: relative; flex: none; width: 17px; height: 28px; overflow: hidden; margin-top: -1px; }
+.brand-mark img { position: absolute; left: -6.5px; top: -1.1px; width: 29.8px; height: 29.8px; max-width: none; }
+.nav-links { display: flex; gap: 4px; margin-left: 16px; }
+.nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--r-pill); color: var(--ink-muted); text-decoration: none; font-size: var(--fs-body); font-weight: 600; transition: color var(--fast) var(--ease); }
+.nav-signin { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--ink-muted); text-decoration: none; font-size: var(--fs-ui); font-weight: 600; transition: color var(--fast) var(--ease); }
+.nav-links a:hover, .nav-signin:hover { color: var(--ink); }
+.nav-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+/* the nav button is always there; it is an outline while the hero's own button is on screen, the violet primary after */
+.nav-cta { min-height: 44px; padding: 0 18px; font-size: var(--fs-ui); }
+.js .nav:not(.show-cta) .nav-cta { background: transparent; border-color: var(--line-strong); color: var(--ink); }
+.js .nav:not(.show-cta) .nav-cta:hover { border-color: rgba(255, 255, 255, 0.36); }
+
+/* ================= hero ================= */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) var(--sw); column-gap: 40px; align-items: start; padding-top: 24px; --sw: 760px; }
+.copy { padding-top: 64px; }
+.copy h1 { font-family: var(--display); font-size: var(--fs-display); line-height: 0.96; font-weight: 800; letter-spacing: -0.004em; word-spacing: 0.05em; color: var(--ink); }
+.lead { margin-top: 24px; font-size: var(--fs-title); line-height: 1.5; font-weight: 500; color: var(--ink-muted); max-width: 25em; text-wrap: balance; }
+.ask { margin-top: 32px; max-width: 520px; min-width: 0; }
+.ask-pill { display: flex; align-items: center; gap: 8px; height: 60px; padding: 6px 6px 6px 22px; border-radius: var(--r-pill); background: var(--ink); }
+.ask-pill:focus-within { outline: 2px solid var(--lit); outline-offset: 3px; }
+.ask-pill input { flex: 1; width: 0; min-width: 0; height: 48px; border: 0; background: none; padding: 0; font-size: var(--fs-body); font-weight: 500; color: var(--canvas); outline: none; }
+.ask-pill input::placeholder { color: #5b5665; }
+.ask-pill .btn-primary { flex: none; }
+.ask-pill .btn-primary:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+.examples { margin-top: 24px; }
+.choices { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+.offer, .area { display: flex; align-items: flex-start; gap: 8px; max-width: 520px; font-size: var(--fs-ui); line-height: 1.5; color: var(--ink-muted); }
+.offer { margin-top: 24px; color: var(--ink); font-weight: 600; }
+.area { margin-top: 8px; }
+.offer span, .area span { text-wrap: balance; }
+.offer svg, .area svg { flex: none; margin-top: 3px; color: var(--lit); }
+.offer .check { margin-top: 1px; }
+/* one real recommendation under the input (round H), quoted word for word from Nextdoor */
+.hero-voice { margin-top: 32px; max-width: 480px; padding-top: 20px; border-top: 1px solid var(--line); }
+.hero-voice blockquote p { font-size: var(--fs-body); line-height: 1.5; font-weight: 500; color: var(--ink); text-wrap: pretty; }
+/* the person: an initial (no photo of a private person), the name as Nextdoor shows it shortened, where it was said */
+.v-mono { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: var(--r-pill); background: var(--lit-tint); color: var(--lit); font-size: var(--fs-ui); font-weight: 700; }
+.v-who { display: grid; min-width: 0; }
+.v-who b { font-size: var(--fs-ui); line-height: 1.35; font-weight: 600; color: var(--ink); }
+.v-who > span { font-size: var(--fs-label); line-height: 1.4; font-weight: 500; color: var(--ink-dim); }
+.hero-voice figcaption, .voice figcaption { display: flex; align-items: center; gap: 12px; }
+.hero-voice figcaption { margin-top: 14px; }
+.hero-voice .v-mono { width: 32px; height: 32px; }
+
+/* ---------- the stage: one violet field; the photo inside it; the chat on its left edge; the quote below the photo.
+   Every overlap is --hang: the chat crosses the field's left edge by 24, the quote overlaps the photo by 24
+   and hangs 24 past the field's right and bottom edges. ---------- */
+.stage { --cw: 336px; --sh: 324px; --ph: 420px; --inset: 24px; --qw: calc(var(--sw) - var(--cw) - var(--hang));
+  position: relative; width: var(--sw); height: calc(var(--ph) + var(--sh)); }
+.field { position: absolute; left: calc(var(--cw) - var(--hang)); right: var(--hang); top: 0; bottom: var(--hang); border-radius: var(--r-panel); background: var(--violet); }
+/* the video fills the field (inset 24 on every side), so the field is never an empty violet area: the quote sheet
+   covers its lower part, and when the sheet is away (the visitor's own words) the whole clip shows */
+.photo { position: absolute; left: var(--cw); right: calc(var(--hang) + var(--inset)); top: var(--inset); bottom: calc(var(--hang) + var(--inset)); }
+.photo { transition: bottom var(--slow) var(--ease); }
+.photo .vid { object-position: var(--vx, 40%) 0%; }
+.photo[data-clip="faucet"] { --vx: 62%; }
+.photo[data-clip="cleaning"] { --vx: 30%; }
+.panel { position: absolute; z-index: 3; left: 0; top: var(--chat-top, 64px); width: var(--cw); height: var(--chat-h, 514px); display: flex; flex-direction: column; overflow: hidden; }
+.stage-note { position: absolute; left: 0; width: var(--cw); top: calc(var(--chat-top, 64px) + var(--chat-h, 514px) + 2px); display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: var(--fs-label); line-height: 1.4; color: var(--ink-dim); }
+/* the example's one control (round H): a small text button under the chat, not an icon in its header.
+   "Pause example" while the script plays (WCAG 2.2.2), "Replay example" once it has finished. */
+.ex-ctl { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--ink); font-size: var(--fs-label); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.32); text-underline-offset: 3px; cursor: pointer; transition: text-decoration-color var(--fast) var(--ease); }
+.ex-ctl:hover { text-decoration-color: currentColor; }
+.panel-head { flex: none; display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 16px; }
+.panel-title { font-size: var(--fs-body); font-weight: 600; }
+.panel > .life { flex: none; padding: 0 16px 12px; border-bottom: 1px solid var(--line); }
+.scroll { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; background: var(--inset); }
+.scroll::-webkit-scrollbar { display: none; }
+/* a soft top edge: messages scroll under a fade, never a hard cut */
+.scroll { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20px); mask-image: linear-gradient(to bottom, transparent 0, #000 20px); }
+.log { display: flex; flex-direction: column; gap: 12px; padding: 16px 14px 18px; }
+.log > li[data-role="customer"] { display: flex; justify-content: flex-end; }
+.js .stage:not([data-live]) .log > li:not(:first-child) { display: none; }
+.thinking { display: flex; align-items: center; gap: 10px; min-height: 28px; padding-left: 4px; font-size: var(--fs-ui); line-height: 24px; color: var(--ink-muted); }
+.thinking .hx-orb { --hx-orb-size: 24px; }
+.is-paused .check.is-pending::after { animation-play-state: paused; }
+/* the request, once understood: one compact row in the chat (no border: one depth less) */
+.ready { margin-top: 8px; display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 10px; padding: 10px 12px; border-radius: var(--r-ctl); background: var(--card); }
+.ready .ui-title { font-size: var(--fs-ui); }
+.ready p:last-child { grid-column: 2; font-size: var(--fs-label); line-height: 1.5; color: var(--ink-dim); }
+.m-only { display: none; }
+.compose { flex: none; padding: 10px 12px 8px; border-top: 1px solid var(--line); }
+.composer { display: flex; align-items: center; gap: 8px; padding: 0 0 0 16px; border: 1px solid var(--line-strong); border-radius: var(--r-pill); background: var(--inset); }
+.composer:focus-within { outline: 2px solid var(--lit); outline-offset: 2px; }
+.composer textarea { flex: 1; min-width: 0; height: 44px; max-height: 88px; resize: none; border: 0; background: none; padding: 11px 0; font-size: var(--fs-ui); line-height: 22px; color: var(--ink); outline: none; overflow-y: auto; }
+.composer textarea::placeholder { color: var(--ink-dim); }
+.composer textarea:placeholder-shown { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.send { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: var(--r-pill); background: var(--track); color: var(--ink); cursor: pointer; transition: background-color var(--base) var(--ease), transform var(--fast) var(--ease); }
+.send:disabled { color: var(--ink-dim); cursor: default; }
+.send.is-pressed { transform: scale(0.94); }
+.compose-note { margin-top: 6px; font-size: var(--fs-label); line-height: 1.4; color: var(--ink-dim); text-align: center; }
+
+/* ---------- the sheet: fixed height from the first frame; content crossfades inside it, the box never moves ---------- */
+.sheet { position: absolute; z-index: 4; right: 0; width: var(--qw); bottom: 0; height: var(--sh); overflow: hidden; transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease); }
+.js .stage:not([data-live]) .sheet, .stage.sheet-off .sheet { opacity: 0; transform: translateY(8px); }
+.sheet-layer { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 20px; transition: opacity var(--base) var(--ease); }
+.sheet-layer.is-out { opacity: 0; pointer-events: none; }
+.sheet-layer.is-in { animation: hx-in var(--slow) var(--ease) both; }
+@keyframes hx-in { from { opacity: 0; } to { opacity: 1; } }
+.sh-title { margin-top: 2px; font-size: var(--fs-body); line-height: 1.35; font-weight: 600; transition: opacity var(--fast) var(--ease); }
+.sh-rows { margin-top: 14px; padding-top: 4px; border-top: 1px solid var(--line); display: grid; }
+.sh-rows > div { display: grid; grid-template-columns: 20px 84px minmax(0, 1fr); column-gap: 10px; align-items: center; min-height: 38px; border-bottom: 1px solid var(--line); font-size: var(--fs-ui); line-height: 1.4; }
+.sh-rows dt { color: var(--ink-dim); }
+.sh-rows dd { color: var(--ink); font-weight: 600; transition: opacity var(--fast) var(--ease); }
+.sh-rows .is-pending + dt + dd { color: var(--ink-dim); font-weight: 500; }
+.sh-foot { margin-top: auto; font-size: var(--fs-label); line-height: 1.5; color: var(--ink-dim); }
+.sh-req { margin-top: 14px; }
+.beats-label { margin-top: 16px; }
+.beats { margin-top: 10px; display: grid; gap: 12px; }
+.beats li { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 10px; align-items: start; font-size: var(--fs-ui); line-height: 1.45; font-weight: 500; color: var(--ink-muted); }
+.enter { animation: hx-rise var(--base) var(--ease) both; }
+@keyframes hx-rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* ================= trust: a warm photo split with three proof chips, on the card ladder ================= */
+.trust { padding-top: 40px; }
+.trust-in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); padding: 8px; }
+.trust-photo { min-height: 500px; }
+.trust-photo img { position: absolute; inset: 0; object-position: 52% 45%; }
+.proofs { position: absolute; inset: 0; }
+.proof.p1 { left: 24px; top: 24px; }
+.proof.p2 { right: 24px; top: 41%; }
+.proof.p3 { left: 24px; bottom: 24px; }
+.trust-copy { padding: 48px 48px 40px 56px; display: flex; flex-direction: column; justify-content: center; }
+.trust-copy .sec-h { max-width: 7.4em; }
+.promises { margin-top: 32px; display: grid; }
+.promises li { padding: 16px 0; border-top: 1px solid var(--line); }
+.promises li:last-child { border-bottom: 1px solid var(--line); }
+.promises p { margin-top: 4px; color: var(--ink-muted); max-width: 40ch; text-wrap: balance; }
+/* neighbor recommendations (round H): three real recommendations from HustleXP's Nextdoor page, word for word.
+   One long recommendation set like a letter; one neighbor's two posts as a short thread (he came back). */
+.voices { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; padding: 8px 40px 40px; }
+.voices-head { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; margin-top: 32px; padding: 32px 0 8px; border-top: 1px solid var(--line); }
+.voices-head .title { font-size: 24px; line-height: 1.25; }
+.voices-head p { font-size: var(--fs-ui); line-height: 1.5; color: var(--ink-dim); }
+.voice { display: flex; flex-direction: column; padding: 32px; border: 1px solid var(--line-strong); border-radius: var(--r-card); background: var(--raised); }
+.voice blockquote p { line-height: 1.6; font-weight: 500; color: var(--ink); text-wrap: pretty; }
+.voice blockquote p { font-size: 18px; }
+.v-lead blockquote p { max-width: 62ch; }
+/* the tags the recommender picked on Nextdoor, as Nextdoor shows them (text only: no stars, no rating) */
+.v-tags { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 6px; }
+.v-tags li { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--r-pill); font-size: var(--fs-label); font-weight: 600; color: var(--ink-muted); }
+/* both cards end on the person, on one line across the row */
+.voice figcaption { margin-top: auto; padding-top: 28px; }
+.v-posts { display: grid; }
+.v-posts li { display: grid; gap: 6px; padding: 20px 0; border-top: 1px solid var(--line); }
+.v-posts li:first-child { padding-top: 0; border-top: 0; }
+.v-date { font-size: var(--fs-label); line-height: 1.4; font-weight: 600; color: var(--ink-dim); }
+
+/* ================= services: compact cards, the whole card is the link, a corner arrow ================= */
+.svc-grid { margin-top: var(--head-gap); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.svc { position: relative; display: block; height: 124px; overflow: hidden; padding: 24px 168px 24px 24px; color: var(--ink); text-decoration: none; transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease); }
+.svc:hover { background: var(--raised); border-color: var(--line-strong); }
+.svc:focus-visible { outline-offset: 3px; }
+.svc h3, .svc-d { position: relative; z-index: 1; }
+.svc-d { margin-top: 4px; font-size: var(--fs-ui); line-height: 1.5; color: var(--ink-dim); }
+/* one optical mass (the --s factor evens out each figure's area), one floor, 12px of air */
+.svc img { position: absolute; z-index: 0; right: 56px; bottom: calc(12px - 6px * var(--s, 1)); width: calc(100px * var(--s, 1)); height: calc(100px * var(--s, 1)); object-fit: contain; object-position: 50% 100%; }
+.svc-go { position: absolute; right: 20px; top: 20px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: var(--r-pill); color: var(--ink-dim); transition: color var(--fast) var(--ease), background-color var(--fast) var(--ease); }
+.svc-go::before { content: ""; width: 9px; height: 9px; border-top: 1.8px solid currentColor; border-right: 1.8px solid currentColor; transform: translate(-1px, 1px); }
+.svc-go::after { content: ""; position: absolute; width: 12px; height: 1.8px; background: currentColor; transform: rotate(-45deg); }
+.svc:hover .svc-go { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
+.svc-more { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.svc-more .label { margin-right: 8px; font-size: var(--fs-ui); }
+.svc-more ul { display: contents; }
+
+/* ================= how it works: a bento; the UI rendered like screenshots, at 0.85, on an inset field ================= */
+.steps { margin-top: var(--head-gap); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.tile { position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 24px 24px 0; }
+.t-ask { grid-column: span 7; }
+.t-quote { grid-column: span 5; }
+.t-done { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 24px; padding: 0 0 0 24px; }
+.t-done .t-text { padding: 24px 0; align-self: center; }
+.t-line { margin-top: 6px; color: var(--ink-dim); text-wrap: balance; }
+.t-done .t-line { max-width: 36ch; }
+.field-ui { position: relative; margin: 24px -24px 0; flex: 1; display: flex; justify-content: center; padding: 28px 28px 0; background: var(--inset); border-top: 1px solid var(--line); overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent); }
+.shot { zoom: 0.85; width: 100%; box-shadow: var(--lift); }
+.chat-shot { max-width: 460px; padding: 20px; display: grid; gap: 12px; align-content: start; margin-bottom: 32px; }
+.chat-shot .bubble { justify-self: end; }
+.quote-shot { max-width: 400px; padding: 20px; margin-bottom: 96px; }
+.proof.pq { left: 50%; bottom: 40px; transform: translateX(-46%); zoom: 0.85; }
+.t-done .field-ui { margin: 0; padding: 28px 32px; border-top: 0; border-left: 1px solid var(--line); -webkit-mask-image: none; mask-image: none; align-items: center; }
+.proof-shot { max-width: 680px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; padding: 16px; }
+.proof-shot .ph { aspect-ratio: 4 / 3; border-radius: var(--r-ctl); }
+.proof-shot .ph::after { border-radius: var(--r-ctl); }
+.proof-shot .ph img { object-position: 50% 45%; }
+.proof-body { display: flex; flex-direction: column; padding: 4px 4px 4px 0; }
+.proof-body .ui-title { margin-top: 16px; }
+.proof-body .life { margin-top: 14px; }
+.proof-act { margin-top: auto; padding-top: 16px; display: grid; gap: 4px; }
+/* round H: each tile's product state plays once when the tile comes into view (opacity and position only, 280 ms,
+   the Motion scale); the markup is the final state, so no script and reduced motion show it as it ends */
+[data-fx] { transition: opacity 280ms var(--ease), transform 280ms var(--ease), color var(--slow) var(--ease), border-color var(--slow) var(--ease), background-color var(--slow) var(--ease); }
+.hiw-wait [data-fx="appear"]:not(.is-in) { opacity: 0; transform: translateY(8px); }
+.hiw-wait [data-fx="land"]:not(.is-in) { opacity: 0; transform: scale(1.04); }
+.hiw-wait [data-fx="pop"]:not(.is-in) { opacity: 0; transform: translateX(-46%) translateY(10px) scale(0.96); }
+.hiw-wait .life li[data-fx="light"]:not(.is-in) { color: var(--ink-dim); }
+.hiw-wait .life li[data-fx="light"]:not(.is-in)::before { background: var(--track); }
+.q-btn.is-ready { border-color: var(--lit); background: var(--lit-tint); } /* avoid-ai-design-ignore: C2 (lit = the next action: proof is in, confirm it) */
+.hiw-wait .q-btn[data-fx="light"]:not(.is-in) { border-color: var(--line-strong); background: transparent; }
+.sb-wrap { position: relative; }
+.hiw-think { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity var(--base) var(--ease); }
+.hiw-think.on { opacity: 1; }
+.hiw-think:not(.on) .hx-orb, .hiw-think:not(.on) .hx-orb *, .hiw-think:not(.on) .hx-orb *::before { animation: none; }
+.q-link { display: flex; align-items: center; justify-content: center; height: 36px; font-size: var(--fs-ui); font-weight: 600; color: var(--lit); }
+
+/* ================= people band: two captioned photos, one proof chip ================= */
+.ppl-grid { margin-top: var(--head-gap); display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+.ppl-ph { height: 460px; }
+.ppl-a .vid { object-position: 60% 55%; }
+.ppl-b .vid { object-position: 22% 50%; }
+.ppl figcaption { margin-top: 12px; display: flex; justify-content: space-between; gap: 16px; font-size: var(--fs-ui); line-height: 1.4; }
+.ppl figcaption span:first-child { font-weight: 600; color: var(--ink); }
+.ppl figcaption span:last-child { color: var(--ink-dim); }
+.proof.pp { right: 20px; bottom: 20px; }
+
+/* ================= for businesses: the second violet field; the request card interlocks with the photo by 24 ================= */
+.biz { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 24px; padding: 24px; border-radius: var(--r-panel); background: var(--violet); }
+.biz-copy { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 40px 24px 0 24px; color: #ffffff; }
+.biz-copy .sec-h { color: #ffffff; max-width: 18ch; }
+.biz-copy .lead { margin-top: 20px; color: #ffffff; max-width: 26em; }
+.biz-copy .btn-primary { margin-top: 28px; }
+.biz-photo { grid-column: 2; grid-row: 1 / span 2; min-height: 720px; }
+.biz-photo img { position: absolute; inset: 0; object-position: 58% 30%; }
+.req { grid-column: 1; grid-row: 2; z-index: 2; align-self: end; margin: 48px calc(-1 * (24px + var(--hang))) 24px 24px; padding: 20px; }
+.req-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.req-when { font-size: var(--fs-label); font-weight: 600; color: var(--ink-dim); }
+.req .ui-title { margin-top: 12px; }
+.said { margin-top: 12px; padding: 10px 12px; border-radius: var(--r-ctl); background: var(--inset); }
+.said p:last-child { margin-top: 2px; font-size: var(--fs-ui); line-height: 1.5; color: var(--ink); text-wrap: balance; }
+.req-scoped { margin-top: 16px; display: flex; align-items: center; gap: 8px; color: var(--ink); }
+.req .facts { margin-top: 10px; }
+
+/* ================= FAQ ================= */
+.faq { display: grid; grid-template-columns: 4fr 8fr; column-gap: 48px; align-items: start; }
+.help { margin-top: 32px; padding: 24px; max-width: 360px; }
+.help p:not(.ui-title) { margin-top: 6px; font-size: var(--fs-ui); line-height: 1.5; color: var(--ink-muted); }
+.help .btn-sec { margin-top: 16px; }
+.faq-list { border-top: 1px solid var(--line-strong); }
+.faq-row { border-bottom: 1px solid var(--line-strong); }
+.faq-q { display: flex; width: 100%; min-height: 76px; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 0; border: 0; background: none; text-align: left; color: var(--ink); cursor: pointer; }
+.faq-chev { display: grid; flex: none; width: 44px; height: 44px; place-items: center end; color: var(--ink-muted); transition: color var(--fast) var(--ease); }
+.faq-q:hover .faq-chev { color: var(--ink); }
+.faq-chev svg { transition: transform var(--base) var(--ease); }
+.faq-q[aria-expanded="true"] .faq-chev svg { transform: rotate(180deg); }
+.faq-a { max-width: 68ch; padding: 0 0 28px; color: var(--ink-muted); }
+
+/* ================= footer: the night scene, full width, no frame. The page above dissolves into the sky and the lake
+   dissolves into the links below: a mask on the image, so there is no edge anywhere. ================= */
+.site-foot { position: relative; padding: 40px 0 40px; overflow: hidden; }
+.foot-scene { position: relative; height: clamp(560px, 42.6vw, 720px); }
+.foot-scene > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 26%, #000 64%, rgba(0, 0, 0, 0.55) 80%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 26%, #000 64%, rgba(0, 0, 0, 0.55) 80%, transparent 100%); }
+.foot-cta { position: relative; z-index: 1; padding-top: 140px; text-align: center; }
+.foot-cta .sec-h { color: #ffffff; }
+.foot-cta .ask { margin: 32px auto 0; max-width: 560px; text-align: left; }
+/* the links sit on the dark water below the treeline (the scene's last fifth, already fading to the canvas) */
+.foot-body { position: relative; z-index: 1; margin-top: -132px; padding-top: 0; padding-bottom: 0; }
+.foot-main { display: grid; grid-template-columns: 1.2fr 2fr; gap: 48px; }
+.foot-area { margin-top: 10px; font-size: var(--fs-ui); color: var(--ink-muted); }
+.foot-nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.foot-group h2 { font-size: var(--fs-ui); line-height: 1.4; font-weight: 600; color: var(--ink); }
+.foot-group ul { margin-top: 4px; }
+.foot-link { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--ink-dim); text-decoration: none; font-size: var(--fs-ui); transition: color var(--fast) var(--ease); }
+.foot-group li + li .foot-link { margin-top: -8px; }
+.foot-link:hover { color: var(--ink); }
+.foot-legal { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: flex-start; gap: 8px 24px; flex-wrap: wrap; font-size: var(--fs-label); color: var(--ink-dim); }
+.foot-legal-l p:first-child { display: flex; gap: 20px; }
+.foot-legal-l .note { margin-top: 4px; font-weight: 500; }
+.foot-legal-r { display: flex; gap: 20px; margin-top: -14px; }
+.foot-legal .foot-link { font-size: var(--fs-label); }
+
+/* ================= 1200-1399 ================= */
+/* round H: at 1200+ the clip ends 24 under the quote's top edge instead of running behind it, so its frame is
+   near-square (about 350 x 420) rather than a tall strip, and it is framed on the drill, the bracket and the shelf */
+@media (min-width: 1200px) {
+  .photo { bottom: calc(var(--sh) - var(--hang)); }
+  .stage.sheet-off .photo { bottom: calc(var(--hang) + var(--inset)); }
+  .photo[data-clip="tv"] { --vx: 78%; }
+}
+@media (min-width: 1200px) and (max-width: 1399px) {
+  :root { --gut: 40px; --fs-display: 80px; }
+  .hero { --sw: 664px; column-gap: 32px; }
+  .stage { --cw: 300px; --ph: 404px; }
+  .ask, .offer, .area { max-width: 480px; }
+  .copy { padding-top: 56px; }
+  .ask-pill .btn-primary { padding: 0 20px; }
+  .trust-copy { padding: 40px 36px 36px 44px; }
+  .proof-shot { gap: 16px; }
+}
+@media (min-width: 1200px) and (max-width: 1279px) {
+  :root { --fs-display: 72px; }   /* the H1 stays on two lines in the narrower copy column */
+}
+/* ================= 960-1199: the hero stacks, the stage centred under the copy ================= */
+@media (min-width: 960px) and (max-width: 1199px) {
+  :root { --gut: 32px; --fs-display: 80px; }
+  .hero { grid-template-columns: 1fr; }
+  .copy { padding-top: 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; align-items: start; }
+  .copy h1 { grid-column: 1 / -1; }
+  .copy .lead, .copy .ask { grid-column: 1; }
+  .copy .examples { grid-column: 2; grid-row: 2; align-self: end; margin-top: 24px; }
+  .copy .offer { grid-column: 2; grid-row: 3; align-self: center; margin-top: 32px; }
+  .copy .area { grid-column: 1; grid-row: 4; margin-top: 24px; }
+  .copy .hero-voice { grid-column: 2; grid-row: 4; margin-top: 24px; }
+  /* round G: the stage spans the column (no centred island); the chat on the left, the video filling the field, the
+     quote hanging over the video's lower right, so no part of the field is ever empty violet */
+  .hero { --sw: 100%; }
+  .stage { --cw: 360px; --qw: 400px; --ph: 404px; --chat-top: 48px; --chat-h: 540px; height: 728px; margin-top: 48px; }
+  .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .faq { grid-template-columns: 1fr; row-gap: 32px; }
+  .help { max-width: none; display: grid; grid-template-columns: 1fr auto; column-gap: 24px; align-items: center; }
+  .help .btn-sec { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+  .biz-photo { min-height: 760px; }
+  .trust-photo { min-height: 460px; }
+  .trust-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .trust-copy { padding: 36px 32px 32px 40px; }
+  .proof-shot { grid-template-columns: 1fr; }
+  .t-done { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); }
+}
+
+/* ================= phones and small tablets ================= */
+@media (max-width: 959px) {
+  :root { --gut: 16px; --fs-display: 52px; --fs-head: 32px; --fs-total: 28px; --fs-title: 18px; --sec: 64px; --head-gap: 24px; }
+  html { scroll-padding-top: 72px; }
+  .nav { height: 60px; }
+  .nav-in { gap: 12px; }
+  .nav-links { display: none; }
+  .js .nav.show-cta .nav-signin, .js .nav:not(.show-cta) .nav-cta { display: none; }
+
+  .hero { display: flex; flex-direction: column; align-items: stretch; padding-top: 12px; }
+  .copy { display: contents; }
+  .copy h1 { order: 1; line-height: 0.98; }
+  .hero .lead { order: 2; margin-top: 12px; line-height: 1.45; }
+  .ask { order: 3; margin-top: 20px; max-width: none; }
+  /* the same stacked input as the footer */
+  .ask-pill { flex-wrap: wrap; height: auto; padding: 6px; gap: 6px; border-radius: var(--r-card); }
+  .ask-pill input { flex-basis: 100%; height: 48px; padding: 0 12px; }
+  .ask-pill .btn-primary { flex: 1; }
+  .examples { order: 4; margin-top: 16px; }
+  .examples .label { display: none; } /* the group keeps its name: aria-labelledby reads hidden labels */
+  .choices { margin: 0 calc(-1 * var(--gut)); padding: 0 var(--gut); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .choices::-webkit-scrollbar { display: none; }
+  .choices .btn-sec { flex: none; }
+  .offer { order: 5; margin-top: 16px; }
+  .stage { order: 6; }
+  .area { order: 7; margin-top: 16px; }
+  .hero-voice { order: 8; margin-top: 24px; max-width: none; }
+
+  /* the stage becomes the violet panel: the photo (face and phone), the chat overlapping its lower edge by 24 */
+  .stage { --sw: auto; width: auto; height: auto; margin-top: 20px; padding: 8px; border-radius: var(--r-panel); background: var(--violet); }
+  .field { display: none; }
+  .photo { position: relative; left: auto; right: auto; top: auto; bottom: auto; width: 100%; height: 220px; }
+  .panel { position: relative; left: auto; top: auto; width: auto; height: 640px; margin: calc(-1 * var(--hang)) 8px 0; }
+  .stage-note { position: static; width: auto; margin: 4px 8px 0; color: #ffffff; }
+  .ex-ctl { color: #ffffff; text-decoration-color: rgba(255, 255, 255, 0.6); }
+  .panel-head { height: 48px; }
+  .panel > .life { padding: 0 16px 10px; }
+  .sheet { display: none; }
+  .m-only { display: block; }
+  .log { padding: 12px 12px 14px; gap: 10px; }
+  /* the quote inside the chat: a card in the log, no drop shadow inside a scrolling list */
+  .log .m-card { padding: 16px; border: 1px solid var(--line-strong); border-radius: var(--r-card); background: var(--raised); }
+  .stage[data-state="quote"] .log .ready-li { display: none; }
+  .compose { padding: 8px 10px 10px; }
+  .compose-note { display: none; }
+
+  .trust { padding-top: 48px; }
+  .trust-in { grid-template-columns: 1fr; padding: 6px; }
+  .trust-photo { min-height: 0; height: 264px; }
+  .trust-photo img { object-position: 62% 40%; }
+  .proof { padding: 6px 14px 6px 6px; gap: 8px; }
+  .proof .p-ic { width: 32px; height: 32px; }
+  .proof.p1 { left: 12px; top: 12px; }
+  .proof.p2 { display: none; }
+  .proof.p3 { left: 12px; bottom: 12px; }
+  .trust-copy { padding: 28px 14px 18px; }
+  .promises { margin-top: 20px; }
+  .promises li { padding: 14px 0; }
+  .voices { grid-template-columns: 1fr; gap: 12px; padding: 0 14px 14px; }
+  .voices-head { margin-top: 8px; padding: 24px 0 4px; display: grid; gap: 4px; }
+  .voices-head .title { font-size: var(--fs-title); }
+  .voice { padding: 20px; border-radius: var(--r-card); }
+  .voice blockquote p { font-size: var(--fs-body); }
+  .voice figcaption { padding-top: 20px; }
+  .v-posts li { padding: 16px 0; }
+
+  .svc-grid { grid-template-columns: 1fr; gap: 8px; }
+  .svc { height: auto; min-height: 80px; padding: 16px 116px 16px 20px; }
+  .svc-d { margin-top: 2px; }
+  .svc img { right: 44px; bottom: calc(8px - 4px * var(--s, 1)); width: calc(64px * var(--s, 1)); height: calc(64px * var(--s, 1)); }
+  .svc-go { top: calc(50% - 14px); right: 10px; }
+  .svc-go::after { display: none; }
+  .svc-go::before { transform: translateX(-2px) rotate(45deg); border-top-width: 2px; border-right-width: 2px; }
+  .svc-more { margin: 16px calc(-1 * var(--gut)) 0; padding: 0 var(--gut); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .svc-more::-webkit-scrollbar { display: none; }
+  .svc-more .label { flex: none; margin-right: 4px; }
+  .svc-more li { flex: none; }
+
+  .steps { grid-template-columns: 1fr; gap: 12px; }
+  .t-ask, .t-quote, .t-done { grid-column: auto; }
+  .tile { padding: 20px 20px 0; }
+  .t-done { display: flex; padding: 20px 20px 0; }
+  .t-done .t-text { padding: 0; align-self: stretch; }
+  .field-ui { margin: 20px -20px 0; padding: 20px 20px 0; flex: none; }
+  .t-ask .field-ui { height: 300px; }
+  .t-quote .field-ui { height: auto; -webkit-mask-image: none; mask-image: none; }
+  .quote-shot { margin-bottom: 84px; }
+  .proof.pq { bottom: 28px; }
+  .t-done .field-ui { margin: 20px -20px 0; padding: 20px; border-left: 0; border-top: 1px solid var(--line); }
+  .proof-shot { grid-template-columns: 1fr; }
+  .proof-shot .ph { aspect-ratio: 2 / 1; }
+
+  .ppl-grid { grid-template-columns: 1fr; gap: 20px; }
+  .ppl-ph { height: 240px; }
+  .ppl-b .ppl-ph { height: 220px; }
+  .ppl-b .vid { object-position: 20% 45%; }
+  .proof.pp { right: 12px; bottom: 12px; }
+
+  .biz { grid-template-columns: 1fr; grid-template-rows: none; padding: 8px; }
+  .biz-copy { grid-column: 1; grid-row: 1; padding: 28px 12px 28px; }
+  .biz-copy .lead { margin-top: 12px; }
+  .biz-copy .btn-primary { margin-top: 20px; }
+  .biz-photo { grid-column: 1; grid-row: 2; min-height: 0; height: 260px; }
+  .biz-photo img { object-position: 62% 62%; }
+  .req { grid-column: 1; grid-row: 3; margin: calc(-1 * var(--hang)) 12px 12px; padding: 16px; }
+
+  .faq { grid-template-columns: 1fr; row-gap: 20px; }
+  .faq-side { display: contents; }
+  .help { order: 3; margin-top: 8px; max-width: none; padding: 20px; }
+  .faq-list { order: 2; }
+  .faq-q { min-height: 60px; padding: 8px 0; gap: 12px; }
+  .faq-a { padding: 0 0 20px; }
+
+  .site-foot { padding: 8px 0 16px; }
+  .foot-scene { height: 520px; }
+  .foot-scene > img { object-position: 46% 70%; }
+  .foot-cta { padding-top: 96px; }
+  .foot-cta .ask { margin-top: 20px; }
+  .foot-body { margin-top: -96px; }
+  .foot-main { grid-template-columns: 1fr; gap: 12px; }
+  .foot-nav { grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .foot-group:last-child { grid-column: 1 / -1; margin-top: 16px; }
+  .foot-group:last-child ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  .foot-group li + li .foot-link { margin-top: 0; }
+  .foot-legal { margin-top: 16px; }
+  .foot-legal-r { margin-top: 0; }
+}
+@media (min-width: 600px) and (max-width: 959px) {
+  :root { --gut: 32px; --fs-display: 64px; }
+  .hero .lead, .ask, .offer, .area, .hero-voice { max-width: 560px; }
+  .ask-pill { flex-wrap: nowrap; height: 60px; border-radius: var(--r-pill); padding: 6px 6px 6px 22px; }
+  .ask-pill input { flex-basis: auto; padding: 0; }
+  .ask-pill .btn-primary { flex: none; }
+  .choices { margin: 0; padding: 0; flex-wrap: wrap; }
+  .photo { height: 320px; }
+  .panel { height: 660px; }
+  .trust-photo { height: 380px; }
+  .proof.p2 { display: flex; right: 12px; top: auto; bottom: 64px; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .t-done { grid-column: 1 / -1; }
+  .t-ask .field-ui { height: auto; flex: 1; min-height: 360px; max-height: 440px; }
+  .proof-shot { grid-template-columns: 1fr 1fr; }
+  .proof-shot .ph { aspect-ratio: 4 / 3; }
+  .svc-grid { grid-template-columns: 1fr 1fr; }
+  .svc-more { margin: 16px 0 0; padding: 0; flex-wrap: wrap; overflow: visible; }
+  .ppl-grid { grid-template-columns: 2fr 1fr; gap: 12px; }
+  .ppl-ph, .ppl-b .ppl-ph { height: 320px; }
+  .biz-photo { height: 360px; }
+  .req { margin-left: 24px; margin-right: 24px; }
+  .foot-cta .ask-pill { flex-wrap: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" data-nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="HustleXP home"><span class="brand-mark"><img src="mark.png" alt=""></span><span>HustleXP</span></a>
+    <nav class="nav-links" aria-label="Main"><a href="#services">Services</a><a href="#how">How it works</a><a href="#business">For businesses</a></nav>
+    <div class="nav-right"><a class="nav-signin" href="/signin">Sign in</a><a class="btn-primary nav-cta" href="/get-help">Describe your task</a></div>
+  </div>
+</header>
+<main id="main">
+
+<section class="wrap hero" aria-labelledby="hero-h">
+  <div class="copy">
+    <h1 id="hero-h">Your to-&#8288;do list,<br> handled.</h1>
+    <p class="lead">Describe what needs doing. Review a local business’s quote before choosing and paying.</p>
+    <form class="ask" action="/get-help" method="get" data-ask>
+      <label class="sr-only" for="hx-ask">What needs doing? Use your own words</label>
+      <div class="ask-pill">
+        <input id="hx-ask" name="description" type="text" maxlength="2000" autocomplete="off" placeholder="What needs doing?" data-ask-input>
+        <button class="btn-primary" type="submit">Describe your task</button>
+      </div>
+    </form>
+    <div class="examples needs-js">
+      <p class="label" id="ex-label">Or try an example</p>
+      <div class="choices" role="group" aria-labelledby="ex-label" data-chips>
+        <button class="btn-sec" type="button" data-key="tv" aria-pressed="true">Mount a TV</button>
+        <button class="btn-sec" type="button" data-key="faucet" aria-pressed="false">Fix a faucet</button>
+        <button class="btn-sec" type="button" data-key="cleaning" aria-pressed="false">Clean before guests</button>
+      </div>
+    </div>
+    <p class="offer"><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>No HustleXP platform fee on your first job.</span></p>
+    <p class="area"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s5-4.6 5-8.3A5 5 0 0 0 3 6.2c0 3.7 5 8.3 5 8.3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="6.3" r="1.7" fill="currentColor"/></svg><span>Serving the Eastside: Redmond, Bellevue, Kirkland, Sammamish and Issaquah.</span></p>
+    <figure class="hero-voice">
+      <blockquote><p>“The pricing was fair and transparent, and I appreciated how easy the whole process was.”</p></blockquote>
+      <figcaption><span class="v-mono" aria-hidden="true">J</span><span class="v-who"><b>Julie F., Union Hill</b><span>Recommended on Nextdoor</span></span></figcaption>
+    </figure>
+  </div>
+
+  <div class="stage" id="stage" data-state="quote">
+    <div class="field" aria-hidden="true"></div>
+    <figure class="photo frame" data-hero-media data-clip="tv">
+      <video class="vid" data-loop autoplay muted loop playsinline preload="auto" poster="video/hero-tv.webp" width="1280" height="960" aria-label="A man drills a shelf bracket into a living room wall">
+        <source src="video/hero-tv.webm" type="video/webm"><source src="video/hero-tv.mp4" type="video/mp4"></video>
+      <button class="vctl needs-js" type="button" data-vctl aria-label="Pause the video"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3" width="3" height="10" rx="1" fill="currentColor"/><rect x="9.5" y="3" width="3" height="10" rx="1" fill="currentColor"/></svg></button>
+    </figure>
+
+    <section class="panel surface" aria-label="Example: a request chat with HustleXP">
+      <div class="panel-head">
+        <h2 class="panel-title">HustleXP</h2>
+        <span class="chip">Example</span>
+      </div>
+      <ol class="life" aria-label="Request steps" data-life><li class="done">Describe</li><li class="done">Quote</li><li class="done">Approve</li><li class="now" aria-current="step">Done</li></ol>
+      <div class="scroll" data-scroll>
+        <ol class="log" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions" data-log>
+          <li data-role="customer"><p class="bubble"><span class="sr-only">You: </span>I want my 55 inch TV mounted on the living room wall.</p></li>
+          <li data-role="assistant"><p class="say"><span class="sr-only">HustleXP: </span>What is the wall made of, and do you already have a wall mount?</p></li>
+          <li data-role="customer"><p class="bubble"><span class="sr-only">You: </span>It’s drywall, and I bought a tilting mount for it.</p></li>
+          <li data-role="assistant" class="ready-li"><p class="say"><span class="sr-only">HustleXP: </span>Got it. Here’s your request.</p>
+            <div class="ready"><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p class="ui-title">Mount a 55-inch TV on drywall</p><p>Living room. Find the studs and mount the TV level.</p></div></li>
+        </ol>
+      </div>
+      <form class="compose" action="/get-help" method="get" data-form>
+        <label class="sr-only" for="hx-composer" data-composer-label>Describe what you need done</label>
+        <div class="composer">
+          <textarea id="hx-composer" name="description" rows="1" maxlength="2000" placeholder="Add or correct anything" data-composer></textarea>
+          <button class="send" type="submit" data-send aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+        </div>
+        <p class="compose-note">Nothing is booked until you approve it.</p>
+      </form>
+    </section>
+    <div class="stage-note"><p>Example: businesses and prices are illustrative.</p><button class="ex-ctl needs-js" type="button" data-play data-mode="replay">Replay example</button></div>
+
+    <aside class="sheet surface" aria-label="Example: the quote" data-sheet>
+      <div class="sheet-layer" data-kind="quote">
+        <div class="q-head"><span class="mono" aria-hidden="true">SM</span><div class="q-id"><p class="q-name">Sammamish mounting business</p><p class="q-meta"><span>Insured</span><span>Quote reviewed by HustleXP</span></p></div></div>
+        <p class="q-scope">Mount on the studs with your tilting mount</p>
+        <p class="label q-label">Quote before tax</p><p class="q-amount">$118.25</p>
+        <dl class="rows"><div><dt>Service price</dt><dd>$110.00</dd></div><div><dt>HustleXP platform fee</dt><dd>$8.25</dd></div><div><dt>Timing</dt><dd>Sat, Dec 5, afternoon</dd></div></dl>
+        <div class="q-act"><span class="q-btn is-chosen" aria-hidden="true"><span class="q-choose">Choose this quote</span><span class="q-sel"><span class="check"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Quote chosen<span class="q-next">Payment comes next</span></span></span></div>
+      </div>
+    </aside>
+  </div>
+</section>
+<p class="sr-only" aria-live="polite" data-announce></p>
+
+<section class="wrap trust" aria-labelledby="trust-h">
+  <div class="trust-in">
+    <figure class="trust-photo frame">
+      <img src="trust-g.webp" alt="A business owner with a clipboard goes over a job with a homeowner in her driveway" width="1800" height="1004" loading="lazy">
+      <div class="proofs" aria-hidden="true">
+        <p class="proof p1"><span class="p-ic"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Quote reviewed</b><small>By HustleXP, before you see it</small></span></p>
+        <p class="proof p2"><span class="p-ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span><b>Insured business</b><small>Proof of insurance shown</small></span></p>
+        <p class="proof p3"><span class="p-ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10.5h18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span><b>Pay after you approve</b><small>At checkout, once you choose</small></span></p>
+      </div>
+    </figure>
+    <div class="trust-copy">
+      <h2 class="sec-h" id="trust-h">Checked before it reaches you.</h2>
+      <ul class="promises">
+        <li><h3 class="title">See the price first</h3><p>Each quote shows the scope, the time and the price, platform fee included.</p></li>
+        <li><h3 class="title">Insured businesses</h3><p>Every business on HustleXP shows proof of insurance.</p></li>
+        <li><h3 class="title">Every quote reviewed</h3><p>HustleXP reviews each quote before you see it.</p></li>
+      </ul>
+    </div>
+    <!-- Neighbor recommendations (round H): real, from HustleXP's Nextdoor business page (screenshots in
+         work-full-h/nextdoor/), quoted word for word. First name + last initial + neighborhood. Never edit a quote. -->
+    <section class="voices" aria-labelledby="voices-h">
+      <div class="voices-head">
+        <h3 class="title" id="voices-h">29 recommendations on Nextdoor</h3>
+        <p>What neighbors wrote on HustleXP’s Nextdoor business page.</p>
+      </div>
+      <figure class="voice v-lead">
+        <blockquote><p>“I hired HustleXP for some yard work and cleanup, and I had a great experience. Communication was quick and professional from the start … They helped with weeding, trimming, hauling away yard debris, and general cleanup, and the results exceeded my expectations. The pricing was fair and transparent, and I appreciated how easy the whole process was. I would use HustleXP again and would recommend them to anyone looking for help with yard work or odd jobs around the house.”</p></blockquote>
+        <ul class="v-tags" aria-label="Tags on Nextdoor"><li>Great Service</li><li>Would Experience Again</li><li>Great Value</li><li>Top Quality</li></ul>
+        <figcaption><span class="v-mono" aria-hidden="true">J</span><span class="v-who"><b>Julie F., Union Hill</b><span>Recommended on Nextdoor, 19 Jun</span></span></figcaption>
+      </figure>
+      <figure class="voice v-thread">
+        <ol class="v-posts">
+          <li><p class="v-date">19 Jun</p><blockquote><p>“I got my gutters cleaned for a very reasonable price using their site … did a very professional job 10/10 will use again!”</p></blockquote></li>
+          <li><p class="v-date">2 Jul</p><blockquote><p>“I use hustlexp once a month at least 10/10 everytime”</p></blockquote></li>
+        </ol>
+        <figcaption><span class="v-mono" aria-hidden="true">D</span><span class="v-who"><b>Dennis W., Tam O Shanter West</b><span>Two recommendations on Nextdoor</span></span></figcaption>
+      </figure>
+    </section>
+  </div>
+</section>
+
+<section class="wrap sec services" id="services" aria-labelledby="svc-h">
+  <h2 class="sec-h" id="svc-h">Pick a job, or describe your own.</h2>
+  <ul class="svc-grid">
+    <li><a class="svc card" href="/get-help?service=furniture-assembly"><h3 class="title">Furniture assembly</h3><p class="svc-d">Beds, desks, shelves and dressers</p><img src="../../../assets/characters/05-assembler.webp" alt="" width="320" height="320" loading="lazy" style="--s:.71"><span class="svc-go" aria-hidden="true"></span></a></li>
+    <li><a class="svc card" href="/get-help?service=house-cleaning"><h3 class="title">House cleaning</h3><p class="svc-d">Regular and deep cleans</p><img src="../../../assets/characters/03-cleaner.webp" alt="" width="320" height="320" loading="lazy" style="--s:1"><span class="svc-go" aria-hidden="true"></span></a></li>
+    <li><a class="svc card" href="/get-help?service=moving-help"><h3 class="title">Moving help</h3><p class="svc-d">Loading, unloading and heavy lifting</p><img src="../../../assets/characters/01-mover.webp" alt="" width="320" height="320" loading="lazy" style="--s:1"><span class="svc-go" aria-hidden="true"></span></a></li>
+    <li><a class="svc card" href="/get-help?service=lawn-care"><h3 class="title">Lawn care</h3><p class="svc-d">Mowing, edging and trimming</p><img src="../../../assets/characters/04-landscaper.webp" alt="" width="320" height="320" loading="lazy" style="--s:.87"><span class="svc-go" aria-hidden="true"></span></a></li>
+    <li><a class="svc card" href="/get-help?service=interior-painting"><h3 class="title">Interior painting</h3><p class="svc-d">Walls, ceilings and trim</p><img src="../../../assets/characters/07-painter.webp" alt="" width="320" height="320" loading="lazy" style="--s:1"><span class="svc-go" aria-hidden="true"></span></a></li>
+    <li><a class="svc card" href="/get-help?service=drywall-repair"><h3 class="title">Drywall repair</h3><p class="svc-d">Holes, cracks and patches</p><img src="../../../assets/characters/08-renovator.webp" alt="" width="320" height="320" loading="lazy" style="--s:.76"><span class="svc-go" aria-hidden="true"></span></a></li>
+  </ul>
+  <div class="svc-more">
+    <p class="label" id="more-h">More services</p>
+    <ul aria-labelledby="more-h">
+      <li><a class="btn-sec" href="/get-help?service=yard-cleanup">Yard cleanup</a></li>
+      <li><a class="btn-sec" href="/get-help?service=tv-and-fixture-mounting">TV and fixture mounting</a></li>
+      <li><a class="btn-sec" href="/get-help?service=flooring">Flooring</a></li>
+      <li><a class="btn-sec" href="/get-help?service=finish-carpentry">Finish carpentry</a></li>
+      <li><a class="btn-sec" href="/get-help?service=handyman-jobs">Handyman jobs</a></li>
+      <li><a class="btn-sec" href="/get-help?service=car-detailing">Car detailing</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap sec how" id="how" aria-labelledby="how-h">
+  <h2 class="sec-h" id="how-h">Here’s how it works.</h2>
+  <ol class="steps">
+    <li class="tile card t-ask">
+      <h3 class="title">Tell us what needs doing</h3>
+      <p class="t-line">Describe it the way you’d text a neighbor.</p>
+      <div class="field-ui" role="img" aria-label="Example conversation. You: I need a flat-pack bookshelf put together in my living room. HustleXP: How tall is the bookshelf, and does it need to be anchored to the wall? You: About six feet tall. Yes, please anchor it, it came with a wall strap. HustleXP: Is the bookshelf already in the room, still boxed? You: Yes, it’s still in the box in the living room. HustleXP: Got it. Here’s your request: assemble a 6 ft bookshelf.">
+        <div class="shot surface chat-shot">
+          <p class="bubble" data-fx="appear" data-at="0">I need a flat-pack bookshelf put together in my living room.</p>
+          <p class="say" data-fx="appear" data-at="650">How tall is the bookshelf, and does it need to be anchored to the wall?</p>
+          <p class="bubble" data-fx="appear" data-at="1250">About six feet tall. Yes, please anchor it, it came with a wall strap.</p>
+          <p class="say" data-fx="appear" data-at="1850">Is the bookshelf already in the room, still boxed?</p>
+          <p class="bubble" data-fx="appear" data-at="2400">Yes, it’s still in the box in the living room.</p>
+          <div class="sb-wrap"><span class="thinking hiw-think" data-think="2750-3600"><span class="hx-orb"><span class="hx-orb__sheen"></span><span class="hx-orb__eyes"><span class="hx-orb__eye"></span><span class="hx-orb__eye"></span></span></span><span>Reading your message</span></span>
+          <div class="say-block" data-fx="appear" data-at="3600"><p class="say">Got it. Here’s your request.</p>
+            <div class="ready"><span class="check"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p class="ui-title">Assemble a 6 ft bookshelf</p><p>Living room, anchor with the included strap.</p></div></div></div>
+        </div>
+      </div>
+    </li>
+    <li class="tile card t-quote">
+      <h3 class="title">Approve the quote</h3>
+      <p class="t-line">A local business sends its quote. You choose.</p>
+      <div class="field-ui" role="img" aria-label="Example quote from a Bellevue assembly business, insured, reviewed by HustleXP. Scope: assemble and anchor with the included wall strap. $96.75 before tax: service price $90.00, HustleXP platform fee $6.75. Timing: Saturday, December 5, morning.">
+        <div class="shot surface quote-shot" data-fx="appear" data-at="0">
+          <div class="q-head"><span class="mono">BA</span><div class="q-id"><p class="q-name">Bellevue assembly business</p><p class="q-meta"><span>Insured</span><span>Quote reviewed by HustleXP</span></p></div></div>
+          <p class="q-scope">Assemble and anchor with the included wall strap</p>
+          <p class="label q-label">Quote before tax</p><p class="q-amount">$96.75</p>
+          <dl class="rows"><div><dt>Service price</dt><dd>$90.00</dd></div><div><dt>HustleXP platform fee</dt><dd>$6.75</dd></div><div><dt>Timing</dt><dd>Sat, Dec 5, morning</dd></div></dl>
+          <div class="q-act"><span class="q-btn">Choose this quote</span></div>
+        </div>
+        <p class="proof pq" data-fx="pop" data-at="900"><span class="p-ic"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Quote reviewed</b><small>By HustleXP, before you see it</small></span></p>
+      </div>
+    </li>
+    <li class="tile card t-done">
+      <div class="t-text">
+        <h3 class="title">Follow it to done</h3>
+        <p class="t-line">See the appointment, progress and proof photos, then confirm the work is complete.</p>
+      </div>
+      <div class="field-ui" role="img" aria-label="Example: proof photos from the Bellevue assembly business. The assembled bookshelf against a living room wall. Steps: describe, quote and approve are done; done is next. Actions: confirm complete, or ask a question.">
+        <div class="shot surface proof-shot">
+          <div class="ph frame" data-fx="land" data-at="0"><img src="proof-g.webp" alt="" width="1000" height="750" loading="lazy"></div>
+          <div class="proof-body">
+            <div class="q-head"><span class="mono">BA</span><div class="q-id"><p class="q-name">Bellevue assembly business</p><p class="q-meta"><span>Sent proof photos</span><span>Sat, Dec 5</span></p></div></div>
+            <p class="ui-title">Assemble a 6 ft bookshelf</p>
+            <ol class="life"><li class="done">Describe</li><li class="done">Quote</li><li class="done">Approve</li><li class="now" data-fx="light" data-at="700">Done</li></ol>
+            <div class="proof-act"><span class="q-btn is-ready" data-fx="light" data-at="1100">Confirm complete</span><span class="q-link">Ask a question</span></div>
+          </div>
+        </div>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section class="wrap sec people" aria-labelledby="ppl-h">
+  <h2 class="sec-h" id="ppl-h">Real jobs, done by local businesses.</h2>
+  <div class="ppl-grid">
+    <figure class="ppl ppl-a"><div class="ppl-ph frame">
+      <video class="vid" data-loop data-lazy autoplay muted loop playsinline preload="none" poster="video/ppl-wash.webp" width="1440" height="810" aria-label="A woman pressure-washes a mossy driveway in front of a house">
+        <source data-src="video/ppl-wash.webm" type="video/webm"><source data-src="video/ppl-wash.mp4" type="video/mp4"></video>
+      <button class="vctl needs-js" type="button" data-vctl aria-label="Pause the video"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3" width="3" height="10" rx="1" fill="currentColor"/><rect x="9.5" y="3" width="3" height="10" rx="1" fill="currentColor"/></svg></button></div>
+      <figcaption><span>Pressure washing</span></figcaption></figure>
+    <figure class="ppl ppl-b"><div class="ppl-ph frame">
+      <video class="vid" data-loop data-lazy autoplay muted loop playsinline preload="none" poster="video/ppl-paint.webp" width="1280" height="720" aria-label="A painter rolls paint onto a living room wall above a covered sofa">
+        <source data-src="video/ppl-paint.webm" type="video/webm"><source data-src="video/ppl-paint.mp4" type="video/mp4"></video>
+      <button class="vctl needs-js" type="button" data-vctl aria-label="Pause the video"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3" width="3" height="10" rx="1" fill="currentColor"/><rect x="9.5" y="3" width="3" height="10" rx="1" fill="currentColor"/></svg></button>
+        <p class="proof pp" aria-hidden="true"><span class="p-ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="M4 17l5-4.5 3.5 3 3-2.5 4.5 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span><b>Proof photos sent</b><small>Ready for you to confirm</small></span></p></div>
+      <figcaption><span>Interior painting</span></figcaption></figure>
+  </div>
+</section>
+
+<div class="wrap sec biz-wrap">
+<section class="biz on-violet" id="business" aria-labelledby="biz-h">
+  <div class="biz-copy">
+    <h2 class="sec-h" id="biz-h">For service businesses on the Eastside.</h2>
+    <p class="lead">Get requests that arrive already scoped, send your quote, and take payment at checkout.</p>
+    <a class="btn-primary" href="/business/signup">Register your business</a>
+  </div>
+  <figure class="biz-photo frame"><img src="biz-g.webp" alt="A business owner in his workshop, reading a request on his phone" width="1200" height="1607" loading="lazy"></figure>
+  <section class="req surface" aria-label="Example: a new request, as the business sees it">
+    <div class="req-top"><span class="chip chip-lit">New request</span><span class="req-when">Bellevue 98004</span></div>
+    <h3 class="ui-title">Assemble a 6 ft bookshelf</h3>
+    <div class="said"><p class="label">The customer wrote</p><p>“I need a flat-pack bookshelf put together in my living room.”</p></div>
+    <p class="label req-scoped"><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Scoped by HustleXP</p>
+    <dl class="facts"><div><dt>Item</dt><dd>Flat-pack bookshelf, about 6 ft tall</dd></div><div><dt>Room</dt><dd>Living room</dd></div><div><dt>Materials</dt><dd>Wall strap (in the box)</dd></div><div><dt>Timing</dt><dd>Sat, Dec 5, morning</dd></div></dl>
+    <div class="q-act"><span class="q-btn" aria-hidden="true">Send a quote</span></div>
+  </section>
+</section>
+</div>
+
+<section class="wrap sec faq" aria-labelledby="faq-h">
+  <div class="faq-side">
+    <h2 class="sec-h" id="faq-h">Good to know.</h2>
+    <div class="help card">
+      <p class="ui-title">Still have a question?</p>
+      <p>Our support team can help before you start, or any time from your task.</p>
+      <a class="btn-sec" href="/support">Contact support</a>
+    </div>
+  </div>
+  <div class="faq-list">
+    <div class="faq-row"><h3><button class="faq-q title" type="button" id="faq-q0" aria-expanded="true" aria-controls="faq-a0"><span>What can I ask for?</span><span class="faq-chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></h3>
+      <div id="faq-a0" role="region" aria-labelledby="faq-q0"><p class="faq-a">Home and yard jobs from local businesses: lawn care, yard cleanup, cleaning, moving help, assembly, mounting, painting, small repairs and more. Describe it, and if it’s something we don’t offer yet, the intake tells you.</p></div></div>
+    <div class="faq-row"><h3><button class="faq-q title" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5"><span>What does “Quote reviewed” mean?</span><span class="faq-chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></h3>
+      <div id="faq-a5" role="region" aria-labelledby="faq-q5" hidden><p class="faq-a">A person on HustleXP’s team approves every quote before it reaches you. The label on a quote means that check is done.</p></div></div>
+    <div class="faq-row"><h3><button class="faq-q title" type="button" id="faq-q1" aria-expanded="false" aria-controls="faq-a1"><span>How soon can someone come?</span><span class="faq-chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></h3>
+      <div id="faq-a1" role="region" aria-labelledby="faq-q1" hidden><p class="faq-a">Each business proposes a time in its quote. Nothing is booked until you approve it.</p></div></div>
+    <div class="faq-row"><h3><button class="faq-q title" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2"><span>What does it cost?</span><span class="faq-chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></h3>
+      <div id="faq-a2" role="region" aria-labelledby="faq-q2" hidden><p class="faq-a">The business sets its price. HustleXP adds a 7.5% platform fee, shown on the quote before you pay. Your first job has no HustleXP platform fee.</p></div></div>
+    <div class="faq-row"><h3><button class="faq-q title" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3"><span>What if something goes wrong?</span><span class="faq-chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></h3>
+      <div id="faq-a3" role="region" aria-labelledby="faq-q3" hidden><p class="faq-a">Contact support from your task. We review it with you and the business, including cancellation and refunds where they apply.</p></div></div>
+    <div class="faq-row"><h3><button class="faq-q title" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4"><span>How do businesses get paid?</span><span class="faq-chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></h3>
+      <div id="faq-a4" role="region" aria-labelledby="faq-q4" hidden><p class="faq-a">Customers pay at checkout after approving a quote; payment goes to the business through its payment account.</p></div></div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-scene">
+    <img src="footer-scene.webp" alt="" width="2688" height="1146" loading="lazy">
+    <div class="wrap foot-cta">
+        <h2 class="sec-h" id="close-h">Tell us what’s on your list.</h2>
+        <form class="ask" action="/get-help" method="get" data-ask-simple>
+          <label class="sr-only" for="hx-ask-foot">What needs doing? Use your own words</label>
+          <div class="ask-pill">
+            <input id="hx-ask-foot" name="description" type="text" maxlength="2000" autocomplete="off" placeholder="What needs doing?">
+            <button class="btn-primary" type="submit">Describe your task</button>
+          </div>
+        </form>
+    </div>
+  </div>
+  <div class="wrap foot-body">
+      <div class="foot-main">
+        <div class="foot-brand">
+          <a class="brand" href="/" aria-label="HustleXP home"><span class="brand-mark"><img src="mark.png" alt=""></span><span>HustleXP</span></a>
+          <p class="foot-area">Serving the Eastside.</p>
+        </div>
+        <nav class="foot-nav" aria-label="Footer">
+          <div class="foot-group"><h2>Product</h2><ul>
+            <li><a class="foot-link" href="/demo">Try the demo</a></li>
+            <li><a class="foot-link" href="/tasks">My tasks</a></li></ul></div>
+          <div class="foot-group"><h2>Businesses</h2><ul>
+            <li><a class="foot-link" href="/business/signup">Register your business</a></li>
+            <li><a class="foot-link" href="/signin">Sign in</a></li></ul></div>
+          <div class="foot-group"><h2>Company</h2><ul>
+            <li><a class="foot-link" href="/about">About</a></li>
+            <li><a class="foot-link" href="/blog">Blog</a></li>
+            <li><a class="foot-link" href="/support">Support</a></li>
+            <li><a class="foot-link" href="/contact">Contact</a></li></ul></div>
+        </nav>
+      </div>
+      <div class="foot-legal">
+        <div class="foot-legal-l"><p><span>© 2026 HustleXP</span><span>HUSTLR LLC</span></p><p class="note">Examples show how HustleXP works; businesses and prices are illustrative.</p></div>
+        <div class="foot-legal-r"><a class="foot-link" href="/legal/privacy">Privacy</a><a class="foot-link" href="/legal/terms">Terms</a></div>
+      </div>
+  </div>
+</footer>
+<script>
+/* ---------- live video: muted loops that play only on screen; reduced motion = poster.
+   Round H: the pause control is invisible until it has keyboard focus (CSS); clips that cannot loop cleanly play once
+   and hold on their last frame, which is their poster (data-once). ---------- */
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const PAUSE = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3" width="3" height="10" rx="1" fill="currentColor"/><rect x="9.5" y="3" width="3" height="10" rx="1" fill="currentColor"/></svg>';
+  const PLAY = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg>';
+  const frames = new Map();   // frame element -> { userPaused, onScreen }
+  const vidOf = f => f.querySelector('.vid:not(.is-old)');
+  function stopLoading(v) {   // reduced motion: no download, no playback; the poster stays
+    v.removeAttribute('autoplay'); v.pause();
+    v.querySelectorAll('source').forEach(s => { s.removeAttribute('src'); s.removeAttribute('data-src'); });
+    v.preload = 'none'; v.load();
+  }
+  function arm(v) { v.querySelectorAll('source[data-src]').forEach(s => { s.src = s.dataset.src; s.removeAttribute('data-src'); }); v.load(); }
+  function sync(f) {
+    const st = frames.get(f), v = vidOf(f);
+    if (!v || reduce.matches) return;
+    if (v.hasAttribute('data-once') && v.ended) return;   /* played once, holding on its last frame */
+    if (st.onScreen && !st.userPaused) {
+      if (v.querySelector('source[data-src]')) arm(v);
+      const p = v.play(); if (p) p.catch(() => {});
+    } else v.pause();
+  }
+  function setCtl(f) {
+    const b = f.querySelector('[data-vctl]'), st = frames.get(f);
+    if (!b) return;
+    b.innerHTML = st.userPaused ? PLAY : PAUSE;
+    b.setAttribute('aria-label', st.userPaused ? 'Play the video' : 'Pause the video');
+  }
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    const f = e.target; frames.get(f).onScreen = e.isIntersecting && e.intersectionRatio > 0.2; sync(f);
+  }), { threshold: [0, 0.2, 0.5] });
+  document.querySelectorAll('.vid[data-loop]').forEach(v => {
+    const f = v.parentElement;
+    frames.set(f, { userPaused: false, onScreen: false });
+    if (reduce.matches) { stopLoading(v); document.documentElement.classList.add('reduce-video'); return; }
+    v.removeAttribute('autoplay');   // playback is ours from here: on screen only
+    v.pause();
+    io.observe(f);
+    const b = f.querySelector('[data-vctl]');
+    if (b) b.addEventListener('click', () => { const st = frames.get(f); st.userPaused = !st.userPaused; setCtl(f); sync(f); });
+  });
+  /* the hero: switch to the clip that matches the job (a new video fades in over the old one once it plays) */
+  function heroClip(key, clip) {
+    const f = document.querySelector('[data-hero-media]');
+    if (!f || !clip || f.dataset.clip === key) return;
+    const old = vidOf(f);
+    f.dataset.clip = key;
+    if (reduce.matches) { old.poster = clip.src + '.webp'; old.setAttribute('aria-label', clip.label); return; }
+    const v = document.createElement('video');
+    v.className = 'vid is-next'; v.muted = true; v.loop = !clip.once; v.playsInline = true; v.preload = 'auto';
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.dataset.loop = '';
+    if (clip.once) v.setAttribute('data-once', ''); else v.setAttribute('loop', '');
+    v.poster = clip.src + '.webp'; v.setAttribute('aria-label', clip.label);
+    v.innerHTML = `<source src="${clip.src}.webm" type="video/webm"><source src="${clip.src}.mp4" type="video/mp4">`;
+    old.classList.add('is-old'); old.after(v);
+    const done = () => { v.classList.add('is-on'); setTimeout(() => { old.pause(); old.remove(); v.classList.remove('is-next', 'is-on'); }, 340); };
+    v.addEventListener('loadeddata', done, { once: true });
+    sync(f);
+  }
+  window.hxVideo = { heroClip };
+})();
+
+(() => {
+  /* The demo's scripted jobs, word for word from the product: src/features/demo/scenarios.ts (wt-states @ a0c8dc7).
+     Round F: each business has an identity (monogram, role name, true meta line), a one-line scope and a timing,
+     and the request fills a fixed set of rows as the chat goes. */
+  const META = '<span>Insured</span><span>Quote reviewed by HustleXP</span>';
+  const SCENARIOS = {
+    /* Round G: the hero's default. The hero clip shows a man drilling a bracket into a living room wall, so the default
+       job is the product's wall-mounting scenario (scenarios.ts id "tv"), word for word. */
+    tv: {
+      business: 'Sammamish mounting business', mono: 'SM', scope: 'Mount on the studs with your tilting mount', timing: 'Sat, Dec 5, afternoon',
+      exchanges: [
+        { customer: 'I want my 55 inch TV mounted on the living room wall.', assistant: 'What is the wall made of, and do you already have a wall mount?' },
+        { customer: 'It’s drywall, and I bought a tilting mount for it.' },
+      ],
+      rows: [['Job', [[1, 'Mount a 55-inch TV'], [2, 'Mount a 55-inch TV on drywall']]], ['Room', [[1, 'Living room']]], ['Wall', [[2, 'Drywall']]], ['Materials', [[2, 'Tilting wall mount (you supply)']]]],
+      work: { title: 'Mount a 55-inch TV on drywall', line: 'Living room. Find the studs and mount the TV level.' },
+      quote: 11000, fee: 825,
+    },
+    faucet: {
+      business: 'Redmond plumbing business', mono: 'RP', scope: 'Replace the faucet cartridge and test for leaks', timing: 'Fri, Dec 4, afternoon',
+      exchanges: [
+        { customer: 'My kitchen faucet keeps dripping even when it’s turned off.', assistant: 'Is the water dripping from the spout, or leaking around the base of the faucet?' },
+        { customer: 'From the spout. It’s a single-handle faucet.', assistant: 'Do you know where the water shut-\u2060off valve under the sink is?' },
+        { customer: 'Yes, there’s a shut-\u2060off valve under the sink.' },
+      ],
+      rows: [['Job', [[1, 'Repair a dripping kitchen faucet']]], ['Fixture', [[2, 'Single-handle kitchen faucet']]], ['Issue', [[2, 'Drips from the spout']]], ['Shut-off', [[3, 'Valve under the sink']]]],
+      work: { title: 'Repair a dripping kitchen faucet', line: 'Single-handle faucet, drips from the spout.' },
+      quote: 13500, fee: 1013,
+    },
+    cleaning: {
+      business: 'Kirkland cleaning business', mono: 'KC', scope: 'Full clean, extra time on the kitchen and bathroom', timing: 'Fri, Dec 4, morning',
+      exchanges: [
+        { customer: 'I have guests coming this weekend and need my place cleaned.', assistant: 'How many bedrooms and bathrooms does your home have?' },
+        { customer: 'Two bedrooms and one bathroom.', assistant: 'Anything that needs extra attention, like the kitchen or floors?' },
+        { customer: 'The kitchen and the bathroom, please. I have the cleaning supplies.' },
+      ],
+      rows: [['Job', [[1, 'Clean a home before guests'], [2, 'Clean a 2-bedroom, 1-bathroom home']]], ['Rooms', [[2, '2 bedrooms, 1 bathroom']]], ['Focus', [[3, 'Kitchen and bathroom']]], ['Supplies', [[3, 'You supply them']]]],
+      work: { title: 'Clean a 2-bedroom, 1-bathroom home', line: 'Extra attention on the kitchen and bathroom.' },
+      quote: 16000, fee: 1200,
+    },
+  };
+
+  /* The hero clip for each job, where an approved clip matches it (faucet: a business arriving with its tool bag;
+     cleaning: a cleaner walking up with a vacuum and supplies). */
+  const CLIPS = {
+    tv: { src: 'video/hero-tv', label: 'A man drills a shelf bracket into a living room wall' },
+    faucet: { src: 'video/hero-faucet', label: 'A man carries a tool bag from his truck to a house', once: true },
+    cleaning: { src: 'video/hero-cleaning', label: 'A woman carries a vacuum and cleaning supplies up to a house', once: true },
+  };
+  const ORB = '<span class="hx-orb" aria-hidden="true"><span class="hx-orb__sheen"></span><span class="hx-orb__eyes"><span class="hx-orb__eye"></span><span class="hx-orb__eye"></span></span></span>';
+
+  /* The product's own pacing (scenarios.ts replyDelay); the first reply comes faster so the chat is never idle on load. */
+  const replyDelay = (sc, i) => { if (i === 0) return 650; const r = sc.exchanges[i] && sc.exchanges[i].assistant; return r ? Math.min(1600, Math.max(700, 500 + r.length * 12)) : 1400; };
+  const money = c => '$' + (c / 100).toFixed(2);
+  const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
+  const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const stage = $('#stage');
+  const log = $('[data-log]'), scroller = $('[data-scroll]');
+  const composer = $('[data-composer]'), sendBtn = $('[data-send]'), form = $('[data-form]');
+  const sheet = $('[data-sheet]');
+  const playBtn = $('[data-play]'), announce = $('[data-announce]');
+  const life = $('[data-life]');
+  const askForm = $('[data-ask]'), askInput = $('[data-ask-input]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const FREEZE = /[?&](final|poster)\b/.test(location.search);
+  function fit() { composer.style.height = 'auto'; composer.style.height = Math.min(composer.scrollHeight, 88) + 'px'; }
+
+  /* ---------- the lifecycle: Describe, Quote, Approve, Done (the page's one model) ---------- */
+  const STEP = { describe: 0, quote: 1, approve: 2, done: 3 };
+  function setLife(step) {
+    const n = STEP[step];
+    [...life.children].forEach((li, i) => {
+      li.className = i < n ? 'done' : i === n ? 'now' : '';
+      if (i === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
+  }
+
+  /* ---------- the sheet: fixed height from the first frame; layers crossfade inside it ---------- */
+  let sheetKind = null;
+  const sheetLayer = () => sheet.querySelector('.sheet-layer:not(.is-out)');
+  function setSheet(kind, html, animate) {
+    const old = sheetLayer();
+    if (old && sheetKind === kind) { old.innerHTML = html; return; }
+    const layer = document.createElement('div');
+    layer.className = 'sheet-layer' + (animate && old ? ' is-in' : '');
+    layer.dataset.kind = kind;
+    layer.innerHTML = html;
+    if (old) { if (animate) { old.classList.add('is-out'); setTimeout(() => old.remove(), 260); } else old.remove(); }
+    sheet.appendChild(layer);
+    sheetKind = kind;
+  }
+  function showSheet(on) { stage.classList.toggle('sheet-off', !on); }
+
+  /* the request as it fills: four rows, each pending until the reply that justifies it is on screen */
+  const rowVal = (vals, replied) => { const v = vals.filter(([n]) => n <= replied).pop(); return v ? v[1] : null; };
+  function requestHtml(sc, replied, chatDone) {
+    return `<p class="label">Your request</p><h3 class="sh-title">${chatDone ? 'Ready for quotes' : 'Filling in the details'}</h3>
+      <dl class="sh-rows">${sc.rows.map(([k, vals]) => { const v = rowVal(vals, replied);
+        return `<div data-k="${esc(k)}"><span class="check${v ? '' : ' is-pending'}" aria-hidden="true">${CHECK}</span><dt>${esc(k)}</dt><dd>${v ? esc(v) : 'Asking'}</dd></div>`; }).join('')}</dl>
+      <p class="sh-foot">Local businesses quote once the request is complete.</p>`;
+  }
+  function renderRequest(sc, replied, chatDone, animate) {
+    const l = sheetKind === 'request' && sheetLayer();
+    if (l && animate) {
+      sc.rows.forEach(([k, vals]) => {
+        const row = l.querySelector(`[data-k="${CSS.escape(k)}"]`); const v = rowVal(vals, replied);
+        const dd = row.querySelector('dd'), ck = row.querySelector('.check');
+        if (v && dd.textContent !== v) { dd.style.opacity = 0; setTimeout(() => { dd.textContent = v; dd.style.opacity = ''; ck.classList.remove('is-pending'); }, 120); }
+      });
+      const t = l.querySelector('.sh-title'); const nt = chatDone ? 'Ready for quotes' : 'Filling in the details';
+      if (t.textContent !== nt) { t.style.opacity = 0; setTimeout(() => { t.textContent = nt; t.style.opacity = ''; }, 120); }
+    } else setSheet('request', requestHtml(sc, replied, chatDone), animate);
+  }
+
+  const idHtml = sc => `<div class="q-head"><span class="mono" aria-hidden="true">${esc(sc.mono)}</span><div class="q-id"><p class="q-name">${esc(sc.business)}</p><p class="q-meta">${META}</p></div></div>`;
+  const BEATS = ['Opened your request', 'Sent a quote', 'HustleXP reviewed the quote'];
+  const beatLi = (t, pending, animate) => `<li class="${animate ? 'enter' : ''}"><span class="check${pending ? ' is-pending' : ''}" aria-hidden="true">${CHECK}</span><span>${esc(t)}</span></li>`;
+  /* the review enters with its first beat already pending: never an empty frame */
+  const reviewHtml = sc => `${idHtml(sc)}<div class="said sh-req"><p class="label">Your request</p><p>${esc(sc.work.title)}</p></div><p class="label beats-label">Behind the scenes</p>
+    <ul class="beats">${beatLi(BEATS[0], true, false)}</ul><p class="sh-foot">This example is sped up.</p>`;
+  const quoteHtml = (sc, chosen) => `${idHtml(sc)}<p class="q-scope">${esc(sc.scope)}</p>
+    <p class="label q-label">Quote before tax</p><p class="q-amount">${money(sc.quote + sc.fee)}</p>
+    <dl class="rows"><div><dt>Service price</dt><dd>${money(sc.quote)}</dd></div><div><dt>HustleXP platform fee</dt><dd>${money(sc.fee)}</dd></div><div><dt>Timing</dt><dd>${esc(sc.timing)}</dd></div></dl>
+    <div class="q-act"><span class="q-btn${chosen ? ' is-chosen' : ''}" aria-hidden="true"><span class="q-choose">Choose this quote</span><span class="q-sel"><span class="check">${CHECK}</span>Quote chosen<span class="q-next">Payment comes next</span></span></span></div>`;
+
+  /* ---------- transcript ---------- */
+  function li(role, html, animate, cls = '') {
+    const el = document.createElement('li');
+    el.dataset.role = role;
+    el.className = [cls, animate ? 'enter' : ''].filter(Boolean).join(' ');
+    el.innerHTML = html;
+    log.appendChild(el);
+    toLatest(animate);
+    return el;
+  }
+  const customerLi = (text, a) => li('customer', `<p class="bubble"><span class="sr-only">You: </span>${esc(text)}</p>`, a);
+  const assistantLi = (text, a) => li('assistant', `<p class="say"><span class="sr-only">HustleXP: </span>${esc(text)}</p>`, a);
+  /* the product's thinking row (ConversationParts Thinking): the orb beside one line, the only place the orb appears */
+  function thinkingLi(text = 'Reading your message') {
+    const el = li('assistant', `<span class="thinking" aria-hidden="true">${ORB}<span>${esc(text)}</span></span><span class="sr-only">${esc(text)}</span>`, true);
+    el.setAttribute('role', 'status');
+    stage.classList.add('is-working');
+    return el;
+  }
+  function doneThinking(el) { el.remove(); stage.classList.remove('is-working'); }
+  const readyHtml = sc => `<p class="say"><span class="sr-only">HustleXP: </span>Got it. Here’s your request.</p>
+    <div class="ready"><span class="check" aria-hidden="true">${CHECK}</span><p class="ui-title">${esc(sc.work.title)}</p><p>${esc(sc.work.line)}</p></div>`;
+  const readyLi = (sc, a) => li('assistant', readyHtml(sc), a, 'ready-li');
+
+  function toLatest(smooth) {
+    requestAnimationFrame(() => {
+      const max = scroller.scrollHeight - scroller.clientHeight;
+      scroller.scrollTo({ top: Math.max(0, max), behavior: smooth && !reduce.matches ? 'smooth' : 'auto' });
+    });
+  }
+  /* The resting view (round G): no divider. The whole conversation if it fits; otherwise it rests on the last clean
+     exchange: the request (or, on a phone, the quote) whole at the bottom, the answer and HustleXP's question above it,
+     earlier messages scrolled up under the top fade. The panels are sized so the default job (TV) fits whole. */
+  function restView() {
+    requestAnimationFrame(() => {
+      const max = scroller.scrollHeight - scroller.clientHeight;
+      if (max <= 1) { scroller.scrollTo({ top: 0 }); return; }
+      scroller.scrollTo({ top: max });   /* the end (the request or the quote) always whole */
+    });
+  }
+
+  /* the phone layout shows the same review and quote inside the conversation, as one message that changes */
+  let mItem = null;
+  function setMobileCard(html, animate, label) {
+    if (!mItem) { mItem = li('assistant', `<section class="m-card"></section>`, animate, 'm-only'); }
+    const card = mItem.firstElementChild;
+    card.setAttribute('aria-label', label);
+    if (animate) { card.classList.remove('enter'); void card.offsetWidth; card.classList.add('enter'); }
+    card.innerHTML = html;
+    toLatest(animate);
+  }
+  /* add a beat (the first is already pending), then resolve it to a check */
+  async function beat(n) {
+    const t = BEATS[n - 1];
+    for (const root of [sheetLayer(), mItem && mItem.firstElementChild]) {
+      if (!root || n === 1) continue;
+      root.querySelector('.beats').insertAdjacentHTML('beforeend', beatLi(t, true, true));
+    }
+    toLatest(true);
+    await wait(420);
+    document.querySelectorAll('.beats .check.is-pending').forEach(c => c.classList.remove('is-pending'));
+    say(t);
+  }
+  function say(text) { announce.textContent = ''; setTimeout(() => { announce.textContent = text; }, 30); }
+
+  /* ---------- the virtual clock: pausable waits ---------- */
+  let vt = 0, lastTs = null, playing = false, userPaused = false, offscreen = false, hovering = false;
+  const sleepers = new Set();
+  function frame(ts) {
+    if (lastTs !== null && playing) vt += Math.min(ts - lastTs, 100);
+    lastTs = ts;
+    for (const s of [...sleepers]) if (vt >= s.at || s.skip()) { sleepers.delete(s); s.resolve(); }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  const CANCELLED = Symbol('cancelled');
+  const run = { id: 0, active: false, skipping: false, cursor: 0 };
+  function wait(ms, skippable = false) {
+    const id = run.id;
+    run.cursor = Math.max(run.cursor, vt - 50) + ms;
+    const at = run.cursor;
+    return new Promise((resolve, reject) => {
+      sleepers.add({ at, skip: () => skippable && run.skipping, resolve: () => { if (skippable && run.skipping) run.cursor = vt; return id === run.id ? resolve() : reject(CANCELLED); } });
+    });
+  }
+  function updatePlaying() {
+    playing = run.active && !userPaused && !offscreen && !hovering;
+    stage.classList.toggle('is-paused', !playing);
+  }
+  function setControl(mode) {
+    playBtn.dataset.mode = mode;
+    playBtn.textContent = { pause: 'Pause example', play: 'Play example', replay: 'Replay example' }[mode];
+  }
+  function cancel() { stage.classList.remove('is-working'); run.id++; run.active = false; run.skipping = false; sleepers.clear(); updatePlaying(); }
+
+  /* ---------- scenes ---------- */
+  let current = 'tv';
+  function setState(s) { stage.dataset.state = s || ''; }
+  function reset(key) {
+    current = key;
+    if (window.hxVideo) window.hxVideo.heroClip(key, CLIPS[key]);
+    mItem = null;
+    log.innerHTML = '';
+    composer.value = ''; composer.style.height = ''; composer.readOnly = true; composer.placeholder = 'Type your answer';
+    sendBtn.disabled = true;
+    setState('chat'); setLife('describe');
+    stage.dataset.live = '';
+    document.querySelectorAll('[data-chips] .btn-sec').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.key === key)));
+  }
+  function renderFinal(key) {
+    cancel();
+    reset(key);
+    const sc = SCENARIOS[key];
+    sc.exchanges.forEach(e => { customerLi(e.customer, false); if (e.assistant) assistantLi(e.assistant, false); });
+    readyLi(sc, false);
+    composer.placeholder = 'Add or correct anything';
+    setSheet('quote', quoteHtml(sc, true), false);
+    showSheet(true);
+    setMobileCard(quoteHtml(sc, true), false, 'Example quote');
+    setState('quote'); setLife('done');
+    restView();
+    setControl('replay');
+    playBtn.hidden = false;
+  }
+  async function typeIn(text) {
+    composer.value = '';
+    sendBtn.disabled = false;
+    for (let i = 1; i <= text.length; i++) {
+      if (run.skipping) { composer.value = text; break; }
+      composer.value = text.slice(0, i); fit();
+      await wait(22);
+    }
+    await wait(220, true);
+  }
+  async function play(key) {
+    cancel();
+    own = false;
+    reset(key);
+    const sc = SCENARIOS[key];
+    run.active = true; run.cursor = vt;
+    const id = run.id;
+    setControl('pause'); playBtn.hidden = false; userPaused = false; updatePlaying();
+    /* the sheet is there from the first frame, at its final size: the request it is about to fill */
+    renderRequest(sc, 0, false, false); showSheet(true);
+    try {
+      const n = sc.exchanges.length;
+      for (let i = 0; i < n; i++) {
+        const ex = sc.exchanges[i];
+        /* The first message is already on screen when the page paints: the chat never starts empty. */
+        if (i > 0) {
+          await typeIn(ex.customer);
+          run.skipping = false;
+          sendBtn.classList.add('is-pressed'); await wait(120); sendBtn.classList.remove('is-pressed');
+        }
+        composer.value = ''; fit(); sendBtn.disabled = true;
+        customerLi(ex.customer, i > 0);
+        await wait(i === 0 ? 300 : 160);
+        const t = thinkingLi();
+        await wait(replyDelay(sc, i));
+        doneThinking(t);
+        const last = i === n - 1;
+        if (ex.assistant) assistantLi(ex.assistant, true); else readyLi(sc, true);
+        renderRequest(sc, i + 1, last, true);
+        composer.placeholder = last ? 'Add or correct anything' : 'Type your answer';
+        await wait(last ? 1400 : 900);
+      }
+      setState('review'); setLife('quote');
+      setSheet('review', reviewHtml(sc), true);
+      setMobileCard(reviewHtml(sc), true, 'Behind the scenes');
+      await wait(600);
+      for (let b = 1; b <= 3; b++) { await beat(b); await wait(b < 3 ? 520 : 900); }
+      setState('quote'); setLife('approve');
+      setSheet('quote', quoteHtml(sc, false), true);
+      setMobileCard(quoteHtml(sc, false), true, 'Example quote');
+      say(`Example quote from a ${sc.business}: ${money(sc.quote + sc.fee)} before tax, reviewed by HustleXP.`);
+      await wait(1800);
+      const btns = document.querySelectorAll('#stage .q-btn');
+      btns.forEach(b => b.classList.add('is-pressed')); await wait(140);
+      btns.forEach(b => { b.classList.remove('is-pressed'); b.classList.add('is-chosen'); });
+      setLife('done');
+      say('Quote chosen. Payment comes next.');
+      await wait(240);
+      if (id === run.id) { run.active = false; updatePlaying(); setControl('replay'); restView(); }
+    } catch (e) { if (e !== CANCELLED) throw e; }
+  }
+
+/* ---------- the visitor's own words: stop the script; no reply is ever faked ---------- */
+  let own = false;
+  function takeOver() {
+    if (own) return;
+    own = true;
+    cancel();
+    log.innerHTML = '';
+    li('assistant', `<p class="say">What can we help you with? Tell us what needs doing. We’ll work through the details together.</p>`, false);
+    showSheet(false);
+    setState('chat'); setLife('describe');
+    playBtn.hidden = true;
+    composer.readOnly = false;
+    composer.value = '';
+    composer.placeholder = 'For example: assemble a dresser and clean the living room';
+    $('[data-composer-label]').textContent = 'Describe what you need done';
+    sendBtn.disabled = true;
+    document.querySelectorAll('[data-chips] .btn-sec').forEach(c => c.setAttribute('aria-pressed', 'false'));
+  }
+  /* Hands the visitor's words to /get-help, where the real intake asks the real first question. */
+  function handOff(text) {
+    try { sessionStorage.setItem('hx-intake-draft', text); } catch (_) {}
+    customerLi(text, !reduce.matches);
+    thinkingLi('Opening HustleXP');
+    composer.value = ''; fit(); sendBtn.disabled = true;
+    setTimeout(() => window.location.assign('/get-help'), reduce.matches ? 0 : 450);
+  }
+  composer.addEventListener('pointerdown', () => { if (!own) takeOver(); });
+  composer.addEventListener('keydown', e => {
+    if (own) {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); }
+      return;
+    }
+    if (e.key === 'Tab' || e.key === 'Shift' || e.key === 'Escape' || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'Enter') { e.preventDefault(); if (run.active && composer.value) run.skipping = true; return; }
+    takeOver();
+  });
+  composer.addEventListener('input', () => { fit(); if (own) { sendBtn.disabled = !composer.value.trim(); askInput.value = composer.value; } });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!own) { if (run.active && composer.value) run.skipping = true; return; }
+    const text = composer.value.trim();
+    if (text) handOff(text);
+  });
+  /* The hero input drives the same chat: what you type shows in the chat's composer, Enter hands it off. */
+  /* Round G: only where the chat sits beside the input (the two-column hero). Below 1200 the chat is further down the
+     page, so typing up here leaves the example alone and Enter goes straight to /get-help with the words kept. */
+  const beside = window.matchMedia('(min-width: 1200px)');
+  askInput.addEventListener('pointerdown', () => { if (!own && beside.matches) takeOver(); });
+  askInput.addEventListener('keydown', e => {
+    if (own || !beside.matches || e.key === 'Tab' || e.key === 'Shift' || e.key === 'Escape' || e.key === 'Enter' || e.metaKey || e.ctrlKey || e.altKey) return;
+    takeOver();
+  });
+  askInput.addEventListener('input', () => { if (!beside.matches && !own) return; if (!own) takeOver(); composer.value = askInput.value; fit(); sendBtn.disabled = !askInput.value.trim(); });
+  askForm.addEventListener('submit', e => {
+    const text = askInput.value.trim();
+    if (!text) return; /* an empty pill is the plain "Describe your task" button: /get-help */
+    e.preventDefault();
+    if (!beside.matches && !own) { try { sessionStorage.setItem('hx-intake-draft', text); } catch (_) {} window.location.assign('/get-help'); return; }
+    if (!own) takeOver();
+    handOff(text);
+  });
+
+  /* ---------- controls ---------- */
+  playBtn.addEventListener('click', () => {
+    const mode = playBtn.dataset.mode;
+    if (mode === 'replay') { if (reduce.matches) renderFinal(current); else play(current); return; }
+    userPaused = mode === 'pause';
+    setControl(userPaused ? 'play' : 'pause');
+    updatePlaying();
+  });
+  document.querySelectorAll('[data-chips]').forEach(group => {
+    group.addEventListener('click', e => {
+      const b = e.target.closest('.btn-sec');
+      if (!b) return;
+      own = false;
+      askInput.value = '';
+      $('[data-composer-label]').textContent = 'Message HustleXP (example message, written for you)';
+      if (reduce.matches) renderFinal(b.dataset.key); else play(b.dataset.key);
+    });
+  });
+  /* Hovering inside the chat pauses it (WCAG 2.2.2); leaving the view pauses it too. */
+  const panel = $('.panel', stage);
+  panel.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovering = true; updatePlaying(); } });
+  panel.addEventListener('pointerleave', () => { hovering = false; updatePlaying(); });
+  const io = new IntersectionObserver(([entry]) => { offscreen = entry.intersectionRatio < 0.35; updatePlaying(); }, { threshold: [0, 0.35, 1] });
+  io.observe(stage);
+  let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (playBtn.dataset.mode === 'replay' && !own) restView(); else toLatest(false); }, 120); });
+
+  /* Geometry: the chat's top meets the H1's top and its bottom meets the copy's last line (two-column hero only). */
+  const h1 = $('#hero-h'), lastLine = $('.hero .area');
+  function align() {
+    if (!window.matchMedia('(min-width: 1200px)').matches) { stage.style.removeProperty('--chat-top'); stage.style.removeProperty('--chat-h'); return; }
+    const s = stage.getBoundingClientRect().top, t = h1.getBoundingClientRect().top, b = lastLine.getBoundingClientRect().bottom;
+    stage.style.setProperty('--chat-top', Math.round(t - s) + 'px');
+    stage.style.setProperty('--chat-h', Math.max(530, Math.round(b - t)) + 'px');   /* never shorter than the resting exchange */
+  }
+  align();
+  if (document.fonts) document.fonts.ready.then(() => { align(); if (playBtn.dataset.mode === 'replay') restView(); });
+  window.addEventListener('resize', align);
+
+  window.hxDemo = { play, renderFinal, pause: () => { userPaused = true; updatePlaying(); }, resume: () => { userPaused = false; updatePlaying(); }, time: () => vt, state: () => stage.dataset.state, mode: () => playBtn.dataset.mode };
+
+  /* The script plays on load only where the visitor can watch it (the stage mostly on screen, as in the two-column
+     hero). Elsewhere the chat rests on its finished state and Replay plays it: never an empty first state on arrival. */
+  const rect = stage.getBoundingClientRect();
+  const seen = Math.max(0, Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0)) / Math.max(1, rect.height);
+  if (reduce.matches || FREEZE || seen < 0.6) renderFinal('tv');
+  else play('tv');
+})();
+
+/* ---------- How it works (round H): each tile's product state plays once when the tile comes into view.
+   The markup is the final state; this only holds the parts back and lets them in, so reduced motion, ?poster and no
+   script all show the finished tiles. ---------- */
+(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&](final|poster)\b/.test(location.search) || !('IntersectionObserver' in window)) return;
+  const tiles = [...document.querySelectorAll('.how .tile')];
+  tiles.forEach(t => t.classList.add('hiw-wait'));
+  function playTile(t) {
+    t.querySelectorAll('[data-fx]').forEach(el => setTimeout(() => el.classList.add('is-in'), +el.dataset.at || 0));
+    t.querySelectorAll('[data-think]').forEach(el => {
+      const [on, off] = el.dataset.think.split('-').map(Number);
+      setTimeout(() => el.classList.add('on'), on); setTimeout(() => el.classList.remove('on'), off);
+    });
+  }
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting && e.intersectionRatio >= 0.4) { io.unobserve(e.target); playTile(e.target); }
+  }), { threshold: [0, 0.4] });
+  tiles.forEach(t => io.observe(t));
+})();
+
+/* ---------- nav: the button appears once the hero's own button has scrolled away ---------- */
+(() => {
+  const nav = document.querySelector('[data-nav]');
+  const ask = document.querySelector('[data-ask]');
+  new IntersectionObserver(([e]) => { nav.classList.toggle('show-cta', !e.isIntersecting && e.boundingClientRect.top < 0); }, { threshold: 0 }).observe(ask);
+  const onScroll = () => nav.classList.toggle('is-stuck', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+
+/* ---------- FAQ: independent disclosures ---------- */
+(() => {
+  document.querySelectorAll('.faq-q').forEach(b => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(open));
+    document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
+  }));
+})();
+
+/* ---------- the closing input: the same hand-off as the hero, to /get-help with the words kept ---------- */
+(() => {
+  document.querySelectorAll('[data-ask-simple]').forEach(f => f.addEventListener('submit', e => {
+    const input = f.querySelector('input');
+    const text = input.value.trim();
+    if (!text) return;
+    e.preventDefault();
+    try { sessionStorage.setItem('hx-intake-draft', text); } catch (_) {}
+    window.location.assign('/get-help');
+  }));
+})();
+
+</script>
+</body>
+</html>

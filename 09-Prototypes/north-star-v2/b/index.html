@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HustleXP: your to-do list, handled</title>
+<link rel="preload" href="../../../assets/fonts/manrope-variable.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face {
+  font-family: "Manrope";
+  src: url(../../../assets/fonts/manrope-variable.ttf) format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  /* The field: between the mark's deep face (#3701E1) and its middle face, flat. White on it 8.9:1. */
+  --field: #4a12d8;
+  --field-ink: #ffffff;
+  --field-ink-soft: #ebe5ff;
+  --field-line: rgba(255, 255, 255, 0.42);
+  --canvas: #07060b;
+  --chat: #0d0b12;
+  --card: #15121b;
+  --raised: #1f1b26;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --ink: #f5f4f2;
+  --ink-muted: #d1ccd5;
+  --ink-dim: #b5afbd;
+  /* Light product cards (the floating states): ink on white, as Airtasker's earnings cards */
+  --paper: #ffffff;
+  --paper-ink: #15121b;
+  --paper-muted: #57525f;
+  --paper-line: #e7e4ec;
+  --paper-soft: #f4f2f7;
+  --signal: #7c3aed;
+  --signal-hover: #6d28d9;
+  --violet-edge: rgba(139, 92, 246, 0.55);
+  --violet-tint: rgba(124, 58, 237, 0.16);
+  --focus: #b69cff;
+  --lift: 0 24px 48px -12px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.35);
+  --lift-high: 0 32px 64px -16px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.4);
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --fast: 120ms;
+  --base: 200ms;
+  --slow: 320ms;
+  --wrap: 1344px;
+  --gut: 48px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--canvas); color: var(--ink); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: "Manrope", system-ui, sans-serif; font-size: 18px; line-height: 1.55; font-weight: 500; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, p, ol, ul, dl, dd, figure { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+img, video { display: block; max-width: 100%; }
+button, textarea, input { font: inherit; color: inherit; }
+a { color: var(--focus); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+html:not(.js) .needs-js { display: none !important; }
+main { overflow-x: clip; }
+.wrap { max-width: calc(var(--wrap) + 2 * var(--gut)); margin: 0 auto; padding: 0 var(--gut); }
+.on-field :focus-visible { outline-color: #ffffff; }
+
+/* ================= 1. the violet field: nav + hero ================= */
+.field { position: relative; display: flow-root; background: var(--field); color: var(--field-ink); }
+.nav { position: relative; z-index: 5; height: 80px; }
+.nav-in { height: 100%; display: flex; align-items: center; gap: 32px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--field-ink); text-decoration: none; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+/* The mark sits on its own night tile: on the field its deep face would disappear. */
+.brand-mark { flex: none; width: 36px; height: 36px; padding: 0; border: 0; display: grid; place-items: center; border-radius: 9px; background: var(--canvas); }
+.brand-mark img { width: 24px; height: 24px; max-width: none; }
+.nav-links { display: flex; gap: 4px; }
+.nav-links a, .nav-right a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--field-ink-soft); text-decoration: none; font-size: 16px; font-weight: 600; border-radius: 8px; }
+.nav-links a:hover, .nav-right a:hover { color: var(--field-ink); background: rgba(255, 255, 255, 0.08); }
+.nav-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.nav-right .btn-outline { border: 1.5px solid var(--field-line); padding: 0 18px; color: var(--field-ink); font-weight: 700; border-radius: 22px; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 760px; column-gap: 24px; align-items: start; padding-top: 16px; padding-bottom: 40px; }
+.copy { padding-top: 40px; }
+.copy h1 { font-size: 106px; line-height: 0.92; font-weight: 800; letter-spacing: -0.05em; color: var(--field-ink); }
+.promise { margin-top: 26px; font-size: 20px; line-height: 1.5; color: var(--field-ink-soft); max-width: 25em; }
+
+/* The input is the action: a white pill, the hero is the form (DoorDash, Uber). */
+.ask { margin-top: 32px; max-width: 540px; }
+.ask-pill { display: flex; align-items: center; gap: 8px; height: 60px; padding: 6px 6px 6px 22px; border-radius: 30px; background: #ffffff; box-shadow: 0 18px 40px -18px rgba(18, 4, 60, 0.7); }
+.ask-pill:focus-within { outline: 2px solid #ffffff; outline-offset: 3px; }
+.ask-pill input { flex: 1; min-width: 0; height: 48px; border: 0; background: none; padding: 0; font-size: 17px; font-weight: 600; color: var(--paper-ink); outline: none; }
+.ask-pill input::placeholder { color: #5f5a69; font-weight: 500; }
+.ask-go { flex: none; display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 22px; border: 0; border-radius: 24px; background: var(--signal); color: #ffffff; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer; transition: background-color var(--fast) var(--ease); } /* avoid-ai-design-ignore: C2 (the page's one flat violet action on this screen, white 5.7:1) */
+.ask-go:hover { background: var(--signal-hover); }
+.ask-go:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+.examples { margin-top: 24px; }
+.examples-label { font-size: 15px; font-weight: 700; color: var(--field-ink-soft); }
+.chips { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1.5px solid rgba(255, 255, 255, 0.4); border-radius: 22px; background: transparent; font-size: 15px; font-weight: 700; color: var(--field-ink); cursor: pointer; white-space: nowrap; transition: border-color var(--fast) var(--ease), background-color var(--fast) var(--ease); }
+.chip:hover { border-color: rgba(255, 255, 255, 0.8); }
+.chip[aria-pressed="true"] { border-color: #ffffff; background: rgba(7, 6, 11, 0.3); }
+.area { margin-top: 28px; display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: var(--field-ink-soft); max-width: 40ch; }
+.area svg { flex: none; margin-top: 3px; }
+
+/* ---------- stage: one photo, the chat, one floating state at a time ---------- */
+.stage { position: relative; width: 760px; height: 760px; }
+.photo { position: absolute; left: 196px; top: 0; width: 564px; height: 752px; border-radius: 28px; overflow: hidden; background: #2a2620; }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transform: scaleX(-1); }
+
+.panel { position: absolute; left: 40px; top: 132px; width: 340px; height: 452px; z-index: 3; display: flex; flex-direction: column; border-radius: 22px; background: var(--chat); border: 1px solid var(--line); box-shadow: var(--lift-high); color: var(--ink); overflow: hidden; } /* avoid-ai-design-ignore: K2 (North Star rule 2: product cards floating over the photo carry the elevation token) */
+.panel-head { flex: none; display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 6px 0 18px; border-bottom: 1px solid var(--line); }
+.panel-head img { width: 20px; height: 20px; }
+.panel-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+.tag { flex: none; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border: 1px solid var(--line-strong); border-radius: 6px; font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+.ctl { flex: none; margin-left: auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: var(--ink-muted); font-size: 14px; font-weight: 700; cursor: pointer; }
+.ctl:hover { background: rgba(255, 255, 255, 0.06); color: var(--ink); }
+.summary { display: none; }
+.ctl span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.scroll { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; transition: opacity var(--slow) var(--ease); }
+.scroll::-webkit-scrollbar { display: none; }
+.log { display: flex; flex-direction: column; gap: 18px; padding: 18px 16px 20px; }
+.log > li[data-role="customer"] { display: flex; justify-content: flex-end; }
+.bubble { max-width: 88%; padding: 10px 14px; border: 1px solid var(--violet-edge); border-radius: 16px; background: #150f20; font-size: 15px; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; }
+.say { font-size: 15px; line-height: 1.6; color: #ebe8ee; max-width: 32ch; }
+.empty { padding: 20px 2px 0; }
+.empty h3 { font-size: 22px; font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; }
+.empty p { margin-top: 8px; font-size: 15px; line-height: 1.55; color: var(--ink-dim); max-width: 30ch; }
+.thinking { display: flex; align-items: center; gap: 10px; min-height: 28px; font-size: 14px; color: var(--ink-dim); }
+.dots { display: inline-flex; gap: 4px; }
+.dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--ink-dim); animation: hx-dot 1.1s var(--ease) infinite; }
+.dots i:nth-child(2) { animation-delay: 0.15s; }
+.dots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes hx-dot { 0%, 60%, 100% { opacity: 0.35; } 30% { opacity: 1; } }
+.is-paused .dots i { animation-play-state: paused; }
+
+.ready { margin-top: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.ready h3 { font-size: 16px; font-weight: 800; line-height: 1.35; letter-spacing: -0.01em; }
+.group { margin-top: 10px; }
+.group-label { font-size: 13px; font-weight: 700; color: var(--ink-dim); }
+.facts { margin-top: 4px; display: grid; gap: 4px; }
+.facts > div { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 10px; }
+.facts dt { font-size: 13px; line-height: 1.5; color: var(--ink-dim); }
+.facts dd { font-size: 14px; line-height: 1.5; color: var(--ink); }
+.plain { margin-top: 4px; font-size: 14px; line-height: 1.5; color: var(--ink); }
+.ready .actions { margin-top: 14px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border: 1px solid transparent; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; transition: background-color var(--fast) var(--ease), transform var(--fast) var(--ease); }
+/* Illustration buttons stay secondary: the screen's one violet action is the hero input. */
+.btn-quiet { background: var(--raised); color: var(--ink); border-color: var(--line-strong); }
+.btn-quiet[aria-disabled="true"] { color: var(--ink-dim); }
+.btn.is-pressed { transform: scale(0.98); }
+
+.compose { flex: none; padding: 10px 12px 10px; border-top: 1px solid var(--line); background: var(--chat); }
+.composer { display: flex; align-items: flex-end; gap: 8px; padding: 5px 5px 5px 14px; border: 1px solid rgba(139, 92, 246, 0.38); border-radius: 22px; background: #08060d; }
+.composer:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.composer textarea { flex: 1; min-width: 0; height: 44px; max-height: 88px; resize: none; border: 0; background: none; padding: 11px 0; font-size: 15px; line-height: 22px; color: var(--ink); outline: none; overflow-y: auto; }
+.composer textarea::placeholder { color: var(--ink-dim); }
+.composer textarea:placeholder-shown { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.send { flex: none; min-height: 44px; padding: 0 16px; border-radius: 22px; background: #2b2238; color: #ffffff; border: 1px solid rgba(182, 156, 255, 0.5); }
+.send:disabled { background: rgba(255, 255, 255, 0.06); color: var(--ink-dim); border-color: transparent; cursor: default; }
+.compose-note { margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--ink-dim); text-align: center; }
+.stage-cap { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--field-ink-soft); max-width: 44ch; }
+
+/* ---------- the floating states: one at a time, crossfading ---------- */
+.state { position: absolute; z-index: 4; right: -28px; bottom: 56px; width: 312px; border-radius: 18px; background: var(--paper); color: var(--paper-ink); box-shadow: var(--lift-high); opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease), visibility 0s linear var(--slow); } /* avoid-ai-design-ignore: K2 (floating product state over the photo: elevation token) */
+.state.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease), visibility 0s; }
+.st-k { font-size: 13px; font-weight: 700; color: var(--paper-muted); }
+.st-progress { padding: 18px; }
+.st-title { margin-top: 4px; font-size: 19px; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; }
+.bar { margin-top: 12px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.bar i { height: 5px; border-radius: 3px; background: #e4e0ea; transition: background-color var(--slow) var(--ease); }
+.bar i.on { background: var(--signal); }
+.st-count { margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--paper-muted); }
+.st-work { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--paper-line); }
+.st-work .facts dt { color: var(--paper-muted); }
+.st-work .facts dd { color: var(--paper-ink); font-weight: 600; }
+.st-item { margin-top: 4px; font-size: 15px; font-weight: 800; line-height: 1.35; }
+.st-review { padding: 16px 18px; }
+.beats { margin-top: 8px; display: grid; gap: 10px; }
+.beats li { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 10px; font-size: 15px; font-weight: 800; line-height: 1.35; }
+.beats .mk { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 11px; background: #ede7ff; color: #4c1d95; }
+.beats .detail { grid-column: 2; margin-top: 2px; font-size: 13px; font-weight: 500; color: var(--paper-muted); }
+.st-note { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--paper-line); font-size: 13px; line-height: 1.45; color: var(--paper-muted); }
+.st-quote { width: 336px; padding: 18px; bottom: -16px; }
+.st-quote .q-note { display: none; }
+.q-head { display: flex; align-items: center; gap: 12px; }
+.q-mark { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; background: var(--paper-soft); font-size: 13px; font-weight: 800; color: var(--paper-ink); }
+.q-name { flex: 1; min-width: 0; font-size: 16px; font-weight: 800; line-height: 1.3; }
+.pill { flex: none; display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 13px; font-size: 13px; font-weight: 800; white-space: nowrap; }
+.pill-open { background: #fff1e6; color: #8a3b00; }
+.pill-chosen { background: #ede7ff; color: #4c1d95; }
+.q-price { margin-top: 14px; }
+.q-label { font-size: 13px; font-weight: 700; color: var(--paper-muted); }
+.q-amount { margin-top: 2px; font-size: 52px; font-weight: 800; line-height: 1.05; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.rows { margin-top: 12px; display: grid; gap: 4px; font-size: 14px; }
+.rows > div { display: flex; justify-content: space-between; gap: 12px; color: var(--paper-muted); }
+.rows dd { color: var(--paper-ink); font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.rows .tax dd { font-weight: 600; color: var(--paper-muted); }
+.q-note { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--paper-line); font-size: 14px; line-height: 1.5; color: var(--paper-ink); }
+.q-act { margin-top: 14px; }
+.btn-ink { width: 100%; background: var(--paper-ink); color: #ffffff; }
+.q-sel { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; background: #ede7ff; font-size: 14px; color: #3b1a78; }
+.q-sel strong { font-weight: 800; margin-right: 4px; }
+.q-reviewed { display: none; }
+
+.enter { animation: hx-rise var(--base) var(--ease) both; }
+.tick { animation: hx-rise var(--base) var(--ease) both; }
+@keyframes hx-rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* ================= 2. trust: one display promise, two plain rows (airtasker-trust-safety) ================= */
+.trust { padding-top: 136px; padding-bottom: 136px; display: grid; grid-template-columns: 640px minmax(0, 1fr); column-gap: 96px; align-items: center; }
+.t-figure { position: relative; height: 740px; }
+/* A flat block of the field behind the photo: the same violet, a second, smaller plane. */
+.t-block { position: absolute; left: 0; top: 120px; width: 420px; height: 580px; border-radius: 28px; background: var(--field); }
+.t-photo { position: absolute; left: 72px; top: 56px; width: 520px; height: 640px; border-radius: 28px; overflow: hidden; background: #3a3a36; }
+.t-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 58% 50%; }
+.chipcard { position: absolute; z-index: 2; background: var(--paper); color: var(--paper-ink); border-radius: 16px; box-shadow: var(--lift); } /* avoid-ai-design-ignore: K2 (status chips floating over the trust photo: elevation token) */
+.c-review { left: 0; top: 0; width: 344px; padding: 16px 18px; }
+.c-review .row { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 12px; }
+.c-review .row + .row { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--paper-line); }
+.c-review .t { font-size: 16px; font-weight: 800; line-height: 1.35; }
+.c-review .d { grid-column: 2; margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--paper-muted); }
+.ok { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 12px; background: #ede7ff; color: #4c1d95; }
+.dotmk { width: 24px; height: 24px; display: grid; place-items: center; }
+.dotmk i { width: 8px; height: 8px; border-radius: 4px; background: #8d8796; }
+.c-proof { left: 336px; top: 456px; width: 324px; padding: 14px; }
+.c-proof .top { display: flex; gap: 12px; align-items: center; }
+.c-proof img { flex: none; width: 76px; height: 76px; border-radius: 10px; object-fit: cover; }
+.c-proof .t { font-size: 16px; font-weight: 800; line-height: 1.3; }
+.c-proof .job { margin-top: 2px; font-size: 14px; line-height: 1.4; color: var(--paper-muted); }
+.track { margin-top: 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.track span { display: block; }
+.track i { display: block; height: 5px; border-radius: 3px; background: #e4e0ea; }
+.track .on i { background: var(--signal); }
+.track .now i { background: #4c1d95; }
+.track b { display: block; margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--paper-muted); white-space: nowrap; }
+.track .now b { color: var(--paper-ink); font-weight: 800; }
+.c-done { left: 24px; top: 628px; display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 22px 0 14px; border-radius: 27px; font-size: 16px; font-weight: 800; }
+.t-cap { position: absolute; right: 48px; top: 712px; font-size: 13px; color: var(--ink-dim); }
+.t-text h2 { font-size: 72px; line-height: 0.98; font-weight: 800; letter-spacing: -0.045em; max-width: 8ch; }
+.t-lead { margin-top: 22px; font-size: 20px; line-height: 1.5; color: var(--ink-muted); max-width: 30ch; }
+.promises { margin-top: 44px; display: grid; gap: 28px; }
+.promises li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; padding-top: 28px; border-top: 1px solid var(--line); }
+.p-ic { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: var(--raised); color: var(--focus); }
+.promises h3 { font-size: 24px; line-height: 1.25; font-weight: 800; letter-spacing: -0.02em; }
+.promises p { grid-column: 2; margin-top: 6px; font-size: 18px; line-height: 1.55; color: var(--ink-muted); max-width: 38ch; }
+.t-act { margin-top: 44px; }
+.btn-solid { display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border-radius: 28px; background: var(--signal); color: #fff; font-size: 17px; font-weight: 800; text-decoration: none; transition: background-color var(--fast) var(--ease); } /* avoid-ai-design-ignore: C2 (the one flat violet button on this screen) */
+.btn-solid:hover { background: var(--signal-hover); }
+
+/* ================= 2b. the bright field after the hero: trust on pale lilac (airtasker-trust-safety, doordash yellow field) ================= */
+.band-light { background: #f3f0fb; color: var(--paper-ink); }
+.band-light :focus-visible { outline-color: #4c1d95; }
+.band-light .trust { padding-top: 128px; padding-bottom: 128px; }
+.band-light .t-text h2 { color: var(--paper-ink); }
+.band-light .t-lead { color: #4a4555; }
+.band-light .promises li { border-top-color: rgba(21, 18, 27, 0.12); }
+.band-light .p-ic { background: #e4dcfb; color: #4c1d95; }
+.band-light .promises h3 { color: var(--paper-ink); }
+.band-light .promises p { color: #4a4555; }
+.band-light .t-cap { color: #5f5a69; }
+.band-light .chipcard { box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.3), 0 2px 6px rgba(0, 0, 0, 0.1); } /* avoid-ai-design-ignore: K2 (chips over the photo on the light field: a lighter elevation) */
+
+/* ================= 3. services: lit tiles at mixed scale (uber-explore-service-cards, Thumbtack) ================= */
+.services { padding-top: 128px; padding-bottom: 136px; }
+.sec-head h2 { font-size: 64px; line-height: 1.02; font-weight: 800; letter-spacing: -0.045em; }
+.sec-head h2 span { display: block; color: #8f899a; }
+.svc-grid { margin-top: 56px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 300px; gap: 20px; }
+.svc { position: relative; display: block; overflow: hidden; border-radius: 24px; background: #efedf3; color: var(--paper-ink); text-decoration: none; padding: 28px; transition: background-color var(--fast) var(--ease); }
+.svc:hover { background: #ffffff; }
+.svc:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.svc h3 { position: relative; z-index: 1; font-size: 26px; line-height: 1.15; font-weight: 800; letter-spacing: -0.03em; max-width: 9ch; }
+.svc .go { position: absolute; z-index: 1; left: 28px; bottom: 28px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 22px; background: var(--paper-ink); color: #ffffff; font-size: 15px; font-weight: 800; }
+.svc img { position: absolute; z-index: 0; right: 12px; bottom: -10px; width: 250px; height: 250px; object-fit: contain; object-position: 100% 100%; }
+.svc-li { display: contents; }
+.svc-lg { grid-column: span 6; }
+.svc-lg img { right: 40px; }
+.svc-lg h3 { font-size: 40px; max-width: 8ch; }
+.svc-sm { grid-column: span 3; }
+.svc-grid .r1 { grid-row: 1; }
+.svc-grid { grid-template-rows: 300px 300px; }
+.svc-more { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.svc-more p { margin-right: 8px; font-size: 18px; font-weight: 700; color: var(--ink-muted); }
+.svc-chip { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border: 1.5px solid var(--line-strong); border-radius: 24px; color: var(--ink); text-decoration: none; font-size: 16px; font-weight: 700; transition: border-color var(--fast) var(--ease), background-color var(--fast) var(--ease); }
+.svc-chip:hover { border-color: rgba(255, 255, 255, 0.5); background: rgba(255, 255, 255, 0.04); }
+
+/* ================= 4. how it works: a bento of the real product, the quote as the crossbar (pin7, flowform) ================= */
+.how { padding-top: 136px; padding-bottom: 136px; }
+.bento { margin-top: 56px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 470px 470px 540px; gap: 20px; }
+.tile { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 24px; background: #110e17; padding: 32px; isolation: isolate; }
+.tile h3 { font-size: 30px; font-weight: 800; line-height: 1.12; letter-spacing: -0.03em; }
+.tile .t-line { margin-top: 10px; font-size: 18px; line-height: 1.5; color: var(--ink-dim); max-width: 34ch; }
+.t-ask { grid-column: 1 / 6; grid-row: 1; }
+.t-req { grid-column: 1 / 6; grid-row: 2; }
+.t-quote { grid-column: 6 / 13; grid-row: 1 / 3; background: var(--field); border-color: transparent; }
+.t-work { grid-column: 1 / 6; grid-row: 3; padding: 0; }
+.t-done { grid-column: 6 / 13; grid-row: 3; }
+.ui { position: absolute; background: var(--card); border: 1px solid var(--line); border-radius: 16px; color: var(--ink); }
+.ui .label { font-size: 14px; font-weight: 600; color: var(--ink-dim); }
+.ask-ui { left: 24px; right: 24px; bottom: 24px; top: 188px; border-radius: 16px; background: var(--chat); padding: 22px 24px 0; display: grid; gap: 14px; align-content: start; }
+.ask-ui .bubble { justify-self: end; max-width: 86%; font-size: 16px; }
+.ask-ui .say { font-size: 18px; line-height: 1.45; font-weight: 700; color: var(--ink); max-width: 30ch; }
+.req-ui { left: 24px; right: 24px; top: 188px; bottom: 24px; padding: 20px 22px; border-radius: 16px; }
+.req-ui h4 { font-size: 19px; font-weight: 800; letter-spacing: -0.015em; }
+.req-ui .facts > div { grid-template-columns: 82px minmax(0, 1fr); }
+.req-ui .facts dt, .req-ui .group-label { font-size: 14px; }
+.req-ui .facts dd, .req-ui .plain { font-size: 15px; }
+.t-quote h3 { color: #ffffff; font-size: 48px; letter-spacing: -0.04em; }
+.t-quote .t-line { color: var(--field-ink-soft); font-size: 19px; }
+.bts { position: absolute; left: 32px; top: 196px; width: 268px; z-index: 3; padding: 16px 18px; border-radius: 16px; background: var(--paper); color: var(--paper-ink); box-shadow: var(--lift); } /* avoid-ai-design-ignore: K2 (status chip over the violet field: elevation token) */
+.bts .beats li { font-size: 15px; }
+.paid { position: absolute; left: 32px; bottom: 40px; width: 280px; z-index: 3; display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 10px; padding: 16px 18px; border-radius: 16px; background: var(--paper); color: var(--paper-ink); box-shadow: var(--lift); } /* avoid-ai-design-ignore: K2 (status chip over the violet field: elevation token) */
+.paid svg { color: #4c1d95; margin-top: 1px; }
+.paid strong { font-size: 17px; font-weight: 800; }
+.paid span { grid-column: 2; margin-top: 2px; font-size: 15px; line-height: 1.45; color: var(--paper-muted); }
+.qx { left: auto; right: 40px; top: 160px; width: 448px; padding: 22px; z-index: 2; border-radius: 20px; box-shadow: var(--lift-high); } /* avoid-ai-design-ignore: K2 (the quote card crosses the field: elevation token) */
+.qx .q-head { gap: 14px; }
+.qx .q-mark { background: var(--raised); color: var(--ink); }
+.qx .q-name { font-size: 18px; color: var(--ink); }
+.qx .q-sub { display: block; margin-top: 2px; font-size: 14px; font-weight: 600; color: var(--focus); }
+.qx .q-label { color: var(--ink-dim); font-size: 14px; }
+.qx .q-amount { font-size: 68px; letter-spacing: -0.05em; color: var(--ink); }
+.qx .q-expl { margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--ink-dim); max-width: 40ch; }
+.pd { margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.pd .rows { margin-top: 0; font-size: 15px; gap: 6px; }
+.pd .rows > div { color: var(--ink-muted); }
+.pd .rows dd { color: var(--ink); }
+.pd .rows .tax dd { color: var(--ink-dim); font-weight: 600; }
+.pd .total { margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--line); }
+.pd .total dt { color: var(--ink); font-weight: 800; }
+.qx .meta { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.qx .meta p { font-size: 15px; line-height: 1.45; }
+.qx .meta .v { margin-top: 2px; font-weight: 700; color: var(--ink); }
+.qx .meta .sub { font-size: 14px; color: var(--ink-dim); }
+.qx .q-act { margin-top: 18px; }
+.btn-violet { width: 100%; display: flex; min-height: 48px; border-radius: 10px; background: var(--signal); color: #ffffff; font-size: 16px; font-weight: 800; } /* avoid-ai-design-ignore: C2 (the product's own flat primary, drawn inside an inert product illustration) */
+.qx .q-next { margin-top: 8px; font-size: 14px; color: var(--ink-dim); text-align: center; }
+.t-work figure { position: absolute; inset: 0; }
+.t-work img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 40%; }
+.work-ui { left: 24px; right: 24px; bottom: 24px; padding: 18px 20px; box-shadow: var(--lift-high); } /* avoid-ai-design-ignore: K2 (status card floating over the photo: elevation token) */
+.work-ui h4 { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 19px; font-weight: 800; letter-spacing: -0.015em; }
+.work-ui .lead { margin-top: 4px; font-size: 15px; line-height: 1.5; color: var(--ink-muted); }
+.tracker { margin-top: 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.tracker li { font-size: 14px; font-weight: 700; color: var(--ink-dim); }
+.tracker li::before { content: ""; display: block; height: 5px; margin-bottom: 7px; border-radius: 3px; background: rgba(255, 255, 255, 0.14); }
+.tracker li.on::before { background: #8b5cf6; }
+.tracker li.now { color: var(--ink); }
+.tracker li.now::before { background: var(--focus); }
+.t-done { padding: 0; }
+.t-done .t-copy { position: absolute; left: 32px; top: 32px; width: 300px; z-index: 2; }
+.proof-photo { position: absolute; left: 0; right: 0; top: 232px; bottom: 0; overflow: hidden; }
+.proof-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 42%; }
+.done-ui { left: auto; right: 32px; top: 32px; width: 396px; padding: 22px; z-index: 3; border-radius: 18px; box-shadow: var(--lift-high); } /* avoid-ai-design-ignore: K2 (the proof card overlaps the photo: elevation token) */
+.done-ui h4 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+.done-ui .lead { margin-top: 4px; font-size: 15px; line-height: 1.5; color: var(--ink-muted); }
+.done-ui .agreed { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 15px; font-weight: 700; }
+.code { margin-top: 12px; padding: 14px 16px; border-radius: 12px; background: rgba(124, 58, 237, 0.16); border: 1px solid rgba(182, 156, 255, 0.4); }
+.code .q-label { color: var(--ink-muted); font-size: 14px; }
+.code .n { margin-top: 2px; font-size: 44px; font-weight: 800; letter-spacing: 0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.code .s { margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--ink-muted); }
+.how-foot { margin-top: 28px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; font-size: 15px; color: var(--ink-dim); }
+.btn-line { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1.5px solid var(--line-strong); border-radius: 24px; color: var(--ink); font-size: 16px; font-weight: 800; text-decoration: none; }
+.btn-line:hover { border-color: rgba(255, 255, 255, 0.4); }
+
+/* ================= 5. the work: the montage, framed large (Square media band) ================= */
+.montage { padding-top: 0; padding-bottom: 136px; }
+.media { position: relative; margin-top: 48px; aspect-ratio: 12 / 5; border-radius: 28px; overflow: hidden; background: #1a1720; }
+.media img, .media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.media-ctl { position: absolute; z-index: 2; left: 24px; bottom: 24px; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px 0 16px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 24px; background: rgba(13, 11, 18, 0.88); color: #ffffff; font-size: 16px; font-weight: 800; cursor: pointer; }
+.media-ctl:hover { background: #0d0b12; }
+
+/* ================= 6. for businesses: concept D's split, as is (doordash-dasher-safety-split) ================= */
+.biz { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 780px; background: var(--field); }
+.biz-field { position: relative; z-index: 2; padding: 136px 40px 120px max(48px, calc(50vw - 672px)); color: #fff; }
+.biz-field h2 { font-size: 72px; line-height: 0.98; font-weight: 800; letter-spacing: -0.045em; max-width: 9.5ch; }
+.biz-field p { margin-top: 28px; font-size: 20px; line-height: 1.5; color: #fff; max-width: 30ch; }
+.btn-white { display: inline-flex; align-items: center; margin-top: 40px; min-height: 56px; padding: 0 28px; border-radius: 28px; background: #fff; color: var(--field); font-size: 17px; font-weight: 800; text-decoration: none; } /* avoid-ai-design-ignore: C2 (North Star rule 1: on the violet field the primary is white with violet text) */
+.btn-white:hover { background: #ede7ff; }
+.biz-field .biz-fine { margin-top: 20px; font-size: 14px; line-height: 1.5; color: #ece6ff; }
+.biz-photo { position: relative; overflow: hidden; background: #2a2620; }
+.biz-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 30%; }
+.bcard { position: absolute; z-index: 3; left: calc(50% - 176px); top: 104px; width: 440px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--lift-high); color: var(--ink); overflow: hidden; } /* avoid-ai-design-ignore: K2 (the opportunity card bridges the field and the photo) */
+.bc-head { display: flex; align-items: center; gap: 10px; padding: 16px 18px 0; }
+.bc-kicker { font-size: 14px; font-weight: 600; color: var(--ink-dim); white-space: nowrap; }
+.bc-status { margin-left: auto; display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 13px; background: rgba(167, 139, 250, 0.16); color: #ddd6fe; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.bc-title { padding: 6px 18px 0; font-size: 26px; line-height: 1.15; font-weight: 800; letter-spacing: -0.03em; }
+.bc-facts { margin: 14px 18px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.bc-facts dt { font-size: 14px; color: var(--ink-dim); }
+.bc-facts dd { font-size: 15px; font-weight: 700; line-height: 1.35; }
+.bc-sec { padding: 14px 18px 0; }
+.bc-sec h4 { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+.bc-words { margin-top: 8px; padding: 10px 14px; border-radius: 12px; background: var(--raised); font-size: 15px; line-height: 1.5; color: var(--ink); }
+.bc-words + .plain { margin-top: 8px; font-size: 15px; color: var(--ink-muted); }
+.bc-quote { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.bc-money { padding: 10px 14px; border: 1.5px solid var(--focus); border-radius: 12px; background: #0d0b12; }
+.bc-money span { display: block; font-size: 13px; font-weight: 600; color: var(--ink-dim); }
+.bc-money strong { display: block; margin-top: 2px; font-size: 28px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.bc-window { display: grid; grid-template-columns: 18px 1fr; gap: 8px; align-content: center; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 12px; background: rgba(124, 58, 237, 0.12); }
+.bc-window svg { margin-top: 2px; color: var(--focus); }
+.bc-window b { font-size: 14px; font-weight: 800; line-height: 1.3; }
+.bc-act { padding: 16px 18px 18px; }
+.bchip { position: absolute; z-index: 4; left: calc(50% + 296px); top: 572px; width: 300px; padding: 14px 16px; border-radius: 14px; background: var(--paper); color: var(--paper-ink); box-shadow: var(--lift); } /* avoid-ai-design-ignore: K2 (status chip over the photo) */
+.bchip h4 { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; }
+.bchip h4 svg { color: #5b21b6; }
+.bchip p { margin-top: 4px; padding-left: 24px; font-size: 15px; color: var(--paper-muted); }
+
+/* ================= 7. FAQ: plain and generous (Ramp) ================= */
+.faq { padding-top: 136px; padding-bottom: 120px; }
+.faq-list { margin-top: 48px; border-top: 1px solid var(--line-strong); }
+.faq-row { border-bottom: 1px solid var(--line-strong); }
+.faq-q { display: flex; width: 100%; min-height: 92px; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 0; border: 0; background: none; text-align: left; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; color: var(--ink); cursor: pointer; }
+.faq-chev { display: grid; flex: none; width: 44px; height: 44px; place-items: center; border: 1px solid var(--line-strong); border-radius: 10px; color: var(--ink-muted); transition: background-color var(--fast) var(--ease); }
+.faq-q:hover .faq-chev { background: var(--raised); color: var(--ink); }
+.faq-chev svg { transition: transform var(--base) var(--ease); }
+.faq-q[aria-expanded="true"] .faq-chev svg { transform: rotate(180deg); }
+.faq-a { max-width: 62ch; padding: 0 64px 32px 0; font-size: 18px; line-height: 1.6; color: var(--ink-muted); }
+
+/* ================= 8. footer: the night sky in a framed card, fading into the links (Pinverst) ================= */
+.site-foot { padding-bottom: 48px; }
+.foot-card { border: 1px solid var(--line-strong); border-radius: 28px; background: #0e0b15; overflow: hidden; padding: 10px; }
+.foot-body { margin-top: -40px; position: relative; padding: 0 38px 30px; }
+.foot-main { display: grid; grid-template-columns: 1.3fr 2fr; gap: 48px; }
+.foot-brand .brand { color: var(--ink); }
+.foot-area { margin-top: 14px; font-size: 16px; line-height: 1.55; color: var(--ink-muted); max-width: 32ch; }
+.foot-nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.foot-group h2 { font-size: 15px; font-weight: 800; color: var(--ink); }
+.foot-group ul { margin-top: 8px; }
+.foot-link { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--ink-muted); text-decoration: none; font-size: 16px; font-weight: 500; transition: color var(--fast) var(--ease); }
+.foot-link:hover { color: var(--ink); }
+.foot-legal { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--ink-dim); }
+.foot-legal > div { display: flex; gap: 20px; align-items: center; }
+.foot-legal .foot-link { font-size: 14px; color: var(--ink-dim); }
+
+/* ================= 5. the work: full-bleed people, one product state on the footage (Uber photo grid, DoorDash scale) ================= */
+.people { padding-bottom: 136px; }
+.ppl-grid { margin-top: 48px; display: grid; grid-template-columns: 1.5fr 1fr; grid-template-rows: 344px 344px; gap: 8px; }
+.ppl { position: relative; overflow: hidden; background: #1a1720; }
+.ppl img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ppl-a { grid-row: 1 / 3; }
+.ppl-a img { object-position: 62% 50%; }
+.ppl-b img { object-position: 40% 40%; }
+.ppl-c img { object-position: 45% 50%; }
+.ppl-ui { left: max(48px, calc(50vw - 672px)); bottom: 48px; width: 400px; padding: 20px 22px; box-shadow: var(--lift-high); } /* avoid-ai-design-ignore: K2 (a product state floating over the footage: elevation token) */
+.ppl-ui h4 { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 20px; font-weight: 800; letter-spacing: -0.015em; }
+.ppl-ui .lead { margin-top: 4px; font-size: 15px; line-height: 1.5; color: var(--ink-muted); }
+.ppl-chip { position: absolute; left: 28px; bottom: 28px; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 16px 0 14px; border-radius: 26px; background: var(--paper); color: var(--paper-ink); font-size: 16px; font-weight: 800; box-shadow: var(--lift); } /* avoid-ai-design-ignore: K2 (status chip over the footage) */
+.tag-light { border-color: var(--paper-line); color: var(--paper-muted); margin-left: 4px; }
+
+/* ================= 7b. FAQ: two columns, with a person and a quote on the left (airtasker-trust-safety balance) ================= */
+.faq { display: grid; grid-template-columns: 5fr 7fr; column-gap: 72px; align-items: start; }
+.faq-side .faq-lead { margin-top: 18px; font-size: 20px; line-height: 1.5; color: var(--ink-muted); max-width: 26ch; }
+.faq-act { margin-top: 28px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.link-plain { display: inline-flex; align-items: center; min-height: 48px; padding: 0 14px; color: var(--focus); font-size: 17px; font-weight: 700; text-underline-offset: 5px; }
+.faq-fig { position: relative; margin-top: 44px; height: 400px; }
+.faq-fig .ph { position: absolute; left: 0; right: 36px; top: 0; bottom: 56px; border-radius: 24px; overflow: hidden; }
+.faq-fig .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 50%; }
+.faq-quote { position: absolute; right: 0; bottom: 0; width: 320px; padding: 16px 18px; border-radius: 16px; background: var(--paper); color: var(--paper-ink); box-shadow: var(--lift-high); } /* avoid-ai-design-ignore: K2 (the quote card crosses the photo edge) */
+.faq-quote .q-head { gap: 10px; }
+.faq-quote .q-name { font-size: 15px; }
+.faq-quote .q-amount { font-size: 40px; }
+.faq .faq-list { margin-top: 0; }
+
+/* ================= 8b. footer: a dusk scene in a frame on the field, with the closing input (Pinverst) ================= */
+.site-foot { background: var(--field); padding-top: 112px; padding-bottom: 40px; }
+.foot-frame { padding: 10px; border-radius: 34px; background: #6a3ee4; }
+.foot-card { border: 0; border-radius: 26px; background: #0e0b15; overflow: hidden; padding: 0; }
+.foot-scene { position: relative; aspect-ratio: 2688 / 1026; }
+.foot-scene > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.foot-cta { position: relative; z-index: 1; padding: 88px 24px 0; text-align: center; }
+.foot-cta h2 { font-size: 64px; line-height: 1; font-weight: 800; letter-spacing: -0.045em; color: #ffffff; }
+.foot-cta .ask { margin: 32px auto 0; max-width: 560px; text-align: left; }
+.foot-cta .area { justify-content: center; margin: 18px auto 0; max-width: none; color: #ebe5ff; }
+.foot-card .foot-body { margin-top: -24px; padding: 0 48px 36px; }
+
+/* ================= responsive: hero ================= */
+@media (min-width: 1200px) and (max-width: 1399px) {
+  :root { --gut: 40px; }
+  .hero { grid-template-columns: minmax(0, 1fr) 680px; }
+  .copy h1 { font-size: 92px; }
+  .chip { font-size: 14px; padding: 0 13px; }
+  .stage { width: 680px; }
+  .photo { left: 170px; width: 510px; }
+  .panel { left: 8px; width: 320px; }
+  .state { right: -12px; }
+}
+@media (min-width: 960px) and (max-width: 1199px) {
+  :root { --gut: 32px; }
+  .hero { grid-template-columns: 1fr; }
+  .copy h1 { font-size: 88px; }
+  .copy h1 br.b { display: none; }
+  .stage { margin: 48px auto 0; }
+}
+.m-photo, .after-m { display: none; }
+@media (max-width: 959px) {
+  :root { --gut: 16px; }
+  .m-photo { display: block; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 560px; height: auto; }
+  .field .wrap { max-width: 592px; }
+  .hero { position: relative; display: block; padding-top: 4px; padding-bottom: 0; }
+  .copy { padding-top: 0; }
+  .copy h1 { font-size: 58px; line-height: 0.96; letter-spacing: -0.05em; }
+  .copy h1 br.b { display: none; }
+  .promise { margin-top: 14px; font-size: 17px; line-height: 1.45; max-width: none; }
+  .ask { margin-top: 18px; max-width: none; }
+  .ask-pill { height: 56px; padding: 4px 4px 4px 18px; }
+  .ask-pill input { font-size: 16px; }
+  .ask-go { height: 48px; padding: 0 14px; font-size: 14px; }
+  .ask-pill input { font-size: 15px; }
+  .examples { margin-top: 14px; }
+  .examples-label { font-size: 14px; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; margin: 8px calc(-1 * var(--gut)) 0; padding: 0 var(--gut) 4px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; font-size: 14px; }
+  .copy .area { display: none; }
+  .stage { width: auto; height: auto; margin-top: 176px; }
+  .photo { display: none; }
+  .panel { position: relative; left: auto; top: auto; width: auto; height: 452px; border-radius: 18px; }
+  .panel-head { height: 52px; }
+  .summary { flex: none; display: flex; align-items: center; min-height: 52px; padding: 6px 16px; border-bottom: 1px solid var(--line); background: #110e17; }
+  .summary { gap: 12px; min-height: 40px; }
+  .summary .s-title { display: none; }
+  .summary .bar { flex: 1; margin: 0; }
+  .summary .bar i { background: rgba(255, 255, 255, 0.14); }
+  .summary .bar i.on { background: #8b5cf6; }
+  .summary .s-count { flex: none; font-size: 13px; font-weight: 600; color: var(--ink-dim); }
+  .compose-note, .stage-cap { display: none; }
+  .st-progress { display: none; }
+  .state { left: 14px; right: 14px; top: 104px; bottom: auto; width: auto; box-shadow: var(--lift); }
+  .st-quote { bottom: auto; width: auto; padding: 14px 16px; }
+  .stage[data-state="review"] .scroll, .stage[data-state="quote"] .scroll { opacity: 0; }
+  .q-reviewed { display: flex; align-items: center; gap: 8px; margin: -2px 0 10px; font-size: 14px; font-weight: 800; color: #4c1d95; }
+  .st-quote .q-note, .st-quote .rows .tax { display: none; }
+  .st-quote .q-price { margin-top: 8px; }
+  .q-amount { font-size: 40px; }
+  .st-quote .q-act { margin-top: 10px; }
+  .st-review .st-note { display: none; }
+  .after-m { display: block; padding: 24px 0 40px; }
+  .after-m .area { margin-top: 0; max-width: none; }
+  .m-fine { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--field-ink-soft); }
+  .nav { height: 64px; }
+  .nav-in { gap: 12px; }
+  .nav-links, .nav-right .btn-outline { display: none; }
+  .brand { font-size: 18px; }
+  .brand-mark { width: 32px; height: 32px; border-radius: 8px; }
+  .brand-mark img { width: 21px; height: 21px; }
+}
+
+/* ================= responsive: sections ================= */
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .trust { grid-template-columns: 600px minmax(0, 1fr); column-gap: 64px; }
+  .t-photo { width: 480px; }
+  .c-proof { left: 300px; }
+  .qx { width: 420px; right: 28px; }
+  .bts, .paid { width: 250px; }
+}
+@media (max-width: 1199px) {
+  .trust { grid-template-columns: 1fr; row-gap: 64px; justify-items: center; }
+  .t-figure { width: 680px; max-width: 100%; }
+  .t-text { max-width: 720px; justify-self: stretch; }
+  .t-text h2 { max-width: none; }
+  .bento { grid-template-rows: auto; grid-auto-rows: auto; }
+  .biz { grid-template-columns: 1fr; }
+  .biz-field { padding: 96px 40px 64px; }
+  .biz-photo { height: 760px; }
+  .bcard { left: 40px; top: auto; bottom: 140px; }
+  .bchip { left: auto; right: 40px; top: auto; bottom: 64px; }
+}
+@media (min-width: 960px) and (max-width: 1199px) {
+  .bento { grid-template-rows: 470px 470px 560px; }
+  .t-done .t-copy { width: 240px; }
+  .proof-photo { width: 300px; }
+  .done-ui { width: 340px; }
+  .qx { width: 380px; }
+  .bts, .paid { width: 240px; }
+}
+@media (max-width: 959px) {
+  .trust, .band-light .trust { padding-top: 72px; padding-bottom: 88px; row-gap: 48px; }
+  .t-figure { width: 100%; max-width: 440px; height: 560px; }
+  .t-block { left: 0; top: 80px; width: 72%; height: 430px; border-radius: 22px; }
+  .t-photo { left: 24px; top: 36px; width: calc(100% - 24px); height: 440px; border-radius: 22px; }
+  .t-photo img { object-position: 52% 50%; }
+  .c-review { left: 0; top: 0; width: 304px; padding: 12px 14px; }
+  .c-review .row:first-child { display: none; }
+  .c-review .row + .row { margin-top: 0; padding-top: 0; border-top: 0; }
+  .c-proof { left: auto; right: 0; top: 340px; width: calc(100% - 40px); }
+  .c-proof img { width: 60px; height: 60px; }
+  .track b { font-size: 12px; }
+  .c-done { left: 12px; top: 472px; height: 48px; font-size: 15px; }
+  .t-cap { left: 0; right: auto; top: 536px; }
+  .t-text h2 { font-size: 48px; }
+  .t-lead { font-size: 18px; margin-top: 16px; }
+  .promises { margin-top: 32px; gap: 22px; }
+  .promises li { padding-top: 22px; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; }
+  .p-ic { width: 40px; height: 40px; }
+  .promises h3 { font-size: 22px; }
+  .promises p { font-size: 17px; }
+  .t-act { margin-top: 32px; }
+  .btn-solid { width: 100%; justify-content: center; }
+
+  .services { padding-top: 72px; padding-bottom: 88px; }
+  .sec-head h2 { font-size: 44px; line-height: 1.04; }
+  .sec-head h2 span { font-size: 32px; line-height: 1.12; margin-top: 4px; }
+  .svc-grid { margin-top: 32px; grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 216px; gap: 12px; }
+  .svc { padding: 18px; border-radius: 20px; }
+  .svc-lg { grid-column: span 2; }
+  .svc-sm { grid-column: span 1; }
+  .svc h3 { font-size: 20px; }
+  .svc-lg h3 { font-size: 28px; }
+  .svc img { width: 152px; height: 152px; right: 6px; bottom: -6px; }
+  .svc-lg img { right: 24px; }
+  .svc-sm .go { display: none; }
+  .svc .go { left: 18px; bottom: 18px; }
+  .svc-more { margin-top: 24px; gap: 8px; }
+  .svc-more p { flex-basis: 100%; font-size: 17px; }
+  .svc-chip { min-height: 44px; padding: 0 16px; font-size: 15px; }
+
+  .how { padding-top: 88px; padding-bottom: 88px; }
+  .bento { margin-top: 32px; grid-template-columns: 1fr; gap: 14px; }
+  .tile { grid-column: auto !important; grid-row: auto !important; padding: 24px 20px; border-radius: 20px; }
+  .tile h3 { font-size: 26px; }
+  .tile .t-line { font-size: 17px; }
+  .ui { position: relative; left: auto !important; right: auto !important; top: auto !important; bottom: auto !important; width: auto !important; margin-top: 20px; }
+  .t-ask { padding-bottom: 0; }
+  .ask-ui { margin: 20px 0 0; padding: 18px 16px 20px; border-radius: 16px; }
+  .t-ask { padding-bottom: 20px !important; }
+  .ask-ui .say { font-size: 17px; }
+  .req-ui { border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .req-ui .facts > div { grid-template-columns: 78px minmax(0, 1fr); }
+  .t-quote h3 { font-size: 36px; }
+  .bts, .paid { position: relative; left: auto; top: auto; bottom: auto; width: auto; margin-top: 20px; }
+  .paid { margin: -10px 14px 0; }
+  .qx { padding: 18px; margin: 14px -6px 0; }
+  .qx .q-amount { font-size: 52px; }
+  .qx .meta { grid-template-columns: 1fr; gap: 10px; }
+  .t-work { height: 460px; }
+  .work-ui { position: absolute !important; left: 14px !important; right: 14px !important; bottom: 14px !important; top: auto !important; margin: 0; padding: 16px; }
+  .tracker { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  .tracker li { font-size: 0; }
+  .tracker { position: relative; padding-bottom: 24px; }
+  .tracker li.now span { position: absolute; left: 0; bottom: 0; font-size: 14px; white-space: nowrap; }
+  .tracker li.now span::after { content: ", step " attr(data-step) " of 4"; font-weight: 600; color: var(--ink-dim); }
+  .t-done { padding: 24px 20px; }
+  .t-done .t-copy { position: static; width: auto; }
+  .proof-photo { position: relative; left: auto; top: auto; bottom: auto; width: auto; height: 260px; margin-top: 20px; border-radius: 16px; }
+  .done-ui { margin: -48px 10px 0; padding: 18px; }
+  .code .n { font-size: 36px; }
+  .how-foot { gap: 12px; }
+
+  .montage { padding-bottom: 88px; }
+  .media { margin-top: 28px; aspect-ratio: 4 / 3; border-radius: 20px; }
+  .media img, .media video { object-position: 58% 50%; }
+  .media-ctl { left: 14px; bottom: 14px; }
+
+  .biz-field { padding: 64px 16px 48px; }
+  .biz-field h2 { font-size: 48px; }
+  .biz-field p { font-size: 18px; margin-top: 20px; }
+  .btn-white { margin-top: 28px; }
+  .biz-photo { height: 900px; }
+  .biz-photo img { object-position: 66% 0%; }
+  .bcard { left: 12px; right: 12px; width: auto; top: auto; bottom: 120px; }
+  .bc-kicker, .bc-facts > div:nth-child(n+3), .bc-words + .plain { display: none; }
+  .bc-title { font-size: 22px; }
+  .bchip { left: auto; right: 12px; bottom: 24px; width: 270px; }
+
+  .faq { padding-top: 88px; padding-bottom: 72px; }
+  .faq-list { margin-top: 28px; }
+  .faq-q { min-height: 76px; font-size: 19px; padding: 16px 0; }
+  .faq-a { padding: 0 0 24px; font-size: 17px; }
+
+  .site-foot { padding-bottom: 24px; }
+  .foot-card { border-radius: 22px; padding: 6px; }
+  .foot-body { margin-top: -12px; padding: 0 16px 20px; }
+  .foot-main { grid-template-columns: 1fr; gap: 28px; }
+  .foot-nav { grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+  .foot-legal { margin-top: 24px; }
+}
+
+/* ================= responsive: round B sections ================= */
+@media (max-width: 1199px) {
+  .faq { grid-template-columns: 1fr; row-gap: 48px; }
+  .faq-fig { max-width: 560px; }
+  .ppl-ui { left: 32px; }
+}
+@media (max-width: 959px) {
+  .people { padding-bottom: 88px; }
+  .ppl-grid { margin-top: 28px; grid-template-columns: 1fr 1fr; grid-template-rows: 440px 200px; gap: 6px; }
+  .ppl-a { grid-row: 1; grid-column: 1 / 3; }
+  .ppl-ui { position: absolute; left: 14px !important; right: 14px !important; top: auto !important; bottom: 14px !important; width: auto !important; margin: 0; padding: 16px; }
+  .ppl-ui h4 { font-size: 18px; }
+  .ppl-chip { display: none; }
+  .faq-side .faq-lead { font-size: 18px; }
+  .faq-act .btn-solid { width: auto; }
+  .faq-fig { margin-top: 32px; height: 340px; }
+  .faq-fig .ph { right: 24px; bottom: 64px; }
+  .faq-quote { width: 280px; padding: 14px 16px; }
+  .faq-quote .q-amount { font-size: 34px; }
+  .site-foot { padding-top: 64px; padding-bottom: 24px; }
+  .foot-frame { padding: 6px; border-radius: 28px; }
+  .foot-card { border-radius: 22px; }
+  .foot-scene { aspect-ratio: auto; height: 470px; }
+  .foot-cta { padding: 56px 10px 0; }
+  .foot-cta h2 { font-size: 40px; line-height: 1.02; }
+  .foot-cta .ask { margin-top: 24px; }
+  .foot-cta .ask-go { padding: 0 12px; }
+  .foot-cta .ask-pill { padding-left: 16px; }
+  .foot-cta .ask-pill input { font-size: 14px; }
+  .foot-card .foot-body { margin-top: -8px; padding: 0 18px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<main>
+<div class="field on-field">
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="HustleXP home"><span class="brand-mark"><img src="../../../assets/hustlexp-mark.png" alt=""></span><span>HustleXP</span></a>
+    <nav class="nav-links" aria-label="Main"><a href="#how">How it works</a><a href="#business">For businesses</a><a href="/demo">Demo</a></nav>
+    <div class="nav-right"><a href="/signin">Sign in</a><a class="btn-outline" href="/get-help">Describe your task</a></div>
+  </div>
+</header>
+
+<img class="m-photo" src="hero-390.webp" alt="" width="780" height="1816">
+<section class="wrap hero" aria-labelledby="hero-h">
+  <div class="copy">
+    <h1 id="hero-h">Your<br class="b"> to-&#8288;do list,<br class="b"> handled.</h1>
+    <p class="promise">Describe what needs doing. Review a local business’s quote before choosing and paying.</p>
+    <form class="ask" action="/get-help" method="get" data-ask>
+      <label class="sr-only" for="hx-ask">Describe your task in your own words</label>
+      <div class="ask-pill">
+        <input id="hx-ask" name="description" type="text" maxlength="2000" autocomplete="off" placeholder="Tell us what needs doing…" data-ask-input>
+        <button class="ask-go" type="submit">Describe your task</button>
+      </div>
+    </form>
+    <div class="examples needs-js">
+      <p class="examples-label" id="ex-label">Or try an example</p>
+      <div class="chips" role="group" aria-labelledby="ex-label" data-chips></div>
+    </div>
+    <p class="area"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s5-4.6 5-8.3A5 5 0 0 0 3 6.2c0 3.7 5 8.3 5 8.3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8" cy="6.3" r="1.7" fill="currentColor"/></svg><span>Serving the Eastside: Redmond, Bellevue, Kirkland, Sammamish and Issaquah.</span></p>
+    <p class="stage-cap">The chat beside the photo is an example of the HustleXP request chat. The business and prices are made up.</p>
+  </div>
+
+  <div class="stage" id="stage">
+    <figure class="photo"><img src="../../../assets/generated/scene-homeowner-phone-v1-3x4.webp" alt="A homeowner at the kitchen table, on a phone, while a plumber works at the sink in the background" width="1200" height="1600"></figure>
+
+    <section class="panel" aria-label="Example: a request chat with HustleXP">
+      <div class="panel-head">
+        <h2 class="panel-title" data-panel-title>Repair a dripping kitchen faucet</h2>
+        <span class="tag" data-tag>Example</span>
+        <button class="ctl needs-js" type="button" data-play aria-label="Replay the example" data-mode="replay"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 1.8v3h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Replay</span></button>
+      </div>
+      <!-- avoid-ai-design-ignore: SD7 (the request progress bar, seven segments; not window chrome) -->
+      <div class="summary" data-summary><span class="s-title" data-s-title>Repair a dripping kitchen faucet</span><div class="bar" aria-hidden="true" data-s-bar><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div><span class="s-count" data-s-count>3 of 7 steps done</span></div>
+      <div class="scroll" data-scroll>
+        <ol class="log" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions" data-log>
+          <li data-role="customer"><p class="bubble"><span class="sr-only">You: </span>My kitchen faucet keeps dripping even when it’s turned off.</p></li>
+          <li data-role="assistant"><p class="say"><span class="sr-only">HustleXP: </span>Is the water dripping from the spout, or leaking around the base of the faucet?</p></li>
+          <li data-role="customer"><p class="bubble"><span class="sr-only">You: </span>From the spout. It’s a single-handle faucet.</p></li>
+          <li data-role="assistant"><p class="say"><span class="sr-only">HustleXP: </span>Do you know where the water shut-off valve under the sink is?</p></li>
+          <li data-role="customer"><p class="bubble"><span class="sr-only">You: </span>Yes, there’s a shut-off valve under the sink.</p></li>
+          <li data-role="assistant"><p class="say"><span class="sr-only">HustleXP: </span>Here’s the work in your request. Add or correct anything below, or continue to the details.</p>
+            <div class="ready"><div class="work"><h3>Repair a dripping kitchen faucet</h3><div class="group"><p class="group-label">Job details</p><dl class="facts"><div><dt>Fixture</dt><dd>Single-handle kitchen faucet</dd></div><div><dt>Issue</dt><dd>Drips from the spout</dd></div></dl></div><div class="group"><p class="group-label">Provider checks on site</p><p class="plain">Whether the cartridge needs replacing</p></div></div><div class="actions"><span class="btn btn-quiet" aria-disabled="true">Continue to details</span></div></div></li>
+        </ol>
+      </div>
+      <form class="compose" action="/get-help" method="get" data-form>
+        <label class="sr-only" for="hx-composer" data-composer-label>Describe what you need done</label>
+        <div class="composer">
+          <textarea id="hx-composer" name="description" rows="1" maxlength="2000" placeholder="Add or correct anything" data-composer></textarea>
+          <button class="btn send" type="submit" data-send>Send</button>
+        </div>
+        <p class="compose-note">Nothing is booked until you approve it.</p>
+      </form>
+    </section>
+
+    <aside class="state st-progress" aria-label="Example: your request" data-st="progress"></aside>
+    <aside class="state st-review" aria-label="Example: behind the scenes" data-st="review"></aside>
+    <section class="state st-quote is-on" aria-label="Example quote" data-st="quote">
+      <p class="q-reviewed"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>HustleXP reviewed the quote</p>
+      <header class="q-head"><span class="q-mark" aria-hidden="true">DP</span><h2 class="q-name">Demo Plumbing Co.</h2><span class="pill pill-chosen">Selected</span></header>
+      <div class="q-price"><p class="q-label">Quote before tax</p><p class="q-amount">$145.13</p>
+        <dl class="rows"><div><dt>Service price</dt><dd>$135.00</dd></div><div><dt>HustleXP platform fee</dt><dd>$10.13</dd></div><div class="tax"><dt>Separately stated sales tax</dt><dd>Confirmed at checkout</dd></div></dl></div>
+      <p class="q-note"><span class="sr-only">Note from the business: </span>“Diagnose the drip and replace the cartridge. Standard parts included.”</p>
+      <div class="q-act"><p class="q-sel"><strong>Selected.</strong> Payment comes next.</p></div>
+    </section>
+  </div>
+  <div class="after-m">
+    <p class="area"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s5-4.6 5-8.3A5 5 0 0 0 3 6.2c0 3.7 5 8.3 5 8.3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8" cy="6.3" r="1.7" fill="currentColor"/></svg><span>Serving the Eastside: Redmond, Bellevue, Kirkland, Sammamish and Issaquah.</span></p>
+    <p class="m-fine">Nothing is booked until you approve it. An example of the HustleXP request chat; the business and prices are made up. Quotes usually take hours to arrive. The demo shortens the wait to a few seconds.</p>
+  </div>
+</section>
+<p class="sr-only" aria-live="polite" data-announce></p>
+</div>
+
+<div class="band-light">
+<section class="wrap trust" aria-labelledby="trust-h">
+  <figure class="t-figure">
+    <div class="t-block" aria-hidden="true"></div>
+    <div class="t-photo"><img src="../../../assets/generated/scene-driveway-handoff-v1-16x9.webp" alt="A service provider with a clipboard talks a homeowner through the finished job in her driveway" width="2000" height="1116" loading="lazy"></div>
+    <div class="chipcard c-review" role="group" aria-label="Example: the quote review">
+      <div class="row"><span class="dotmk" aria-hidden="true"><i></i></span><div><p class="t">Demo Assembly Co. sent a quote</p><p class="d">HustleXP reviews every quote before you see it</p></div></div>
+      <div class="row"><span class="ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p class="t">HustleXP reviewed the quote</p></div>
+    </div>
+    <div class="chipcard c-proof" role="group" aria-label="Example: proof of the finished work">
+      <div class="top"><img src="../../product-states-v3/proof-bookshelf.webp" alt="Proof photo: an assembled bookshelf against a living room wall" width="1200" height="900" loading="lazy"><div><p class="t">Proof ready for review</p><p class="job">Assemble a 6 ft bookshelf</p></div></div>
+      <div class="track" role="img" aria-label="Task progress: Proof ready, step 3 of 4"><span class="on"><i></i><b>Scheduled</b></span><span class="on"><i></i><b>In progress</b></span><span class="now"><i></i><b>Proof ready</b></span><span><i></i><b>Complete</b></span></div>
+    </div>
+    <p class="chipcard c-done"><span class="ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Task completed</p>
+    <figcaption class="t-cap">Example updates from a HustleXP job.</figcaption>
+  </figure>
+  <div class="t-text">
+    <h2 id="trust-h">Every quote reviewed</h2>
+    <p class="t-lead">HustleXP reviews each quote before you see it.</p>
+    <ul class="promises">
+      <li><span class="p-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><h3>See the price first</h3><p>Each quote shows the scope, the time and the price, HustleXP platform fee included, before you choose.</p></li>
+      <li><span class="p-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4.5"/></svg></span><h3>Insured businesses</h3><p>Every business on HustleXP shows proof of insurance.</p></li>
+    </ul>
+    <div class="t-act"><a class="btn-solid" href="/get-help">Describe your task</a></div>
+  </div>
+</section>
+</div>
+
+<section class="wrap services" id="services" aria-labelledby="svc-h">
+  <header class="sec-head"><h2 id="svc-h">What can we help you with?<span>Local businesses across the Eastside.</span></h2></header>
+  <ul class="svc-grid">
+    <li class="svc-li"><a class="svc svc-lg" href="/get-help?service=furniture-assembly"><h3>Furniture assembly</h3><span class="go">Get a quote</span><img src="../../../assets/characters/05-assembler.webp" alt="" width="320" height="320" loading="lazy"></a></li>
+    <li class="svc-li"><a class="svc svc-sm" href="/get-help?service=house-cleaning"><h3>House cleaning</h3><span class="go">Get a quote</span><img src="../../../assets/characters/03-cleaner.webp" alt="" width="320" height="320" loading="lazy"></a></li>
+    <li class="svc-li"><a class="svc svc-sm" href="/get-help?service=moving-help"><h3>Moving help</h3><span class="go">Get a quote</span><img src="../../../assets/characters/01-mover.webp" alt="" width="320" height="320" loading="lazy"></a></li>
+    <li class="svc-li"><a class="svc svc-sm" href="/get-help?service=lawn-care"><h3>Lawn care</h3><span class="go">Get a quote</span><img src="../../../assets/characters/04-landscaper.webp" alt="" width="320" height="320" loading="lazy"></a></li>
+    <li class="svc-li"><a class="svc svc-sm" href="/get-help?service=interior-painting"><h3>Interior painting</h3><span class="go">Get a quote</span><img src="../../../assets/characters/07-painter.webp" alt="" width="320" height="320" loading="lazy"></a></li>
+    <li class="svc-li"><a class="svc svc-lg" href="/get-help?service=drywall-repair"><h3>Drywall repair</h3><span class="go">Get a quote</span><img src="../../../assets/characters/08-renovator.webp" alt="" width="320" height="320" loading="lazy"></a></li>
+  </ul>
+  <div class="svc-more">
+    <p id="more-h">More services</p>
+    <ul class="svc-more-list" aria-labelledby="more-h" style="display:contents">
+      <li><a class="svc-chip" href="/get-help?service=yard-cleanup">Yard cleanup</a></li>
+      <li><a class="svc-chip" href="/get-help?service=tv-and-fixture-mounting">TV and fixture mounting</a></li>
+      <li><a class="svc-chip" href="/get-help?service=flooring">Flooring</a></li>
+      <li><a class="svc-chip" href="/get-help?service=finish-carpentry">Finish carpentry</a></li>
+      <li><a class="svc-chip" href="/get-help?service=handyman-jobs">Handyman jobs</a></li>
+      <li><a class="svc-chip" href="/get-help?service=car-detailing">Car detailing</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap how" id="how" aria-labelledby="how-h">
+  <header class="sec-head"><h2 id="how-h">How it works<span>From one message to a finished job.</span></h2></header>
+  <div class="bento">
+    <article class="tile t-ask" aria-labelledby="t1-h">
+      <h3 id="t1-h">Tell us what needs doing</h3>
+      <p class="t-line">Describe it the way you’d text a neighbor. Follow-up questions fill in what a business needs to quote it.</p>
+      <div class="ui ask-ui" role="img" aria-label="Example conversation. You: I need a flat-pack bookshelf put together in my living room. HustleXP: How tall is the bookshelf, and does it need to be anchored to the wall? You: About six feet tall. Yes, please anchor it, it came with a wall strap.">
+        <p class="bubble">I need a flat-pack bookshelf put together in my living room.</p>
+        <p class="say">How tall is the bookshelf, and does it need to be anchored to the wall?</p>
+        <p class="bubble">About six feet tall. Yes, please anchor it, it came with a wall strap.</p>
+      </div>
+    </article>
+    <article class="tile t-req" aria-labelledby="t2-h">
+      <h3 id="t2-h">One clear request</h3>
+      <p class="t-line">HustleXP turns what you write into a clear request a local business can quote.</p>
+      <div class="ui req-ui">
+        <h4>Assemble a 6 ft bookshelf</h4>
+        <div class="group"><p class="group-label">Job details</p><dl class="facts"><div><dt>Item</dt><dd>Flat-pack bookshelf, about 6 ft tall</dd></div><div><dt>Room</dt><dd>Living room</dd></div><div><dt>Materials</dt><dd>Wall strap (included in the box)</dd></div></dl></div>
+        <div class="group"><p class="group-label">Instructions</p><p class="plain">Anchor the bookshelf to the wall with the included strap</p></div>
+      </div>
+    </article>
+    <article class="tile t-quote on-field" aria-labelledby="t3-h">
+      <h3 id="t3-h">Approve the quote</h3>
+      <p class="t-line">A local business sends its quote. You choose.</p>
+      <div class="bts" aria-label="Behind the scenes">
+        <p class="st-k">Behind the scenes</p>
+        <ul class="beats">
+          <li><span class="mk"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Demo Assembly Co. sent a quote</span><span class="detail">HustleXP reviews every quote before you see it</span></li>
+          <li><span class="mk"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>HustleXP reviewed the quote</span></li>
+        </ul>
+      </div>
+      <div class="ui qx" aria-label="Example quote from Demo Assembly Co.">
+        <header class="q-head"><span class="q-mark" aria-hidden="true">DA</span><p class="q-name">Demo Assembly Co.<span class="q-sub">Business details</span></p></header>
+        <div class="q-price"><p class="q-label">Quote before tax</p><p class="q-amount">$96.75</p>
+          <p class="q-expl">The quoted total before any sales tax. Your final amount is confirmed at checkout, before you pay.</p></div>
+        <div class="pd"><dl class="rows"><div><dt>Service price</dt><dd>$90.00</dd></div><div><dt>HustleXP platform fee</dt><dd>$6.75</dd></div><div class="tax"><dt>Separately stated sales tax</dt><dd>Confirmed at checkout</dd></div><div class="total"><dt>Quote before tax</dt><dd>$96.75</dd></div></dl></div>
+        <div class="meta">
+          <div><p class="q-label">Timing</p><p class="v">Sat, Dec 5, morning</p><p class="sub">Matches your requested timing</p></div>
+          <div><p class="q-label">Note from the business</p><p class="v" style="font-weight:500">“Assembly and wall anchoring, about two hours. We bring our own tools.”</p></div>
+        </div>
+        <div class="q-act"><span class="btn btn-violet" aria-hidden="true">Choose Demo Assembly Co.</span><p class="q-next">Next: review and complete payment.</p></div>
+      </div>
+      <p class="paid" role="img" aria-label="Example: Payment complete. Your payment was confirmed and the task is ready."><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Payment complete</strong><span>Your payment was confirmed and the task is ready.</span></p>
+    </article>
+    <article class="tile t-work" aria-label="Example: the work underway">
+      <figure><img src="../../../assets/footer-montage/footer-m-clip-d-drill-v1-still.webp" alt="A business anchoring a shelf to a living room wall with a drill" width="1280" height="720" loading="lazy"></figure>
+      <div class="ui work-ui">
+        <h4>Work in progress <span class="tag">Example</span></h4>
+        <p class="lead">The business is completing the agreed scope.</p>
+        <ol class="tracker" aria-label="Task progress"><li class="on">Scheduled</li><li class="now" aria-current="step"><span data-step="2">In progress</span></li><li>Proof ready</li><li>Complete</li></ol>
+      </div>
+    </article>
+    <article class="tile t-done" aria-labelledby="t5-h">
+      <div class="t-copy">
+        <h3 id="t5-h">Follow it to done</h3>
+        <p class="t-line">See the appointment, progress and proof photos, then confirm the work is complete.</p>
+      </div>
+      <figure class="proof-photo"><img src="../../product-states-v3/proof-bookshelf.webp" alt="Proof photo: an assembled black bookshelf against a living room wall" width="1200" height="900" loading="lazy"></figure>
+      <div class="ui done-ui">
+        <h4>Proof ready for review</h4>
+        <p class="lead">The business says the work is finished and has submitted evidence for your review.</p>
+        <ol class="tracker" aria-label="Task progress"><li class="on">Scheduled</li><li class="on">In progress</li><li class="now" aria-current="step"><span data-step="3">Proof ready</span></li><li>Complete</li></ol>
+        <p class="agreed">Demo Assembly Co. completed the agreed work.</p>
+        <div class="code"><p class="q-label">Satisfied with the work? Completion code</p><p class="n">246 810</p><p class="s">Share this code with the business only after you are satisfied that the agreed work has been completed.</p></div>
+      </div>
+    </article>
+  </div>
+  <div class="how-foot"><p>Examples from the HustleXP app. The business, prices and dates are made up.</p><a class="btn-line" href="/demo">Try the demo</a></div>
+</section>
+
+<section class="people" aria-labelledby="work-h">
+  <header class="wrap sec-head"><h2 id="work-h">Real jobs, done by local businesses.</h2></header>
+  <div class="ppl-grid">
+    <figure class="ppl ppl-a"><img src="../../../assets/footer-montage/footer-m-clip-p-pressure-wash-v1-still.webp" alt="A worker pressure-washing a mossy driveway in front of a house" width="1280" height="720" loading="lazy">
+      <div class="ui ppl-ui" role="group" aria-label="Example: a job in progress">
+        <h4>Work in progress <span class="tag">Example</span></h4>
+        <p class="lead">The business is completing the agreed scope.</p>
+        <ol class="tracker" aria-label="Task progress"><li class="on">Scheduled</li><li class="now" aria-current="step"><span data-step="2">In progress</span></li><li>Proof ready</li><li>Complete</li></ol>
+      </div>
+    </figure>
+    <figure class="ppl ppl-b"><img src="../../../assets/footer-montage/footer-m-clip-5-paint-v1-still.webp" alt="A painter rolling paint onto a living room wall above a covered sofa" width="1280" height="720" loading="lazy">
+      <p class="ppl-chip"><span class="ok" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Proof ready for review<span class="tag tag-light">Example</span></p>
+    </figure>
+    <figure class="ppl ppl-c"><img src="../../../assets/footer-montage/footer-m-clip-1-arrive-v1-still.webp" alt="A worker unloading tools from a pickup truck outside a house" width="1280" height="720" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="biz on-field" id="business" aria-labelledby="biz-h">
+  <div class="biz-field">
+    <h2 id="biz-h">Run a service business on the Eastside?</h2>
+    <p>Get requests that arrive already scoped, send your quote, and take payment at checkout.</p>
+    <a class="btn-white" href="/business/signup">Register your business</a>
+    <p class="biz-fine">The request shown here is an example. The customer and price are made up.</p>
+  </div>
+  <figure class="biz-photo"><img src="../../../assets/round-4/C/r4-C-business-owner-phone-v2.webp" alt="A business owner in his workshop, reading a request on his phone" width="1792" height="2400" loading="lazy"></figure>
+  <section class="bcard" aria-label="Example: a new request, as the business sees it">
+    <div class="bc-head"><span class="tag">Example</span><span class="bc-kicker">Business opportunity</span><span class="bc-status">Opportunity available</span></div>
+    <h3 class="bc-title">Assemble a 6 ft bookshelf</h3>
+    <dl class="bc-facts">
+      <div><dt>Service</dt><dd>Assembly</dd></div>
+      <div><dt>Location</dt><dd>Bellevue 98004</dd></div>
+      <div><dt>Customer timing</dt><dd>Sat, Dec 6, morning preferred</dd></div>
+      <div><dt>Respond by</dt><dd>Thu, Dec 4</dd></div>
+    </dl>
+    <div class="bc-sec">
+      <h4>What you’re quoting</h4>
+      <p class="bc-words"><span class="sr-only">The customer wrote: </span>“I need a flat-pack bookshelf put together in my living room.”</p>
+      <p class="plain">Anchor the bookshelf to the wall with the included strap</p>
+    </div>
+    <div class="bc-sec">
+      <h4>Build your quote</h4>
+      <div class="bc-quote">
+        <div class="bc-money"><span>Your quote</span><strong>$90.00</strong></div>
+        <div class="bc-window"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Use the requested window</b></div>
+      </div>
+    </div>
+    <div class="bc-act"><span class="btn btn-violet" aria-hidden="true">Submit proposal</span></div>
+  </section>
+  <aside class="bchip" aria-label="Example: after the business submits">
+    <h4><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Proposal sent</h4>
+    <p>HustleXP is reviewing your quote</p>
+  </aside>
+</section>
+
+<section class="wrap faq" aria-labelledby="faq-h">
+  <div class="faq-side">
+    <header class="sec-head"><h2 id="faq-h">FAQ</h2></header>
+    <p class="faq-lead">Plain answers about quotes, timing and payment.</p>
+    <div class="faq-act"><a class="btn-solid" href="/get-help">Describe your task</a><a class="link-plain" href="/demo">Try the demo</a></div>
+    <figure class="faq-fig">
+      <div class="ph"><img src="../../../assets/footer-montage/footer-m-clip-2-walkup-v1-still.webp" alt="A cleaner carrying supplies up the path to a house" width="1280" height="720" loading="lazy"></div>
+      <section class="faq-quote" aria-label="Example quote">
+        <header class="q-head"><span class="q-mark" aria-hidden="true">DC</span><p class="q-name">Demo Cleaning Co.</p><span class="pill pill-chosen">Selected</span></header>
+        <div class="q-price"><p class="q-label">Quote before tax</p><p class="q-amount">$172.00</p></div>
+        <dl class="rows"><div><dt>Service price</dt><dd>$160.00</dd></div><div><dt>HustleXP platform fee</dt><dd>$12.00</dd></div></dl>
+      </section>
+    </figure>
+  </div>
+  <div class="faq-list">
+      <div class="faq-row"><h3><button class="faq-q" type="button" id="faq-q0" aria-expanded="true" aria-controls="faq-a0"><span>What can I ask for?</span><span class="faq-chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></h3>
+        <div id="faq-a0" role="region" aria-labelledby="faq-q0"><p class="faq-a">Home and yard jobs from local businesses: lawn care, yard cleanup, cleaning, moving help, assembly, mounting, painting, small repairs and more. Describe it, and if it’s something we don’t offer yet, the intake tells you.</p></div></div>
+      <div class="faq-row"><h3><button class="faq-q" type="button" id="faq-q1" aria-expanded="false" aria-controls="faq-a1"><span>How soon can someone come?</span><span class="faq-chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></h3>
+        <div id="faq-a1" role="region" aria-labelledby="faq-q1" hidden><p class="faq-a">Each business proposes a time in its quote. Nothing is booked until you approve it.</p></div></div>
+      <div class="faq-row"><h3><button class="faq-q" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2"><span>What does it cost?</span><span class="faq-chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></h3>
+        <div id="faq-a2" role="region" aria-labelledby="faq-q2" hidden><p class="faq-a">The business sets its price. HustleXP adds a platform fee, shown on the quote before you pay.</p></div></div>
+      <div class="faq-row"><h3><button class="faq-q" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3"><span>What if something goes wrong?</span><span class="faq-chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></h3>
+        <div id="faq-a3" role="region" aria-labelledby="faq-q3" hidden><p class="faq-a">Contact support from your task. We review it with you and the business, including cancellation and refunds where they apply.</p></div></div>
+      <div class="faq-row"><h3><button class="faq-q" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4"><span>How do businesses get paid?</span><span class="faq-chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></h3>
+        <div id="faq-a4" role="region" aria-labelledby="faq-q4" hidden><p class="faq-a">Customers pay at checkout after approving a quote; payment goes to the business through its payment account.</p></div></div>
+  </div>
+</section>
+</main>
+<footer class="site-foot on-field">
+  <div class="wrap"><div class="foot-frame"><div class="foot-card">
+    <div class="foot-scene">
+      <img src="footer-dusk.webp" alt="" width="2688" height="1026" loading="lazy">
+      <div class="foot-cta">
+        <h2 id="close-h">Your to-do list, handled.</h2>
+        <form class="ask" action="/get-help" method="get" data-ask-simple>
+          <label class="sr-only" for="hx-ask-foot">Describe your task in your own words</label>
+          <div class="ask-pill">
+            <input id="hx-ask-foot" name="description" type="text" maxlength="2000" autocomplete="off" placeholder="Tell us what needs doing…">
+            <button class="ask-go" type="submit">Describe your task</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="foot-body">
+      <div class="foot-main">
+        <div class="foot-brand">
+          <a class="brand" href="/" aria-label="HustleXP home"><span class="brand-mark"><img src="../../../assets/hustlexp-mark.png" alt="" width="24" height="24"></span><span>HustleXP</span></a>
+          <p class="foot-area">Serving the Eastside: Redmond, Bellevue, Kirkland, Sammamish and Issaquah.</p>
+        </div>
+        <nav class="foot-nav" aria-label="Footer">
+          <div class="foot-group"><h2>Product</h2><ul>
+            <li><a class="foot-link" href="/get-help">Describe your task</a></li>
+            <li><a class="foot-link" href="/tasks">My tasks</a></li>
+            <li><a class="foot-link" href="/demo">Try the demo</a></li></ul></div>
+          <div class="foot-group"><h2>Businesses</h2><ul>
+            <li><a class="foot-link" href="/business/signup">Register your business</a></li>
+            <li><a class="foot-link" href="/signin">Sign in</a></li></ul></div>
+          <div class="foot-group"><h2>Company</h2><ul>
+            <li><a class="foot-link" href="/about">About</a></li>
+            <li><a class="foot-link" href="/blog">Blog</a></li>
+            <li><a class="foot-link" href="/support">Support</a></li>
+            <li><a class="foot-link" href="/contact">Contact</a></li></ul></div>
+        </nav>
+      </div>
+      <div class="foot-legal">
+        <div><span>© 2026 HustleXP</span><span>HUSTLR LLC</span></div>
+        <div><a class="foot-link" href="/legal/privacy">Privacy</a><a class="foot-link" href="/legal/terms">Terms</a></div>
+      </div>
+    </div>
+  </div></div></div>
+</footer>
+<script>
+(() => {
+  document.documentElement.classList.add('js');
+
+  /* The demo's scripted jobs, word for word from the product: src/features/demo/scenarios.ts (wt-states @ a0c8dc7). */
+  const card = (facts, instructions = [], supplies = [], assess = []) => ({ facts, instructions, supplies, assess });
+  const SCENARIOS = {
+    faucet: {
+      chip: 'Fix a faucet', business: 'Demo Plumbing Co.', initials: 'DP',
+      exchanges: [
+        { customer: 'My kitchen faucet keeps dripping even when it’s turned off.', assistant: 'Is the water dripping from the spout, or leaking around the base of the faucet?',
+          understood: [{ text: 'Repair a dripping kitchen faucet', card: card([]) }] },
+        { customer: 'From the spout. It’s a single-handle faucet.', assistant: 'Do you know where the water shut-off valve under the sink is?',
+          understood: [{ text: 'Repair a dripping kitchen faucet', card: card([['Fixture', 'Single-handle kitchen faucet'], ['Issue', 'Drips from the spout']]) }] },
+        { customer: 'Yes, there’s a shut-off valve under the sink.' },
+      ],
+      work: [{ text: 'Repair a dripping kitchen faucet', card: card([['Fixture', 'Single-handle kitchen faucet'], ['Issue', 'Drips from the spout']], [], [], ['Whether the cartridge needs replacing']) }],
+      quote: 13500, fee: 1013, note: 'Diagnose the drip and replace the cartridge. Standard parts included.',
+    },
+    bookshelf: {
+      chip: 'Assemble a bookshelf', business: 'Demo Assembly Co.', initials: 'DA',
+      exchanges: [
+        { customer: 'I need a flat-pack bookshelf put together in my living room.', assistant: 'How tall is the bookshelf, and does it need to be anchored to the wall?',
+          understood: [{ text: 'Assemble a flat-pack bookshelf', card: card([['Item', 'Flat-pack bookshelf'], ['Room', 'Living room']]) }] },
+        { customer: 'About six feet tall. Yes, please anchor it, it came with a wall strap.', assistant: 'Is the bookshelf already in the room, still boxed?',
+          understood: [{ text: 'Assemble a 6 ft bookshelf', card: card([['Item', 'Flat-pack bookshelf, about 6 ft tall'], ['Room', 'Living room']], ['Anchor the bookshelf to the wall with the included strap'], [['Materials', 'Wall strap (included in the box)', null]]) }] },
+        { customer: 'Yes, it’s still in the box in the living room.' },
+      ],
+      work: [{ text: 'Assemble a 6 ft bookshelf', card: card([['Item', 'Flat-pack bookshelf, about 6 ft tall'], ['Room', 'Living room']], ['Anchor the bookshelf to the wall with the included strap'], [['Materials', 'Wall strap (included in the box)', null]]) }],
+      quote: 9000, fee: 675, note: 'Assembly and wall anchoring, about two hours. We bring our own tools.',
+    },
+    cleaning: {
+      chip: 'Clean before guests', business: 'Demo Cleaning Co.', initials: 'DC',
+      exchanges: [
+        { customer: 'I have guests coming this weekend and need my place cleaned.', assistant: 'How many bedrooms and bathrooms does your home have?',
+          understood: [{ text: 'Clean a home before guests', card: card([]) }] },
+        { customer: 'Two bedrooms and one bathroom.', assistant: 'Anything that needs extra attention, like the kitchen or floors?',
+          understood: [{ text: 'Clean a 2-bedroom, 1-bathroom home', card: card([['Bedrooms', '2'], ['Bathrooms', '1']]) }] },
+        { customer: 'The kitchen and the bathroom, please. I have the cleaning supplies.' },
+      ],
+      work: [{ text: 'Clean a 2-bedroom, 1-bathroom home', card: card([['Bedrooms', '2'], ['Bathrooms', '1']], ['Give the kitchen and bathroom extra attention'], [['Materials', 'Cleaning supplies', 'You supply']]) }],
+      quote: 16000, fee: 1200, note: 'A full clean with extra time on the kitchen and bathroom, using your supplies.',
+    },
+  };
+  const ORDER = ['faucet', 'bookshelf', 'cleaning'];
+
+  /* The product's own pacing (scenarios.ts replyDelay). */
+  const replyDelay = (sc, i) => { const r = sc.exchanges[i] && sc.exchanges[i].assistant; return r ? Math.min(1600, Math.max(700, 500 + r.length * 12)) : 1400; };
+  const money = c => '$' + (c / 100).toFixed(2);
+  const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
+  const CHECK = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ICON_PAUSE = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3" width="3" height="10" rx="1" fill="currentColor"/><rect x="9.5" y="3" width="3" height="10" rx="1" fill="currentColor"/></svg>';
+  const ICON_PLAY = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg>';
+  const ICON_REPLAY = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 1.8v3h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const stage = $('#stage');
+  const log = $('[data-log]'), scroller = $('[data-scroll]');
+  const composer = $('[data-composer]'), sendBtn = $('[data-send]'), form = $('[data-form]');
+  const stProgress = $('[data-st="progress"]'), stReview = $('[data-st="review"]'), stQuote = $('[data-st="quote"]');
+  const playBtn = $('[data-play]'), announce = $('[data-announce]'), tag = $('[data-tag]'), panelTitle = $('[data-panel-title]');
+  const sTitle = $('[data-s-title]'), sCount = $('[data-s-count]'), sBar = $('[data-s-bar]');
+  const askForm = $('[data-ask]'), askInput = $('[data-ask-input]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const FREEZE = /[?&](final|poster)\b/.test(location.search);
+  function fit() { composer.style.height = 'auto'; composer.style.height = Math.min(composer.scrollHeight, 88) + 'px'; }
+
+  /* ---------- one floating state at a time ---------- */
+  function showState(name) {
+    for (const el of [stProgress, stReview, stQuote]) el.classList.toggle('is-on', el.dataset.st === name);
+    stage.dataset.state = name || '';
+  }
+
+  /* ---------- request progress: the real checklist steps (stages.ts checklistSteps).
+     A step is ticked only once the reply that justifies it is on screen. ---------- */
+  const STEP_LABELS = ['Describe the work', 'Work understood', 'Work details', 'Schedule', 'Location', 'Photos', 'Review & submit'];
+  function steps(sent, replied, chatDone) {
+    if (!sent) return ['current', 'upcoming', 'upcoming', 'upcoming', 'upcoming', 'upcoming', 'upcoming'];
+    if (!replied) return ['done', 'current', 'upcoming', 'upcoming', 'upcoming', 'upcoming', 'upcoming'];
+    if (!chatDone) return ['done', 'done', 'current', 'upcoming', 'upcoming', 'upcoming', 'upcoming'];
+    return ['done', 'done', 'done', 'current', 'upcoming', 'upcoming', 'upcoming'];
+  }
+  const factsHtml = (rows, animate, prev = 0) => rows.length ? `<dl class="facts">${rows.map(([k, v], i) => `<div class="${animate && i >= prev ? 'tick' : ''}" style="${animate && i >= prev ? `animation-delay:${(i - prev) * 80}ms` : ''}"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : '';
+  let lastFacts = 0;
+  function currentItems(sc, replied, chatDone) {
+    return chatDone ? sc.work : ((sc.exchanges.slice(0, replied).map(e => e.understood).filter(Boolean).pop()) || []);
+  }
+  function renderProgress(sc, sent, replied, chatDone, animate) {
+    const st = steps(sent, replied, chatDone);
+    const done = st.filter(s => s === 'done').length;
+    const items = currentItems(sc, replied, chatDone);
+    const title = items.length ? items[0].text : 'New request';
+    const label = chatDone ? 'Work in this request' : 'Understood so far';
+    const it = items[0];
+    const rows = it ? it.card.facts.concat(it.card.supplies.map(([k, item, note]) => [k, note ? `${item} (${note})` : item])) : [];
+    stProgress.innerHTML = `
+      <p class="st-k">Your request</p>
+      <h2 class="st-title">${esc(title)}</h2>
+      <div class="bar" role="progressbar" aria-label="Request progress" aria-valuemin="0" aria-valuemax="7" aria-valuenow="${done}">${st.map(s => `<i class="${s === 'done' ? 'on' : ''}"></i>`).join('')}</div>
+      <p class="st-count">${done} of 7 steps done</p>
+      ${it && rows.length ? `<div class="st-work"><p class="st-k">${label}</p>${items.length > 1 ? items.map(x => `<p class="st-item">${esc(x.text)}</p>`).join('') : ''}${factsHtml(rows, animate, lastFacts)}${chatDone && it.card.instructions.length ? `<p class="plain" style="color:var(--paper-ink)">${esc(it.card.instructions[0])}</p>` : ''}</div>` : ''}`;
+    lastFacts = rows.length;
+    /* The chat's own title follows the summary as soon as it fills in. */
+    panelTitle.textContent = title;
+    sTitle.textContent = title;
+    sCount.textContent = `${done} of 7 steps done`;
+    sBar.innerHTML = st.map(s => `<i class="${s === 'done' ? 'on' : ''}"></i>`).join('');
+  }
+
+  /* ---------- transcript ---------- */
+  function li(role, html, animate) {
+    const el = document.createElement('li');
+    el.dataset.role = role;
+    if (animate) el.className = 'enter';
+    el.innerHTML = html;
+    log.appendChild(el);
+    toLatest(animate);
+    return el;
+  }
+  const customerLi = (text, a) => li('customer', `<p class="bubble"><span class="sr-only">You: </span>${esc(text)}</p>`, a);
+  const assistantLi = (text, a) => li('assistant', `<p class="say"><span class="sr-only">HustleXP: </span>${esc(text)}</p>`, a);
+  function thinkingLi(text = 'Reading your message') {
+    // avoid-ai-design-ignore: SD7 (three dots are the chat typing indicator, not window chrome)
+    const el = li('assistant', `<span class="thinking" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>${esc(text)}</span></span><span class="sr-only">${esc(text)}</span>`, true);
+    el.setAttribute('role', 'status');
+    return el;
+  }
+  function workListHtml(sc) {
+    return sc.work.map(w => {
+      const c = w.card;
+      return `<div class="work"><h3>${esc(w.text)}</h3>
+        ${c.facts.length ? `<div class="group"><p class="group-label">Job details</p>${factsHtml(c.facts)}</div>` : ''}
+        ${c.supplies.length ? `<div class="group"><p class="group-label">Materials &amp; tools</p>${c.supplies.map(([k, item, note]) => `<p class="plain">${esc(item)}${note ? ` <span class="group-label">${esc(note)}</span>` : ''}</p>`).join('')}</div>` : ''}
+        ${c.instructions.length ? `<div class="group"><p class="group-label">Instructions</p>${c.instructions.map(v => `<p class="plain">${esc(v)}</p>`).join('')}</div>` : ''}
+        ${c.assess.length ? `<div class="group"><p class="group-label">Provider checks on site</p>${c.assess.map(v => `<p class="plain">${esc(v)}</p>`).join('')}</div>` : ''}
+      </div>`;
+    }).join('');
+  }
+  function readyLi(sc, a) {
+    return li('assistant', `<p class="say"><span class="sr-only">HustleXP: </span>Here’s the work in your request. Add or correct anything below, or continue to the details.</p>
+      <div class="ready">${workListHtml(sc)}<div class="actions"><span class="btn btn-quiet" aria-disabled="true">Continue to details</span></div></div>`, a);
+  }
+  /* Before the first message: the request screen's own opening (ConversationLanding.tsx CUSTOMER_COPY). */
+  function emptyState() {
+    const el = li('assistant', `<div class="empty"><h3>What can we help you with?</h3><p>Tell us what needs doing. We’ll work through the details together.</p></div>`, false);
+    el.dataset.empty = '';
+  }
+  /* Scroll to the newest line, but never leave a half-cut line at the top: the view starts on a message boundary,
+     with a little room added under the last message when needed. */
+  function toLatest(smooth) {
+    requestAnimationFrame(() => {
+      log.style.paddingBottom = '';
+      const max = scroller.scrollHeight - scroller.clientHeight;
+      let top = Math.max(0, max);
+      if (max > 0) {
+        const base = scroller.getBoundingClientRect().top - scroller.scrollTop;
+        const y = el => Math.round(el.getBoundingClientRect().top - base);
+        const bounds = [...log.children].flatMap(el => [y(el), ...[...el.querySelectorAll('.ready')].map(y)]);
+        const b = bounds.filter(x => x - 12 >= max - 1).sort((x, y) => x - y)[0];
+        if (b !== undefined && b - 12 - max < 220) { log.style.paddingBottom = (20 + b - 12 - max) + 'px'; top = b - 12; }
+      }
+      scroller.scrollTo({ top, behavior: smooth && !reduce.matches ? 'smooth' : 'auto' });
+    });
+  }
+
+  /* ---------- behind the scenes and the quote (story.ts, the proposal card) ---------- */
+  const beatsFor = sc => [
+    { title: `${sc.business} opened your request` },
+    { title: `${sc.business} sent a quote`, detail: 'HustleXP reviews every quote before you see it' },
+    { title: 'HustleXP reviewed the quote' },
+  ];
+  const NOTE = 'Quotes usually take hours to arrive. The demo shortens the wait to a few seconds.';
+  function renderReview(sc, shown, animate) {
+    const beats = beatsFor(sc).slice(0, shown);
+    stReview.innerHTML = `<p class="st-k">Behind the scenes</p>
+      <ul class="beats">${beats.map((b, i) => `<li class="${animate && i === beats.length - 1 ? 'tick' : ''}"><span class="mk">${CHECK}</span><span>${esc(b.title)}</span>${b.detail ? `<span class="detail">${esc(b.detail)}</span>` : ''}</li>`).join('')}</ul>
+      <p class="st-note">${NOTE}</p>`;
+  }
+  function renderQuote(sc, selected) {
+    const total = sc.quote + sc.fee;
+    stQuote.innerHTML = `
+      <p class="q-reviewed">${CHECK}HustleXP reviewed the quote</p>
+      <header class="q-head"><span class="q-mark" aria-hidden="true">${sc.initials}</span><h2 class="q-name">${esc(sc.business)}</h2><span class="pill ${selected ? 'pill-chosen' : 'pill-open'}">${selected ? 'Selected' : 'Available'}</span></header>
+      <div class="q-price"><p class="q-label">Quote before tax</p><p class="q-amount">${money(total)}</p>
+        <dl class="rows"><div><dt>Service price</dt><dd>${money(sc.quote)}</dd></div><div><dt>HustleXP platform fee</dt><dd>${money(sc.fee)}</dd></div><div class="tax"><dt>Separately stated sales tax</dt><dd>Confirmed at checkout</dd></div></dl></div>
+      <p class="q-note"><span class="sr-only">Note from the business: </span>“${esc(sc.note)}”</p>
+      <div class="q-act">${selected
+        ? `<p class="q-sel"><strong>Selected.</strong> Payment comes next.</p>`
+        : `<span class="btn btn-ink" data-choose aria-hidden="true">Choose ${esc(sc.business)}</span>`}</div>`;
+  }
+  function say(text) { announce.textContent = ''; setTimeout(() => { announce.textContent = text; }, 30); }
+
+  /* ---------- the virtual clock: pausable waits ---------- */
+  let vt = 0, lastTs = null, playing = false, userPaused = false, offscreen = false, hovering = false;
+  const sleepers = new Set();
+  function frame(ts) {
+    if (lastTs !== null && playing) vt += Math.min(ts - lastTs, 100);
+    lastTs = ts;
+    for (const s of [...sleepers]) if (vt >= s.at || s.skip()) { sleepers.delete(s); s.resolve(); }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  const CANCELLED = Symbol('cancelled');
+  const run = { id: 0, active: false, skipping: false, cursor: 0 };
+  function wait(ms, skippable = false) {
+    const id = run.id;
+    run.cursor = Math.max(run.cursor, vt - 50) + ms;
+    const at = run.cursor;
+    return new Promise((resolve, reject) => {
+      sleepers.add({ at, skip: () => skippable && run.skipping, resolve: () => { if (skippable && run.skipping) run.cursor = vt; return id === run.id ? resolve() : reject(CANCELLED); } });
+    });
+  }
+  function updatePlaying() {
+    playing = run.active && !userPaused && !offscreen && !hovering;
+    stage.classList.toggle('is-paused', !playing);
+  }
+  function setControl(mode) {
+    playBtn.dataset.mode = mode;
+    const map = { pause: [ICON_PAUSE, 'Pause', 'Pause the example'], play: [ICON_PLAY, 'Play', 'Play the example'], replay: [ICON_REPLAY, 'Replay', 'Replay the example'] };
+    const [icon, text, label] = map[mode];
+    playBtn.innerHTML = `${icon}<span>${text}</span>`;
+    playBtn.setAttribute('aria-label', label);
+  }
+  function cancel() { run.id++; run.active = false; run.skipping = false; sleepers.clear(); updatePlaying(); }
+
+  /* ---------- scenes ---------- */
+  let current = 'faucet';
+  function reset(key) {
+    current = key;
+    lastFacts = 0;
+    log.innerHTML = '';
+    composer.value = ''; composer.style.height = ''; composer.readOnly = true; composer.placeholder = 'Type your answer';
+    sendBtn.disabled = true;
+    tag.hidden = false;
+    showState(null);
+    renderProgress(SCENARIOS[key], 0, 0, false, false);
+    emptyState();
+    document.querySelectorAll('[data-chips] .chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.key === key)));
+  }
+  function renderFinal(key) {
+    cancel();
+    reset(key);
+    log.innerHTML = '';
+    const sc = SCENARIOS[key];
+    sc.exchanges.forEach(e => { customerLi(e.customer, false); if (e.assistant) assistantLi(e.assistant, false); });
+    readyLi(sc, false);
+    renderProgress(sc, sc.exchanges.length, sc.exchanges.length, true, false);
+    composer.placeholder = 'Add or correct anything';
+    renderReview(sc, 3, false);
+    renderQuote(sc, true);
+    showState('quote');
+    setControl('replay');
+    playBtn.hidden = reduce.matches;
+  }
+  async function typeIn(text) {
+    composer.value = '';
+    sendBtn.disabled = false;
+    for (let i = 1; i <= text.length; i++) {
+      if (run.skipping) { composer.value = text; break; }
+      composer.value = text.slice(0, i); fit();
+      await wait(22);
+    }
+    await wait(220, true);
+  }
+  async function play(key) {
+    cancel();
+    own = false;
+    reset(key);
+    const sc = SCENARIOS[key];
+    run.active = true; run.cursor = vt;
+    const id = run.id;
+    setControl('pause'); playBtn.hidden = false; userPaused = false; updatePlaying();
+    try {
+      const n = sc.exchanges.length;
+      for (let i = 0; i < n; i++) {
+        const ex = sc.exchanges[i];
+        /* The first message is already sent when the example opens: the chat never starts as an empty box. */
+        if (i > 0) {
+          await typeIn(ex.customer);
+          run.skipping = false;
+          sendBtn.classList.add('is-pressed'); await wait(120); sendBtn.classList.remove('is-pressed');
+        }
+        composer.value = ''; fit(); sendBtn.disabled = true; composer.placeholder = 'One moment…';
+        const empty = $('[data-empty]', log); if (empty) empty.remove();
+        customerLi(ex.customer, true);
+        /* Only "Describe the work" can tick here: nothing has been understood yet. */
+        renderProgress(sc, i + 1, i, false, true);
+        if (i === 0) showState('progress');
+        await wait(i === 0 ? 500 : 160);
+        const t = thinkingLi();
+        await wait(replyDelay(sc, i));
+        t.remove();
+        const last = i === n - 1;
+        if (ex.assistant) assistantLi(ex.assistant, true); else readyLi(sc, true);
+        renderProgress(sc, i + 1, i + 1, last, true);
+        composer.placeholder = last ? 'Add or correct anything' : 'Type your answer';
+        await wait(last ? 1400 : 900);
+      }
+      renderReview(sc, 1, true); showState('review'); say(beatsFor(sc)[0].title);
+      await wait(800);
+      renderReview(sc, 2, true); say(beatsFor(sc)[1].title);
+      await wait(900);
+      renderReview(sc, 3, true); say(beatsFor(sc)[2].title);
+      await wait(1300);
+      renderQuote(sc, false); showState('quote');
+      say(`Example: ${sc.business} quoted ${money(sc.quote + sc.fee)} before tax.`);
+      await wait(1800);
+      const choose = $('[data-choose]', stQuote);
+      if (choose) { choose.classList.add('is-pressed'); await wait(140); }
+      renderQuote(sc, true); say('Selected. Payment comes next.');
+      await wait(200);
+      if (id === run.id) { run.active = false; updatePlaying(); setControl('replay'); }
+    } catch (e) { if (e !== CANCELLED) throw e; }
+  }
+
+  /* ---------- the visitor's own words: stop the script; no reply is ever faked ---------- */
+  let own = false;
+  function takeOver() {
+    if (own) return;
+    own = true;
+    cancel();
+    log.innerHTML = '';
+    emptyState();
+    showState(null);
+    tag.hidden = true;
+    playBtn.hidden = true;
+    panelTitle.textContent = 'New request';
+    composer.readOnly = false;
+    composer.value = '';
+    composer.placeholder = 'For example: assemble a dresser and clean the living room';
+    $('[data-composer-label]').textContent = 'Describe what you need done';
+    sendBtn.disabled = true;
+    document.querySelectorAll('[data-chips] .chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
+  }
+  /* Hands the visitor's words to /get-help, where the real intake asks the real first question. */
+  function handOff(text) {
+    try { sessionStorage.setItem('hx-intake-draft', text); } catch (_) {}
+    const empty = $('[data-empty]', log); if (empty) empty.remove();
+    customerLi(text, !reduce.matches);
+    thinkingLi('Opening HustleXP');
+    composer.value = ''; fit(); sendBtn.disabled = true;
+    setTimeout(() => window.location.assign('/get-help'), reduce.matches ? 0 : 450);
+  }
+  composer.addEventListener('pointerdown', () => { if (!own) takeOver(); });
+  composer.addEventListener('keydown', e => {
+    if (own) {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); }
+      return;
+    }
+    if (e.key === 'Tab' || e.key === 'Shift' || e.key === 'Escape' || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'Enter') { e.preventDefault(); if (run.active && composer.value) run.skipping = true; return; }
+    takeOver();
+  });
+  composer.addEventListener('input', () => { fit(); if (own) { sendBtn.disabled = !composer.value.trim(); askInput.value = composer.value; } });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!own) { if (run.active && composer.value) run.skipping = true; return; }
+    const text = composer.value.trim();
+    if (text) handOff(text);
+  });
+  /* The hero input drives the same chat: what you type shows in the chat's composer, Enter hands it off. */
+  askInput.addEventListener('pointerdown', () => { if (!own) takeOver(); });
+  askInput.addEventListener('keydown', e => {
+    if (own || e.key === 'Tab' || e.key === 'Shift' || e.key === 'Escape' || e.key === 'Enter' || e.metaKey || e.ctrlKey || e.altKey) return;
+    takeOver();
+  });
+  askInput.addEventListener('input', () => { if (!own) takeOver(); composer.value = askInput.value; fit(); sendBtn.disabled = !askInput.value.trim(); });
+  askForm.addEventListener('submit', e => {
+    const text = askInput.value.trim();
+    if (!text) return; /* an empty pill is the plain "Describe your task" button: /get-help */
+    e.preventDefault();
+    if (!own) takeOver();
+    handOff(text);
+  });
+
+  /* ---------- controls ---------- */
+  playBtn.addEventListener('click', () => {
+    const mode = playBtn.dataset.mode;
+    if (mode === 'replay') { play(current); return; }
+    userPaused = mode === 'pause';
+    setControl(userPaused ? 'play' : 'pause');
+    updatePlaying();
+  });
+  document.querySelectorAll('[data-chips]').forEach(group => {
+    group.innerHTML = ORDER.map(k => `<button class="chip" type="button" data-key="${k}" aria-pressed="${k === current}">${esc(SCENARIOS[k].chip)}</button>`).join('');
+    group.addEventListener('click', e => {
+      const b = e.target.closest('.chip');
+      if (!b) return;
+      own = false;
+      askInput.value = '';
+      $('[data-composer-label]').textContent = 'Message HustleXP (example message, written for you)';
+      if (reduce.matches) renderFinal(b.dataset.key); else play(b.dataset.key);
+    });
+  });
+  /* Hovering or focusing inside the chat pauses it (WCAG 2.2.2); leaving the view pauses it too. */
+  const panel = $('.panel', stage);
+  panel.addEventListener('pointerenter', () => { hovering = true; updatePlaying(); });
+  panel.addEventListener('pointerleave', () => { hovering = false; updatePlaying(); });
+  const io = new IntersectionObserver(([entry]) => { offscreen = entry.intersectionRatio < 0.35; updatePlaying(); }, { threshold: [0, 0.35, 1] });
+  io.observe(stage);
+
+  window.hxDemo = { play, renderFinal, pause: () => { userPaused = true; updatePlaying(); }, resume: () => { userPaused = false; updatePlaying(); }, time: () => vt, state: () => stage.dataset.state, scenarios: ORDER };
+
+  if (reduce.matches || FREEZE) { renderFinal('faucet'); }
+  else {
+    play('faucet');
+  }
+})();
+
+/* ---------- FAQ: independent disclosures ---------- */
+(() => {
+  document.querySelectorAll('.faq-q').forEach(b => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(open));
+    document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
+  }));
+})();
+
+/* ---------- the two videos: lazy, muted, play only on screen, the visitor's pause is kept; poster under reduced motion ---------- */
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FREEZE = /[?&](final|poster)\b/.test(location.search);
+  const ICON_PAUSE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+  const ICON_PLAY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>';
+  document.querySelectorAll('[data-media]').forEach(frame => {
+    const SRC = frame.dataset.media;
+    let video = null, onScreen = false, userPaused = reduce || FREEZE;
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'media-ctl';
+    const label = () => { const on = video && !video.paused; btn.innerHTML = (on ? ICON_PAUSE : ICON_PLAY) + (on ? 'Pause video' : 'Play video'); };
+    const ensure = () => {
+      if (video) return;
+      video = document.createElement('video');
+      Object.assign(video, { muted: true, loop: true, playsInline: true, preload: 'none' });
+      video.setAttribute('aria-hidden', 'true'); video.setAttribute('disablepictureinpicture', '');
+      video.innerHTML = `<source src="${SRC}.webm" type="video/webm"><source src="${SRC}.mp4" type="video/mp4">`;
+      ['play', 'pause'].forEach(ev => video.addEventListener(ev, label));
+      frame.insertBefore(video, btn);
+    };
+    const sync = () => { if (!video) return; if (!onScreen || userPaused) { video.pause(); return; } const p = video.play(); if (p) p.catch(() => { userPaused = true; label(); }); };
+    btn.addEventListener('click', () => { ensure(); userPaused = !video.paused; if (userPaused) video.pause(); else { onScreen = true; sync(); } label(); });
+    frame.appendChild(btn); label();
+    new IntersectionObserver((en, obs) => { if (en[en.length - 1].isIntersecting && !userPaused) { ensure(); obs.disconnect(); sync(); } }, { rootMargin: '100% 0px' }).observe(frame);
+    new IntersectionObserver(en => { onScreen = en[en.length - 1].isIntersecting; sync(); }, { threshold: 0.4 }).observe(frame);
+  });
+})();
+
+/* ---------- the closing input pills: the same hand-off as the hero, to /get-help with the words kept ---------- */
+(() => {
+  document.querySelectorAll('[data-ask-simple]').forEach(f => f.addEventListener('submit', e => {
+    const input = f.querySelector('input');
+    const text = input.value.trim();
+    if (!text) return;
+    e.preventDefault();
+    try { sessionStorage.setItem('hx-intake-draft', text); } catch (_) {}
+    window.location.assign('/get-help');
+  }));
+})();
+
+</script>
+</body>
+</html>

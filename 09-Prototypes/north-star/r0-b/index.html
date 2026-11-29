@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HustleXP: local help on the Eastside, quoted before you book</title>
+<link rel="stylesheet" href="../../../02-Tokens/tokens.css">
+<script>
+/* The hero moment (the price breakdown fills in, then the quote lights) runs once, only when motion is allowed.
+   Without this class, or under reduced motion, the page shows the finished state. */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]still\b/.test(location.search)) document.documentElement.classList.add('hx-anim');
+</script>
+<style>
+/* North star r0, designer B: "Clear price". Every value comes from 02-Tokens (tokens.css incl. --hx-v3-*, Color, Type,
+   Shape-and-Depth, Layout-and-Spacing, Motion). Components are copied from 09-Prototypes/kit/landing-kit.html and the
+   product states from 09-Prototypes/product-states-v3/states.html (classes prefixed ps-). Viewport breakpoints replace
+   the kit's container queries: 640 (sm), 768 (md), 1024 (lg). */
+@font-face { font-family: Manrope; src: url(../../../assets/fonts/manrope-variable.ttf) format('truetype'); font-weight: 200 800; font-display: swap; }
+
+:root {
+  --card: var(--hx-v3-card);
+  --line: var(--hx-v3-border);
+  --line-strong: var(--hx-v3-border-strong);
+  --signal: var(--hx-v3-signal);
+  --signal-hover: var(--hx-v3-signal-hover);
+  --lit: var(--hx-v3-link-dark);            /* #B69CFF: lit = active or ready */
+  --ease: var(--hx-ease);
+  --fast: var(--hx-motion-fast);
+  --base: var(--hx-motion-base);
+  --slow: var(--hx-motion-slow);
+  --r-composer: 16px;                       /* Landing Kit -> proposed --hx-radius-composer */
+  --gutter: 20px;
+}
+@media (min-width: 640px) { :root { --gutter: 32px; } }
+@media (min-width: 1024px) { :root { --gutter: 40px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+img, video { display: block; max-width: 100%; }
+html { background: var(--hx-surface-canvas); -webkit-text-size-adjust: 100%; }
+body { background: var(--hx-surface-canvas); color: var(--hx-night-ink); font-family: var(--hx-font); font-size: 16px; line-height: 1.55; font-weight: 500; -webkit-font-smoothing: antialiased; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+:focus-visible { outline: 2px solid var(--lit); outline-offset: 2px; }
+.skip { position: absolute; left: 12px; top: -64px; z-index: 50; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: var(--hx-night); border: 1px solid var(--line-strong); border-radius: var(--hx-radius-button); font-weight: 700; }
+.skip:focus-visible { top: 12px; }
+
+.wrap { max-width: 1280px; margin: 0 auto; padding-inline: var(--gutter); }
+
+/* ---------------------------------------------------------------- type (Type.md roles) */
+.t-hero { font-size: clamp(2.625rem, 4.5vw, 4rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.04em; max-width: 14ch; text-wrap: balance; }
+.t-h1 { font-size: clamp(2rem, 3vw, 3rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.04em; max-width: 14ch; text-wrap: balance; }
+.t-h2 { font-size: clamp(1.3125rem, 2vw, 1.625rem); font-weight: 800; line-height: 1.25; letter-spacing: -0.025em; }
+.t-lead { font-size: 1rem; line-height: 1.55; color: var(--hx-night-ink-muted); max-width: 34ch; }
+.t-body { font-size: 1rem; line-height: 1.55; color: var(--hx-night-ink-muted); }
+.t-small { font-size: 0.875rem; line-height: 1.5; color: var(--hx-night-ink-muted); }
+@media (min-width: 768px) { .t-lead { font-size: 1.125rem; } }
+
+/* ---------------------------------------------------------------- buttons and links (Landing Kit) */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px;
+  border: 1px solid transparent; border-radius: var(--hx-radius-button); font-size: 1rem; font-weight: 700; line-height: 1.2; white-space: nowrap;
+  transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--fast) var(--ease), transform var(--fast) var(--ease); }
+.btn-primary { background: var(--signal); color: #fff; } /* avoid-ai-design-ignore: C2 (the page's one real primary, DESIGN v3) */
+.btn-primary:hover { background: var(--signal-hover); }
+.btn-primary:active { background: var(--signal-hover); transform: scale(0.98); } /* avoid-ai-design-ignore: C2 (signal pressed, DESIGN v3) */
+.btn-secondary { background: transparent; border-color: var(--line-strong); color: var(--hx-night-ink); }
+.btn-secondary:hover { background: var(--hx-night); }
+.btn-secondary:active { background: var(--hx-night-soft); transform: scale(0.98); }
+.btn-block { width: 100%; }
+.link { display: inline-flex; align-items: center; min-height: 44px; color: var(--lit); font-weight: 600;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; border-radius: 4px;
+  transition: color var(--fast) var(--ease); }
+.link:hover { color: var(--hx-night-ink); }
+
+/* ---------------------------------------------------------------- sections: half the section gap each side (32 / 48 / 64) */
+.sec { padding-block: 32px; }
+@media (min-width: 768px) { .sec { padding-block: 48px; } }
+@media (min-width: 1024px) { .sec { padding-block: 64px; } }
+.sec-head .t-small, .sec-head .t-lead { margin-top: 12px; }
+@media (min-width: 768px) { .sec-head .t-small, .sec-head .t-lead { margin-top: 16px; } }
+
+/* ---------------------------------------------------------------- nav */
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+.brand { display: inline-flex; min-height: 44px; align-items: center; gap: 10px; border-radius: var(--hx-radius-control); }
+.brand img { width: 32px; height: 32px; }
+.brand span { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.055em; }
+.nav-links { display: flex; align-items: center; gap: 8px; }
+.nav-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--hx-radius-control); font-size: 0.9375rem; font-weight: 600; color: var(--hx-night-ink-muted); transition: color var(--fast) var(--ease); }
+.nav-link:hover { color: var(--hx-night-ink); }
+.nav-link.is-wide { display: none; }
+@media (min-width: 768px) { .nav-link.is-wide { display: inline-flex; } }
+@media (min-width: 1024px) { .nav { min-height: 72px; } }
+
+/* ---------------------------------------------------------------- 1. hero: the composer (you ask) and the quote it brings back (the crossbar) */
+.hero { display: grid; gap: 32px; padding-block: 24px 32px; }
+.hero-copy { display: grid; justify-items: center; text-align: center; }
+.hero-copy .t-lead { margin-top: 12px; }
+.hero-form { width: 100%; margin-top: 24px; text-align: left; }
+.hero-reassure { margin-top: 12px; }
+
+.composer { container-type: inline-size; border: 1px solid var(--line); border-radius: var(--r-composer); background: var(--hx-night);
+  transition: border-color var(--fast) var(--ease); }
+.composer:hover { border-color: var(--line-strong); }
+.composer:has(textarea:focus-visible) { outline: 2px solid var(--lit); outline-offset: 2px; border-color: var(--line-strong); }
+.composer textarea { display: block; width: 100%; min-height: 80px; resize: none; padding: 16px 16px 8px; border: 0; background: transparent; color: var(--hx-night-ink); font-size: 1rem; line-height: 1.5; }
+.composer textarea:focus { outline: none; }
+.composer textarea::placeholder { color: var(--hx-night-ink-dim); opacity: 1; }
+.composer-bar { display: grid; gap: 12px; padding: 8px; }
+.composer-area { padding: 0 8px; font-size: 0.875rem; line-height: 1.5; color: var(--hx-night-ink-muted); }
+@container (min-width: 480px) {
+  .composer-bar { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; }
+  .composer-bar .btn-block { width: auto; }
+}
+
+/* The demo quote: one inert quote card on the canvas, under a two-line caption that ties it to the composer. */
+.qframe { width: 100%; max-width: 480px; justify-self: center; }
+.qframe-cap { display: grid; gap: 4px; margin-bottom: 16px; }
+.qframe-title { font-size: 1rem; font-weight: 800; line-height: 1.375; letter-spacing: -0.01em; }
+.qframe-sub { font-size: 0.875rem; line-height: 1.5; color: var(--hx-night-ink-dim); }
+
+@media (min-width: 768px) {
+  .hero { gap: 48px; padding-block: 48px; }
+  .hero-copy { justify-items: start; text-align: left; }
+  .hero-copy .t-lead { margin-top: 16px; }
+  .hero-form { margin-top: 32px; }
+  .hero-reassure { margin-top: 16px; }
+  .qframe { justify-self: start; }
+}
+@media (min-width: 1024px) {
+  .hero { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center; min-height: 640px; padding-block: 48px 64px; }
+  .hero-copy { grid-column: 1 / span 6; }
+  .qframe { grid-column: 8 / span 5; max-width: none; }
+}
+
+/* ---------------------------------------------------------------- 2. trust strip (Landing Kit) */
+.trust-sec { padding-block: 0 32px; }
+@media (min-width: 768px) { .trust-sec { padding-bottom: 48px; } }
+@media (min-width: 1024px) { .trust-sec { padding-bottom: 64px; } }
+.trust { display: grid; gap: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+.trust h2 { font-size: 1rem; font-weight: 800; line-height: 1.375; letter-spacing: -0.01em; }
+.trust p { margin-top: 4px; max-width: 34ch; }
+@media (min-width: 768px) { .trust { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-top: 32px; } }
+@media (min-width: 1024px) { .trust { column-gap: 24px; } }
+
+/* ---------------------------------------------------------------- 3. services (Landing Kit) */
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 32px; }
+.tiles > li { display: grid; }
+.tile { position: relative; display: grid; justify-items: center; align-content: start; gap: 8px; min-height: 132px;
+  padding: 12px 8px 16px; text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--hx-radius-panel);
+  transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease); }
+.tile img { width: 64px; height: 64px; }
+.tile-title { font-size: 0.875rem; font-weight: 700; line-height: 1.3; color: var(--hx-night-ink); }
+.tile-action { display: none; font-size: 0.875rem; font-weight: 600; line-height: 1.4; color: var(--hx-night-ink-muted); }
+.tile:hover { background: var(--hx-night); border-color: var(--line-strong); }
+.tile:active { background: var(--hx-night-soft); }
+.tile:hover .tile-action { color: var(--hx-night-ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.chip { position: relative; display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px;
+  border: 1px solid var(--line-strong); border-radius: var(--hx-radius-pill); font-size: 0.875rem; font-weight: 600; line-height: 1.2; color: var(--hx-night-ink); white-space: nowrap;
+  transition: background-color var(--fast) var(--ease); }
+.chip::after { content: ''; position: absolute; inset: -4px 0; } /* 44px hit area on a 36px chip */
+.chip:hover { background: var(--hx-night); }
+.chip:active { background: var(--hx-night-soft); }
+@media (min-width: 768px) { .tiles { gap: 16px; margin-top: 40px; } .chips { margin-top: 24px; } }
+@media (min-width: 1024px) {
+  .tiles { gap: 24px; margin-top: 48px; }
+  .tile { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title img" "action img"; justify-items: start; align-content: center;
+    column-gap: 16px; row-gap: 4px; min-height: 144px; padding: 16px 16px 16px 24px; text-align: left; }
+  .tile img { grid-area: img; width: 112px; height: 112px; }
+  .tile-title { grid-area: title; align-self: end; font-size: 1rem; line-height: 1.375; }
+  .tile-action { grid-area: action; align-self: start; display: block; }
+}
+
+/* ---------------------------------------------------------------- 4. how it works: static frames (Landing Kit), the quote card is not repeated */
+.steps { display: grid; gap: 40px; margin-top: 32px; }
+.step { min-width: 0; }
+.step > p { margin-top: 8px; max-width: 34ch; }
+.step-ps { margin-top: 24px; }
+/* "Try the demo" (the section's one secondary action) sits after the steps on phones and beside the heading from 768. */
+.how-head { display: flex; flex-direction: column; }
+.how-demo { order: 2; }
+@media (max-width: 767px) { .how-head { display: contents; } .how-demo { margin-top: 24px; } .how-sec { display: flex; flex-direction: column; } .how-sec .steps { order: 1; } .how-sec .how-demo { order: 2; align-self: flex-start; } }
+@media (min-width: 768px) { .how-head { flex-direction: row; justify-content: space-between; align-items: flex-end; gap: 24px; } }
+/* 768-1279: one step per row, copy left and its state right (the crops are too narrow for the tracker in three columns). */
+@media (min-width: 768px) {
+  .steps { gap: 48px; margin-top: 40px; }
+  .step { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; column-gap: 24px; }
+  .step > h3 { grid-column: 1; }
+  .step > p { grid-column: 1; }
+  .step-ps { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+ 
+}
+@media (min-width: 1024px) { .steps { margin-top: 48px; } }
+/* 1280 and up: three columns on a subgrid, so the titles, lines and states start on the same lines (Landing Kit). */
+@media (min-width: 1280px) {
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto; gap: 0 24px; }
+  .step { grid-template-columns: none; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+  .step > h3, .step > p { grid-column: auto; }
+  .step-ps { grid-column: auto; grid-row: auto; margin-top: 24px; }
+}
+
+/* ---------------------------------------------------------------- product states (ported from product-states-v3 narrow layout, ps- prefix) */
+.ps { display: grid; gap: 12px; font-size: 16px; line-height: 1.55; font-weight: 500; color: var(--hx-night-ink); text-align: left; }
+.ps-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--hx-radius-panel); padding: 16px; }
+.ps-card-title { font-size: 1rem; font-weight: 800; line-height: 1.35; letter-spacing: -0.01em; }
+.ps-label { font-size: 0.8125rem; font-weight: 600; line-height: 1.2; color: var(--hx-night-ink-dim); }
+.ps-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border: 1px solid var(--line-strong); border-radius: var(--hx-radius-button);
+  background: transparent; color: var(--hx-night-ink); font-size: 0.9375rem; font-weight: 700; }
+.ps-btn-block { width: 100%; }
+.ps-composer { display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 16px; background: var(--hx-night); border: 1px solid var(--line); border-radius: var(--r-composer); }
+.ps-composer p { flex: 1; min-width: 0; font-size: 0.9375rem; line-height: 1.5; }
+.ps-composer .ps-btn { min-height: 44px; padding: 0 16px; flex: none; }
+.ps-group { margin-top: 16px; }
+.ps-group-label { font-size: 0.8125rem; font-weight: 700; color: var(--hx-night-ink-dim); }
+.ps-facts { margin-top: 8px; display: grid; gap: 8px; }
+.ps-facts > div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 12px; }
+.ps-facts dt { font-size: 0.8125rem; color: var(--hx-night-ink-dim); padding-top: 1px; }
+.ps-facts dd { font-size: 0.9375rem; }
+.ps-body { margin-top: 8px; font-size: 0.9375rem; }
+.ps-biz { display: flex; align-items: center; gap: 12px; }
+.ps-biz > div { flex: 1; min-width: 0; }
+.ps-biz-mark { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: var(--hx-radius-panel); background: var(--hx-night); color: var(--hx-night-ink-muted); }
+.ps-biz-when { margin-top: 2px; font-size: 0.875rem; color: var(--hx-night-ink-muted); }
+.ps-pill { display: inline-flex; align-items: center; height: 24px; padding: 0 12px; border-radius: var(--hx-radius-pill); font-size: 0.8125rem; font-weight: 700; white-space: nowrap;
+  background: rgba(255, 122, 26, 0.14); color: #ffb784; }
+.ps-decision { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 20px; }
+.ps-amount { margin-top: 8px; font-size: 2rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.ps-note { margin-top: 8px; font-size: 0.8125rem; line-height: 1.55; color: var(--hx-night-ink-dim); max-width: 46ch; }
+.ps-breakdown { margin-top: 12px; font-size: 0.875rem; }
+.ps-breakdown summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; list-style: none; font-weight: 600; color: var(--lit); }
+.ps-breakdown summary::-webkit-details-marker { display: none; }
+.ps-rows { display: grid; gap: 8px; padding-top: 4px; }
+.ps-rows > div { display: flex; justify-content: space-between; gap: 16px; color: var(--hx-night-ink-muted); }
+.ps-rows dd { text-align: right; font-variant-numeric: tabular-nums; }
+.ps-rows .ps-total { margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--hx-night-ink); font-weight: 700; }
+.ps-action { margin-top: 16px; display: grid; gap: 8px; }
+.ps-action p { font-size: 0.8125rem; color: var(--hx-night-ink-dim); text-align: center; }
+.ps-panel-title { font-size: 1.3125rem; font-weight: 800; line-height: 1.25; letter-spacing: -0.025em; }
+.ps-muted { margin-top: 8px; font-size: 0.9375rem; color: var(--hx-night-ink-muted); }
+.ps-task-facts { display: grid; gap: 12px; margin-top: 20px; padding: 16px; background: var(--hx-night); border: 1px solid var(--line); border-radius: var(--hx-radius-panel); }
+.ps-task-facts dt { font-size: 0.8125rem; font-weight: 600; color: var(--hx-night-ink-dim); }
+.ps-task-facts dd { margin-top: 4px; font-size: 0.9375rem; font-weight: 700; }
+.ps-tracker { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 24px; }
+.ps-step { display: grid; grid-template-rows: 2px auto; row-gap: 8px; min-width: 0; }
+.ps-step-line { display: block; height: 2px; border-radius: 1px; background: rgba(255, 255, 255, 0.14); }
+.ps-step[data-state="done"] .ps-step-line, .ps-step[data-state="current"] .ps-step-line { background: var(--hx-night-ink); }
+.ps-step-label { font-size: 0.8125rem; line-height: 1.3; font-weight: 600; color: var(--hx-night-ink-dim); }
+.ps-step[data-state="done"] .ps-step-label { color: var(--hx-night-ink-muted); }
+.ps-step[data-state="current"] .ps-step-label { color: var(--hx-night-ink); font-weight: 800; }
+.ps-proof { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+.ps-proof img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--hx-radius-control); border: 1px solid var(--line); }
+.ps-proof figcaption { margin-top: 12px; font-size: 0.9375rem; }
+
+/* The hero quote: lit = ready. Its edge is lavender once the price is in (the selected-quote rule in Brand from the Mark). */
+/* Hero moment, once: the breakdown rows arrive one by one (200ms each), then the edge lights (200ms). Opacity and transform only;
+   the edge is a 1px lavender outline that fades in over the resting border. Finished state is the default. */
+.q-card { position: relative; }
+.q-card::after { content: ''; position: absolute; inset: -1px; border: 1px solid var(--lit); border-radius: inherit; pointer-events: none; }
+.hx-anim .q-card::after { animation: hx-in var(--base) var(--ease) 1040ms both; }
+.hx-anim .q-card .ps-rows > div { animation: hx-rise var(--base) var(--ease) both; }
+.hx-anim .q-card .ps-rows > div:nth-child(1) { animation-delay: 400ms; }
+.hx-anim .q-card .ps-rows > div:nth-child(2) { animation-delay: 520ms; }
+.hx-anim .q-card .ps-rows > div:nth-child(3) { animation-delay: 640ms; }
+.hx-anim .q-card .ps-rows > div:nth-child(4) { animation-delay: 800ms; }
+@keyframes hx-rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes hx-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------------------------------------------------------------- 5. the work: media frame (Landing Kit) */
+.media-head { margin-bottom: 32px; max-width: 34ch; }
+.media { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: var(--card); border: 1px solid var(--line); border-radius: var(--hx-radius-panel); }
+.media img, .media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.media-ctl { position: absolute; left: 12px; bottom: 12px; display: inline-flex; min-height: 44px; align-items: center; gap: 8px;
+  padding: 0 16px 0 12px; border: 1px solid var(--line-strong); border-radius: var(--hx-radius-pill);
+  background: var(--hx-v3-video-control); color: var(--hx-night-ink); font-size: 0.875rem; font-weight: 600; line-height: 1.2;
+  transition: background-color var(--fast) var(--ease), transform var(--fast) var(--ease); }
+.media-ctl:hover { background: var(--hx-night); }
+.media-ctl:active { transform: scale(0.98); }
+.media-ctl svg { flex: none; }
+@media (min-width: 640px) { .media { aspect-ratio: 5 / 2; } }
+@media (min-width: 1024px) { .media { aspect-ratio: 3 / 1; } .media-ctl { left: 24px; bottom: 24px; } .media-head { margin-bottom: 48px; } }
+
+/* ---------------------------------------------------------------- 6. for businesses: one quiet band */
+.biz-band { display: grid; gap: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+.biz-band .t-body { margin-top: 8px; max-width: 46ch; }
+.biz-band .btn { width: 100%; }
+@media (min-width: 768px) {
+  .biz-band { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 32px; padding-top: 32px; }
+  .biz-band .btn { width: auto; }
+}
+
+/* ---------------------------------------------------------------- 7. FAQ (Landing Kit) */
+.faq { display: grid; gap: 32px; }
+.faq-list { border-top: 1px solid var(--line-strong); }
+.faq-row { border-bottom: 1px solid var(--line-strong); }
+.faq-row h3 { margin: 0; font-size: inherit; }
+.faq-q { display: flex; width: 100%; min-height: 64px; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 16px 0; text-align: left; font-size: 1rem; font-weight: 600; line-height: 1.5; color: var(--hx-night-ink); border-radius: 4px; }
+.faq-chev { display: grid; flex: none; width: 32px; height: 32px; place-items: center; border: 1px solid var(--line-strong);
+  border-radius: var(--hx-radius-control); color: var(--hx-night-ink-muted);
+  transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease); }
+.faq-chev svg { transition: transform var(--base) var(--ease); }
+.faq-q:hover .faq-chev { background: var(--hx-night); color: var(--hx-night-ink); }
+.faq-q:active .faq-chev { background: var(--hx-night-soft); }
+.faq-q[aria-expanded="true"] .faq-chev svg { transform: rotate(180deg); }
+.faq-a { max-width: 60ch; padding: 0 48px 24px 0; }
+.fade-in { animation: hx-in var(--base) var(--ease) both; }
+@media (min-width: 768px) { .faq-q { min-height: 72px; padding-block: 24px; font-size: 1.125rem; } .faq-q[aria-expanded="true"] { padding-bottom: 12px; } }
+@media (min-width: 1024px) {
+  .faq { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+  .faq > .t-h1 { grid-column: 1 / span 4; }
+  .faq-list { grid-column: 5 / span 8; }
+}
+
+/* ---------------------------------------------------------------- 8. footer: framed card, night-sky strip, link block, legal row */
+.foot { padding-block: 32px 32px; }
+@media (min-width: 768px) { .foot { padding-block: 48px 48px; } }
+@media (min-width: 1024px) { .foot { padding-block: 64px 64px; } }
+.foot-card { overflow: hidden; background: var(--card); border: 1px solid var(--line); border-radius: var(--hx-radius-panel); }
+.foot-strip { position: relative; aspect-ratio: 5 / 2; border-bottom: 1px solid var(--line); background: var(--hx-surface-canvas); }
+.foot-strip img, .foot-strip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.foot-body { padding: 32px 20px 0; }
+.foot-main { display: grid; gap: 32px; }
+.foot-brand img { width: 36px; height: 36px; }
+.foot-area { margin-top: 12px; max-width: 34ch; font-size: 0.9375rem; line-height: 1.6; color: var(--hx-night-ink-muted); }
+.foot-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+.foot-group h2 { margin-bottom: 4px; font-size: 0.875rem; font-weight: 600; line-height: 1.4; color: var(--hx-night-ink); }
+.foot-link { position: relative; display: inline-flex; min-height: 44px; align-items: center; border-radius: 4px; font-size: 0.9375rem; color: var(--hx-night-ink-muted);
+  transition: color var(--fast) var(--ease); }
+.foot-link:hover { color: var(--hx-night-ink); }
+.foot-legal { display: flex; flex-direction: column; gap: 8px; margin-top: 32px; padding-block: 16px 24px;
+  border-top: 1px solid var(--line); font-size: 0.8125rem; line-height: 1.5; color: var(--hx-night-ink-dim); }
+.foot-legal > div { display: flex; flex-wrap: wrap; align-items: center; column-gap: 20px; }
+.foot-legal .foot-link { font-size: 0.8125rem; color: var(--hx-night-ink-dim); }
+.foot-legal .foot-link:hover { color: var(--hx-night-ink); }
+@media (min-width: 640px) {
+  .foot-strip { aspect-ratio: 3 / 1; }
+  .foot-body { padding: 40px 32px 0; }
+  .foot-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .foot-legal { flex-direction: row; justify-content: space-between; align-items: center; margin-top: 40px; }
+}
+@media (min-width: 1024px) {
+  .foot-strip { aspect-ratio: 4 / 1; }
+  .foot-body { padding-inline: 40px; }
+  .foot-main { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 48px; }
+  .foot-link { min-height: 40px; }
+  .foot-link::after { content: ''; position: absolute; inset: -2px 0; } /* 40 visual, 44 hit area */
+}
+
+/* ---------------------------------------------------------------- reduced motion: nothing moves except focus */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .btn:active, .media-ctl:active { transform: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/" aria-label="HustleXP home"><img src="../../../assets/hustlexp-mark.png" alt="" width="32" height="32"><span>HustleXP</span></a>
+    <div class="nav-links">
+      <a class="nav-link is-wide" href="#how">How it works</a>
+      <a class="nav-link is-wide" href="#businesses">For businesses</a>
+      <a class="nav-link" href="/sign-in">Sign in</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- 1. HERO: top blade (you ask) and the crossbar (the quote) side by side -->
+  <section class="wrap hero" aria-labelledby="hero-h">
+    <div class="hero-copy">
+      <h1 class="t-hero" id="hero-h">Your to-do list, handled.</h1>
+      <p class="t-lead">Describe what needs doing. Review a local business's quote before choosing and paying.</p>
+      <form class="hero-form" action="/get-help" method="get" data-composer>
+        <label class="sr-only" for="hero-input">What can we help you with?</label>
+        <div class="composer">
+          <textarea id="hero-input" rows="2" maxlength="2000" placeholder="I need a flat-pack bookshelf put together in my living room."></textarea>
+          <div class="composer-bar">
+            <p class="composer-area">Serving the Eastside: Redmond, Bellevue, Kirkland, Sammamish and Issaquah.</p>
+            <button class="btn btn-primary btn-block" type="submit">Describe your task</button>
+          </div>
+        </div>
+      </form>
+      <p class="t-small hero-reassure">Nothing is booked until you approve it.</p>
+    </div>
+
+    <figure class="qframe" aria-labelledby="qframe-t">
+      <figcaption class="qframe-cap">
+        <span class="qframe-title" id="qframe-t">What comes back: a quote like this</span>
+        <span class="qframe-sub">Demo data for a flat-pack bookshelf, not a real business.</span>
+      </figcaption>
+      <div role="img" aria-label="Example quote from Demo Assembly Co. for Saturday, December 5, morning. Quote before tax $96.75: service price $90.00 plus HustleXP platform fee $6.75. Sales tax is confirmed at checkout.">
+        <div class="ps" inert>
+          <article class="ps-card q-card">
+            <header class="ps-biz"><span class="ps-biz-mark"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8.5L10 4l7 4.5V16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 17v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><div><h2 class="ps-card-title">Demo Assembly Co.</h2><p class="ps-biz-when">Sat, Dec 5, morning</p></div><span class="ps-pill">Available</span></header>
+            <div class="ps-decision"><p class="ps-label">Quote before tax</p><p class="ps-amount">$96.75</p><p class="ps-note">The quoted total before any sales tax. Your final amount is confirmed at checkout, before you pay.</p>
+              <details class="ps-breakdown" open><summary><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Price details</summary>
+                <dl class="ps-rows"><div><dt>Service price</dt><dd>$90.00</dd></div><div><dt>HustleXP platform fee</dt><dd>$6.75</dd></div><div><dt>Separately stated sales tax</dt><dd>Confirmed at checkout</dd></div><div class="ps-total"><dt>Quote before tax</dt><dd>$96.75</dd></div></dl></details></div>
+            <div class="ps-action"><span class="ps-btn ps-btn-block">Choose Demo Assembly Co.</span><p>Next: review and complete payment.</p></div>
+          </article>
+        </div>
+      </div>
+    </figure>
+  </section>
+
+  <!-- 2. TRUST STRIP -->
+  <section class="wrap trust-sec" aria-label="Our promises">
+    <ul class="trust">
+      <li><h2>See the price first</h2><p class="t-body">A local business sends the scope, time and price. Nothing is booked until you approve it.</p></li>
+      <li><h2>Checked businesses</h2><p class="t-body">Every business shows proof of insurance, and HustleXP reviews each quote before you see it.</p></li>
+      <li><h2>Pay after you approve</h2><p class="t-body">You pay at checkout once you've approved the quote, with the platform fee shown up front.</p></li>
+    </ul>
+  </section>
+
+  <!-- 3. SERVICES -->
+  <section class="wrap sec" aria-labelledby="svc-h">
+    <div class="sec-head">
+      <h2 class="t-h1" id="svc-h">What can we help you with?</h2>
+      <p class="t-small">Serving the Eastside: Redmond, Bellevue, Kirkland, Sammamish and Issaquah.</p>
+    </div>
+    <ul class="tiles">
+      <li><a class="tile" href="/get-help?service=moving-help"><img src="../../../assets/characters/01-mover.webp" alt="" width="112" height="112"><span class="tile-title">Moving help</span><span class="tile-action">Get a quote</span></a></li>
+      <li><a class="tile" href="/get-help?service=house-cleaning"><img src="../../../assets/characters/03-cleaner.webp" alt="" width="112" height="112"><span class="tile-title">House cleaning</span><span class="tile-action">Get a quote</span></a></li>
+      <li><a class="tile" href="/get-help?service=lawn-care"><img src="../../../assets/characters/04-landscaper.webp" alt="" width="112" height="112"><span class="tile-title">Lawn care</span><span class="tile-action">Get a quote</span></a></li>
+      <li><a class="tile" href="/get-help?service=furniture-assembly"><img src="../../../assets/characters/05-assembler.webp" alt="" width="112" height="112"><span class="tile-title">Furniture assembly</span><span class="tile-action">Get a quote</span></a></li>
+      <li><a class="tile" href="/get-help?service=interior-painting"><img src="../../../assets/characters/07-painter.webp" alt="" width="112" height="112"><span class="tile-title">Interior painting</span><span class="tile-action">Get a quote</span></a></li>
+      <li><a class="tile" href="/get-help?service=drywall-repair"><img src="../../../assets/characters/08-renovator.webp" alt="" width="112" height="112"><span class="tile-title">Drywall repair</span><span class="tile-action">Get a quote</span></a></li>
+    </ul>
+    <ul class="chips">
+      <li><a class="chip" href="/get-help?service=yard-cleanup">Yard cleanup</a></li>
+      <li><a class="chip" href="/get-help?service=tv-and-fixture-mounting">TV and fixture mounting</a></li>
+      <li><a class="chip" href="/get-help?service=flooring">Flooring</a></li>
+      <li><a class="chip" href="/get-help?service=finish-carpentry">Finish carpentry</a></li>
+      <li><a class="chip" href="/get-help?service=handyman-jobs">Handyman jobs</a></li>
+      <li><a class="chip" href="/get-help?service=car-detailing">Car detailing</a></li>
+    </ul>
+  </section>
+
+  <!-- 4. HOW IT WORKS: the same bookshelf job, before and after the quote (the quote itself is in the hero) -->
+  <section class="wrap sec how-sec" id="how" aria-labelledby="how-h">
+    <div class="how-head">
+      <h2 class="t-h1" id="how-h">How it works</h2>
+      <a class="link how-demo" href="/demo">Try the demo</a>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <h3 class="t-h2">Tell us what needs doing</h3>
+        <p class="t-body">Describe it the way you'd text a neighbour. HustleXP turns it into a clear request.</p>
+        <div class="step-ps" role="img" aria-label="Product state: a request typed into the intake, and the request card it builds">
+          <div class="ps" inert>
+            <div class="ps-composer"><p>I need a flat-pack bookshelf put together in my living room.</p><span class="ps-btn">Send</span></div>
+            <article class="ps-card"><h4 class="ps-card-title">Assemble a 6 ft bookshelf</h4>
+              <div class="ps-group"><p class="ps-group-label">Job details</p><dl class="ps-facts"><div><dt>Item</dt><dd>Flat-pack bookshelf, about 6 ft tall</dd></div><div><dt>Room</dt><dd>Living room</dd></div></dl></div>
+              <div class="ps-group"><p class="ps-group-label">Instructions</p><p class="ps-body">Anchor the bookshelf to the wall with the included strap</p></div>
+            </article>
+          </div>
+        </div>
+      </li>
+      <li class="step">
+        <h3 class="t-h2">Approve the quote</h3>
+        <p class="t-body">A local business quotes the scope, time and price. You choose.</p>
+        <div class="step-ps" role="img" aria-label="Product state: the task scheduled with the business you chose, for Saturday, December 5, morning">
+          <div class="ps" inert>
+            <article class="ps-card">
+              <header><h4 class="ps-panel-title">Your task is scheduled</h4><p class="ps-muted">The business has accepted the work and the task is ready for service.</p></header>
+              <dl class="ps-task-facts"><div><dt>Business</dt><dd>Demo Assembly Co.</dd></div><div><dt>Scheduled service</dt><dd>Saturday, December 5, morning</dd></div></dl>
+              <ol class="ps-tracker"><li class="ps-step" data-state="current"><span class="ps-step-line"></span><span class="ps-step-label">Scheduled</span></li><li class="ps-step" data-state="todo"><span class="ps-step-line"></span><span class="ps-step-label">In progress</span></li><li class="ps-step" data-state="todo"><span class="ps-step-line"></span><span class="ps-step-label">Proof ready</span></li><li class="ps-step" data-state="todo"><span class="ps-step-line"></span><span class="ps-step-label">Complete</span></li></ol>
+            </article>
+          </div>
+        </div>
+      </li>
+      <li class="step">
+        <h3 class="t-h2">Follow it to done</h3>
+        <p class="t-body">See the appointment, progress and proof photos, then confirm the work is complete.</p>
+        <div class="step-ps" role="img" aria-label="Product state: proof ready for review, with the business's photo of the finished bookshelf">
+          <div class="ps" inert>
+            <article class="ps-card">
+              <header><h4 class="ps-panel-title">Proof ready for review</h4><p class="ps-muted">The business says the work is finished and has submitted evidence for your review.</p></header>
+              <ol class="ps-tracker"><li class="ps-step" data-state="done"><span class="ps-step-line"></span><span class="ps-step-label">Scheduled</span></li><li class="ps-step" data-state="done"><span class="ps-step-line"></span><span class="ps-step-label">In progress</span></li><li class="ps-step" data-state="current"><span class="ps-step-line"></span><span class="ps-step-label">Proof ready</span></li><li class="ps-step" data-state="todo"><span class="ps-step-line"></span><span class="ps-step-label">Complete</span></li></ol>
+              <figure class="ps-proof"><img src="../../product-states-v3/proof-bookshelf.webp" width="1200" height="900" alt="" loading="lazy"><figcaption>Demo Assembly Co. completed the agreed work.</figcaption></figure>
+            </article>
+          </div>
+        </div>
+      </li>
+    </ol>
+
+  </section>
+
+  <!-- 5. THE WORK -->
+  <section class="wrap sec" aria-labelledby="work-h">
+    <h2 class="t-h2 media-head" id="work-h">Real jobs, done by local businesses.</h2>
+    <div class="media" data-media data-src="../../../assets/footer-montage/footer-montage-v6" data-name="the work">
+      <img src="../../../assets/footer-montage/footer-montage-v6-poster.webp" alt="" loading="lazy">
+    </div>
+  </section>
+
+  <!-- 6. FOR BUSINESSES -->
+  <section class="wrap sec" id="businesses" aria-labelledby="biz-h">
+    <div class="biz-band">
+      <div>
+        <h2 class="t-h2" id="biz-h">Run a service business on the Eastside?</h2>
+        <p class="t-body">Get requests that arrive already scoped, send your quote, and take payment at checkout.</p>
+      </div>
+      <a class="btn btn-secondary" href="/business/signup">Register your business</a>
+    </div>
+  </section>
+
+  <!-- 7. FAQ -->
+  <section class="wrap sec" aria-labelledby="faq-h">
+    <div class="faq">
+      <h2 class="t-h1" id="faq-h">FAQ</h2>
+      <div class="faq-list" data-faq>
+        <div class="faq-row"><h3><button class="faq-q" type="button" id="faq-q0" aria-expanded="false" aria-controls="faq-a0"><span>What can I ask for?</span><span class="faq-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></h3>
+          <div id="faq-a0" role="region" aria-labelledby="faq-q0" hidden><p class="t-body faq-a">Home and yard jobs from local businesses: lawn care, yard cleanup, cleaning, moving help, assembly, mounting, painting, small repairs and more. Describe it, and if it's something we don't offer yet, the intake tells you.</p></div></div>
+        <div class="faq-row"><h3><button class="faq-q" type="button" id="faq-q1" aria-expanded="false" aria-controls="faq-a1"><span>How soon can someone come?</span><span class="faq-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></h3>
+          <div id="faq-a1" role="region" aria-labelledby="faq-q1" hidden><p class="t-body faq-a">Each business proposes a time in its quote. Nothing is booked until you approve it.</p></div></div>
+        <div class="faq-row"><h3><button class="faq-q" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2"><span>What does it cost?</span><span class="faq-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></h3>
+          <div id="faq-a2" role="region" aria-labelledby="faq-q2" hidden><p class="t-body faq-a">The business sets its price. HustleXP adds a platform fee, shown on the quote before you pay.</p></div></div>
+        <div class="faq-row"><h3><button class="faq-q" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3"><span>What if something goes wrong?</span><span class="faq-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></h3>
+          <div id="faq-a3" role="region" aria-labelledby="faq-q3" hidden><p class="t-body faq-a">Contact support from your task. We review it with you and the business, including cancellation and refunds where they apply.</p></div></div>
+        <div class="faq-row"><h3><button class="faq-q" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4"><span>How do businesses get paid?</span><span class="faq-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></h3>
+          <div id="faq-a4" role="region" aria-labelledby="faq-q4" hidden><p class="t-body faq-a">Customers pay at checkout after approving a quote; payment goes to the business through its payment account.</p></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 8. FOOTER: the night close -->
+<div class="wrap foot">
+  <footer class="foot-card">
+    <div class="foot-strip" data-media data-src="../../../assets/footer-night/night-sky-4x1" data-name="night sky">
+      <img src="../../../assets/footer-night/night-sky-4x1-poster.webp" alt="" loading="lazy">
+    </div>
+    <div class="foot-body">
+      <div class="foot-main">
+        <div>
+          <a class="brand foot-brand" href="/" aria-label="HustleXP home"><img src="../../../assets/hustlexp-mark.png" alt="" width="36" height="36"><span>HustleXP</span></a>
+          <p class="foot-area">Serving the Eastside: Redmond, Bellevue, Kirkland, Sammamish and Issaquah.</p>
+        </div>
+        <nav class="foot-nav" aria-label="Footer">
+          <div class="foot-group"><h2>Product</h2><ul>
+            <li><a class="foot-link" href="/get-help">Get a task done</a></li>
+            <li><a class="foot-link" href="/tasks">My tasks</a></li>
+            <li><a class="foot-link" href="/business/signup">Register your business</a></li></ul></div>
+          <div class="foot-group"><h2>Support</h2><ul>
+            <li><a class="foot-link" href="/support">Support</a></li></ul></div>
+          <div class="foot-group"><h2>Company</h2><ul>
+            <li><a class="foot-link" href="/about">About</a></li>
+            <li><a class="foot-link" href="/blog">Blog</a></li>
+            <li><a class="foot-link" href="/contact">Contact</a></li></ul></div>
+        </nav>
+      </div>
+      <div class="foot-legal">
+        <div><span>© 2026 HustleXP</span><span>HUSTLR LLC</span></div>
+        <div><a class="foot-link" href="/legal/privacy">Privacy</a><a class="foot-link" href="/legal/terms">Terms</a></div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = /[?&]still\b/.test(location.search); // screenshots: keep the posters
+
+  // Composer: Enter submits to /get-help (Shift+Enter adds a line). Carry-over of the text is Martin's call, so nothing is sent.
+  const form = document.querySelector('form[data-composer]');
+  form.querySelector('textarea').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); }
+  });
+
+  // FAQ: independent disclosures; the answer fades in (200ms).
+  document.querySelectorAll('.faq-q').forEach(b => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(open));
+    const panel = document.getElementById(b.getAttribute('aria-controls'));
+    panel.hidden = !open;
+    if (open && !reduce()) { panel.classList.remove('fade-in'); void panel.offsetWidth; panel.classList.add('fade-in'); }
+  }));
+
+  // Videos (montage, night sky): load near the viewport, play only while half on screen, keep a user's pause,
+  // poster only under reduced motion ("Play video" lets the user opt in).
+  const ICON_PAUSE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+  const ICON_PLAY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>';
+  document.querySelectorAll('[data-media]').forEach(frame => {
+    const SRC = frame.dataset.src;
+    let video = null, onScreen = false, userPaused = reduce() || still;
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'media-ctl';
+    const label = () => { const playing = video && !video.paused; const text = playing ? 'Pause video' : 'Play video'; btn.innerHTML = (playing ? ICON_PAUSE : ICON_PLAY) + text; btn.setAttribute('aria-label', text + ', ' + frame.dataset.name); };
+    const ensureVideo = () => {
+      if (video) return;
+      video = document.createElement('video');
+      Object.assign(video, { muted: true, loop: true, playsInline: true, preload: 'none', poster: SRC + '-poster.webp' });
+      video.setAttribute('aria-hidden', 'true'); video.setAttribute('disablepictureinpicture', '');
+      video.innerHTML = `<source src="${SRC}.webm" type="video/webm"><source src="${SRC}.mp4" type="video/mp4">`;
+      ['play', 'pause'].forEach(ev => video.addEventListener(ev, label));
+      frame.insertBefore(video, btn);
+    };
+    const sync = () => {
+      if (!video) return;
+      if (!onScreen || userPaused) { video.pause(); return; }
+      video.play()?.catch(() => { userPaused = true; label(); });
+    };
+    btn.addEventListener('click', () => {
+      ensureVideo();
+      userPaused = !video.paused;
+      if (userPaused) video.pause(); else { onScreen = true; sync(); }
+      label();
+    });
+    frame.appendChild(btn); label();
+    new IntersectionObserver((en, obs) => { if (en.at(-1).isIntersecting && !reduce() && !still) { ensureVideo(); obs.disconnect(); sync(); } }, { rootMargin: '100% 0px' }).observe(frame);
+    new IntersectionObserver(en => { onScreen = en.at(-1).isIntersecting; sync(); }, { threshold: 0.5 }).observe(frame);
+  });
+})();
+</script>
+</body>
+</html>

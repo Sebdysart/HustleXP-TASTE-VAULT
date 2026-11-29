@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HustleXP landing component kit</title>
+<link rel="stylesheet" href="../../02-Tokens/tokens.css">
+<style>
+/* HustleXP landing component kit (2026-11-23). Static specimens; links are inert; nothing here ships.
+   Values come from 02-Tokens (tokens.css, Color, Type, Shape-and-Depth, Layout-and-Spacing, Motion).
+   Values the tokens do not have yet are defined once below under "kit-local, proposed" and listed in
+   03-Components/Landing-Kit.md -> Proposed token changes. Components respond to their frame with container
+   queries so the phone and desktop versions can sit on one page. Container thresholds are the content widths at the
+   app's viewport breakpoints: 576 = sm 640, 704 = md 768, 944 = lg 1024 (container-xp padding 32/32/40 removed). */
+@font-face { font-family: Manrope; src: url(../../assets/fonts/manrope-variable.ttf) format('truetype'); font-weight: 200 800; font-display: swap; }
+
+:root {
+  /* kit-local, proposed tokens (values from Color.md / Layout-and-Spacing.md / Motion.md, not yet in tokens.css) */
+  --hx-surface-card: #15121b;
+  --hx-border-night: rgba(255, 255, 255, 0.08);
+  --hx-border-night-strong: rgba(255, 255, 255, 0.16);
+  --hx-signal: var(--hx-xp-dark);
+  --hx-signal-hover: #6d28d9;
+  --hx-link: #b69cff;
+  --hx-focus-ring-night: #b69cff;
+  --hx-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --hx-dur-fast: 120ms;
+  --hx-dur-base: 200ms;
+  --hx-dur-slow: 320ms;
+  --hx-radius-composer: 16px;
+  --hx-space-1: 4px; --hx-space-2: 8px; --hx-space-3: 12px; --hx-space-4: 16px; --hx-space-5: 20px; --hx-space-6: 24px;
+  --hx-space-8: 32px; --hx-space-10: 40px; --hx-space-12: 48px; --hx-space-16: 64px; --hx-space-24: 96px; --hx-space-32: 128px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+img, video { display: block; max-width: 100%; }
+html { background: var(--hx-surface-canvas); }
+body { background: var(--hx-surface-canvas); color: var(--hx-night-ink); font-family: var(--hx-font); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+:focus-visible { outline: 2px solid var(--hx-focus-ring-night); outline-offset: 2px; }
+
+/* ------------------------------------------------------------------ kit page chrome (not a component) */
+.kit { max-width: 1280px; margin: 0 auto; padding: var(--hx-space-12) 20px var(--hx-space-24); }
+.kit-intro { max-width: 60ch; padding-bottom: var(--hx-space-12); border-bottom: 1px solid var(--hx-border-night); }
+.kit-intro h1 { font-size: 2rem; font-weight: 800; line-height: 1.12; letter-spacing: -0.04em; }
+.kit-intro p { margin-top: var(--hx-space-3); color: var(--hx-night-ink-muted); }
+.kit-sec { padding-block: var(--hx-space-16); border-bottom: 1px solid var(--hx-border-night); }
+.kit-head { max-width: 60ch; margin-bottom: var(--hx-space-8); }
+.kit-head h2 { font-size: 1.3125rem; font-weight: 800; line-height: 1.25; letter-spacing: -0.025em; }
+.kit-head p { margin-top: var(--hx-space-2); font-size: 0.875rem; line-height: 1.5; color: var(--hx-night-ink-dim); }
+.kit-label { margin-bottom: var(--hx-space-3); font-size: 0.8125rem; font-weight: 700; line-height: 1.2; color: var(--hx-night-ink-dim); }
+.kit-row { display: grid; gap: var(--hx-space-8); margin-top: var(--hx-space-12); align-items: start; }
+.cq { container-type: inline-size; }
+.spec-phone { width: 390px; max-width: 100%; padding: var(--hx-space-8) 20px; border: 1px solid var(--hx-border-night); border-radius: var(--hx-radius-panel); }
+.states { display: grid; gap: var(--hx-space-6); grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.state > .kit-label { margin-bottom: var(--hx-space-2); }
+@media (min-width: 640px) { .kit { padding-inline: 32px; } }
+@media (min-width: 1024px) {
+  .kit { padding-inline: 40px; }
+  .kit-row { grid-template-columns: 390px minmax(0, 1fr); gap: var(--hx-space-12); }
+}
+@media (max-width: 700px) { .spec-phone-wrap { display: none; } .kit-row { margin-top: var(--hx-space-8); } }
+
+/* Placeholder boxes for content other sessions own (hero photo, product state, night-sky video). */
+.ph { display: grid; place-content: center; gap: var(--hx-space-1); padding: var(--hx-space-4); text-align: center;
+  background: var(--hx-cinematic-canvas); border: 1px dashed var(--hx-border-night-strong); border-radius: var(--hx-radius-control); }
+.ph b { font-size: 0.8125rem; font-weight: 700; line-height: 1.2; color: var(--hx-night-ink-muted); }
+.ph span { font-size: 0.8125rem; line-height: 1.4; color: var(--hx-night-ink-dim); max-width: 34ch; }
+
+/* ------------------------------------------------------------------ shared type */
+.t-hero { font-size: 2.625rem; font-weight: 800; line-height: 1.12; letter-spacing: -0.04em; max-width: 14ch; text-wrap: balance; }
+.t-h1 { font-size: 2rem; font-weight: 800; line-height: 1.12; letter-spacing: -0.04em; max-width: 14ch; text-wrap: balance; }
+.t-h2 { font-size: 1.3125rem; font-weight: 800; line-height: 1.25; letter-spacing: -0.025em; }
+.t-lead { font-size: 1rem; line-height: 1.55; color: var(--hx-night-ink-muted); max-width: 34ch; }
+.t-body { font-size: 1rem; line-height: 1.55; color: var(--hx-night-ink-muted); }
+.t-small { font-size: 0.875rem; line-height: 1.5; color: var(--hx-night-ink-muted); }
+@container (min-width: 704px) { .t-h2 { font-size: 1.5rem; } .t-lead { font-size: 1.125rem; } }
+@container (min-width: 944px) {
+  .t-hero { font-size: 4rem; }          /* hero token clamp(2.625rem, 4.5vw, 4rem) at 1440 */
+  .t-h1 { font-size: 2.7rem; }          /* h1 token clamp(2rem, 3vw, 3rem) at 1440 = 43.2px */
+  .t-h2 { font-size: 1.625rem; }        /* h2 token max */
+}
+
+/* ------------------------------------------------------------------ buttons */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--hx-space-2);
+  min-height: 48px; padding: 0 var(--hx-space-6); border: 1px solid transparent; border-radius: var(--hx-radius-button);
+  font-size: 1rem; font-weight: 700; line-height: 1.2; white-space: nowrap;
+  transition: background-color var(--hx-dur-fast) var(--hx-ease-standard), border-color var(--hx-dur-fast) var(--hx-ease-standard),
+    color var(--hx-dur-fast) var(--hx-ease-standard), transform var(--hx-dur-fast) var(--hx-ease-standard); }
+.btn-primary { background: var(--hx-signal); color: #fff; } /* avoid-ai-design-ignore: C2 (the one real primary, DESIGN v3) */
+.btn-primary:hover, .btn-primary.is-hover { background: var(--hx-signal-hover); }
+.btn-primary:active, .btn-primary.is-active { background: var(--hx-signal-hover); transform: scale(0.98); } /* avoid-ai-design-ignore: C2 (signal pressed, DESIGN v3) */
+.btn-secondary { background: transparent; border-color: var(--hx-border-night-strong); color: var(--hx-night-ink); }
+.btn-secondary:hover, .btn-secondary.is-hover { background: var(--hx-night); }
+.btn-secondary:active, .btn-secondary.is-active { background: var(--hx-night-soft); transform: scale(0.98); }
+.btn:focus-visible, .btn.is-focus { outline: 2px solid var(--hx-focus-ring-night); outline-offset: 2px; }
+.btn:disabled, .btn[aria-disabled="true"]:not([aria-busy="true"]) { background: var(--hx-night-soft); border-color: transparent; color: var(--hx-night-ink-dim); cursor: not-allowed; transform: none; }
+.btn[aria-busy="true"] { cursor: progress; }
+.btn-primary[aria-busy="true"] { background: var(--hx-signal-hover); } /* avoid-ai-design-ignore: C2 (signal loading, DESIGN v3) */
+.spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.32); border-top-color: #fff; animation: spin 800ms linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.btn-block { width: 100%; }
+
+.link { display: inline-flex; align-items: center; min-height: 44px; color: var(--hx-link); font-weight: 600;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; border-radius: 4px;
+  transition: text-decoration-color var(--hx-dur-fast) var(--hx-ease-standard), color var(--hx-dur-fast) var(--hx-ease-standard); }
+.link:hover, .link.is-hover { color: var(--hx-night-ink); }
+.link:focus-visible, .link.is-focus { outline: 2px solid var(--hx-focus-ring-night); outline-offset: 2px; }
+
+.btn-set { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hx-space-4); }
+.btn-grid { display: grid; gap: var(--hx-space-6); grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.btn-grid .state { display: grid; gap: var(--hx-space-2); justify-items: start; align-content: start; }
+
+/* ------------------------------------------------------------------ 1. hero composer block */
+.hero { display: grid; gap: var(--hx-space-8); text-align: center; }
+.hero-copy { display: grid; justify-items: center; }
+.hero-copy .t-lead { margin-top: var(--hx-space-3); }
+.hero-form { margin-top: var(--hx-space-6); width: 100%; text-align: left; }
+.hero-reassure { margin-top: var(--hx-space-3); text-align: center; }
+.hero-photo { display: none; }
+
+.composer { container-type: inline-size; border: 1px solid var(--hx-border-night); border-radius: var(--hx-radius-composer); background: var(--hx-night);
+  transition: border-color var(--hx-dur-fast) var(--hx-ease-standard); }
+.composer:hover, .composer.is-hover { border-color: var(--hx-border-night-strong); }
+.composer:has(textarea:focus-visible), .composer.is-focus { outline: 2px solid var(--hx-focus-ring-night); outline-offset: 2px; border-color: var(--hx-border-night-strong); }
+.composer textarea { display: block; width: 100%; min-height: 80px; resize: none; padding: var(--hx-space-4) var(--hx-space-4) var(--hx-space-2);
+  border: 0; background: transparent; color: var(--hx-night-ink); font-size: 1rem; line-height: 1.5; }
+.composer textarea:focus { outline: none; }
+.composer textarea::placeholder { color: var(--hx-night-ink-dim); opacity: 1; }
+.composer textarea:disabled { color: var(--hx-night-ink-dim); cursor: not-allowed; }
+.composer-bar { display: grid; gap: var(--hx-space-3); padding: var(--hx-space-2); }
+.composer-area { padding: 0 var(--hx-space-2); font-size: 0.875rem; line-height: 1.5; color: var(--hx-night-ink-muted); }
+.composer-error { padding: 0 var(--hx-space-4) var(--hx-space-2); font-size: 0.875rem; line-height: 1.5; color: var(--hx-night-ink); }
+.composer.is-disabled { border-color: var(--hx-border-night); }
+
+/* The bar responds to the composer's own width: stacked under 480, area line beside the button from 480. */
+@container (min-width: 480px) {
+  .composer-bar { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--hx-space-4); }
+  .composer-bar .btn-block { width: auto; }
+}
+@container (min-width: 704px) { .hero-form { margin-top: var(--hx-space-8); } .hero-reassure { margin-top: var(--hx-space-4); } .hero-copy .t-lead { margin-top: var(--hx-space-4); } }
+@container (min-width: 944px) {
+  .hero { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--hx-space-6); align-items: center; text-align: left; min-height: 640px; }
+  .hero-copy { grid-column: 1 / span 6; justify-items: start; }
+  .hero-reassure { text-align: left; }
+  .hero-photo { display: grid; grid-column: 7 / span 6; align-self: stretch; border-radius: var(--hx-radius-panel); }
+}
+
+/* ------------------------------------------------------------------ 2. trust line strip */
+.trust { display: grid; gap: var(--hx-space-6); padding-top: var(--hx-space-6); border-top: 1px solid var(--hx-border-night); }
+.trust h3 { font-size: 1rem; font-weight: 800; line-height: 1.375; letter-spacing: -0.01em; }
+.trust p { margin-top: var(--hx-space-1); max-width: 34ch; }
+@container (min-width: 704px) { .trust { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--hx-space-4); padding-top: var(--hx-space-8); } }
+@container (min-width: 944px) { .trust { column-gap: var(--hx-space-6); } }
+
+/* ------------------------------------------------------------------ 3. service entry */
+.svc-head .t-small { margin-top: var(--hx-space-3); }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--hx-space-3); margin-top: var(--hx-space-8); }
+.tiles > li { display: grid; }
+.tile { position: relative; display: grid; justify-items: center; align-content: start; gap: var(--hx-space-2); min-height: 132px;
+  padding: var(--hx-space-3) var(--hx-space-2) var(--hx-space-4); text-align: center;
+  background: var(--hx-surface-card); border: 1px solid var(--hx-border-night); border-radius: var(--hx-radius-panel);
+  transition: background-color var(--hx-dur-fast) var(--hx-ease-standard), border-color var(--hx-dur-fast) var(--hx-ease-standard); }
+.tile img { width: 64px; height: 64px; }
+.tile-title { font-size: 0.875rem; font-weight: 700; line-height: 1.3; color: var(--hx-night-ink); }
+.tile-action { display: none; font-size: 0.875rem; font-weight: 600; line-height: 1.4; color: var(--hx-night-ink-muted); }
+.tile:hover, .tile.is-hover { background: var(--hx-night); border-color: var(--hx-border-night-strong); }
+.tile:active, .tile.is-active { background: var(--hx-night-soft); }
+.tile:focus-visible, .tile.is-focus { outline: 2px solid var(--hx-focus-ring-night); outline-offset: 2px; }
+.tile:hover .tile-action, .tile.is-hover .tile-action { color: var(--hx-night-ink); }
+
+.chips { display: flex; flex-wrap: wrap; gap: var(--hx-space-2); margin-top: var(--hx-space-4); }
+.chip { position: relative; display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--hx-space-4);
+  border: 1px solid var(--hx-border-night-strong); border-radius: var(--hx-radius-pill);
+  font-size: 0.875rem; font-weight: 600; line-height: 1.2; color: var(--hx-night-ink); white-space: nowrap;
+  transition: background-color var(--hx-dur-fast) var(--hx-ease-standard), border-color var(--hx-dur-fast) var(--hx-ease-standard); }
+.chip::after { content: ''; position: absolute; inset: -4px 0; } /* 44px hit area on a 36px chip */
+.chip:hover, .chip.is-hover { background: var(--hx-night); }
+.chip:active, .chip.is-active { background: var(--hx-night-soft); }
+.chip:focus-visible, .chip.is-focus { outline: 2px solid var(--hx-focus-ring-night); outline-offset: 2px; }
+
+@container (min-width: 704px) { .tiles { gap: var(--hx-space-4); } .chips { margin-top: var(--hx-space-6); } }
+@container (min-width: 944px) {
+  /* Uber's desktop explore card: title and action on the left, one lit 3D character on the right. */
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--hx-space-6); margin-top: var(--hx-space-12); }
+  .tile { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title img" "action img"; justify-items: start; align-content: center;
+    column-gap: var(--hx-space-4); row-gap: var(--hx-space-1); min-height: 144px; padding: var(--hx-space-4) var(--hx-space-4) var(--hx-space-4) var(--hx-space-6); text-align: left; }
+  .tile img { grid-area: img; width: 112px; height: 112px; }
+  .tile-title { grid-area: title; align-self: end; font-size: 1rem; line-height: 1.375; }
+  .tile-action { grid-area: action; align-self: start; display: block; }
+}
+
+/* ------------------------------------------------------------------ 4. how-it-works step frame */
+.steps { display: grid; gap: var(--hx-space-3); margin-top: var(--hx-space-8); }
+/* The step frame is the product-states-v3 step frame: the work surface (#0B0A14) with the product card inside. */
+.step { padding: var(--hx-space-4); background: var(--hx-cinematic-canvas); border: 1px solid var(--hx-border-night); border-radius: var(--hx-radius-panel); }
+.step p { margin-top: var(--hx-space-2); max-width: 34ch; }
+.step-ps { margin-top: var(--hx-space-6); }
+.steps-foot { margin-top: var(--hx-space-6); }
+@container (min-width: 704px) { .steps { gap: var(--hx-space-4); } .step { padding: var(--hx-space-5); } }
+@container (min-width: 944px) {
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto; gap: 0 var(--hx-space-6); margin-top: var(--hx-space-12); }
+  /* subgrid: the three titles line up whatever height each product state is */
+  .step { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; padding: var(--hx-space-6); }
+  .steps-foot { margin-top: var(--hx-space-8); }
+}
+
+/* interactive variant: accordion list driving the product state (Mercury) */
+.hiw { display: grid; }
+.hiw-head { margin-bottom: var(--hx-space-8); }
+.hiw-list { display: grid; border-top: 1px solid var(--hx-border-night-strong); }
+.hiw-item { border-bottom: 1px solid var(--hx-border-night); }
+.hiw-item h3 { margin: 0; }
+.hiw-btn { display: flex; width: 100%; min-height: 56px; align-items: center; padding: var(--hx-space-4) 0; text-align: left;
+  font-size: 1.125rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; color: var(--hx-night-ink-dim); border-radius: 4px;
+  transition: color var(--hx-dur-fast) var(--hx-ease-standard); }
+.hiw-btn:hover, .hiw-btn.is-hover { color: var(--hx-night-ink); }
+.hiw-btn[aria-expanded="true"] { color: var(--hx-night-ink); padding-bottom: var(--hx-space-1); }
+.hiw-btn:focus-visible { outline: 2px solid var(--hx-focus-ring-night); outline-offset: 2px; }
+.hiw-desc { padding-bottom: var(--hx-space-4); max-width: 40ch; }
+.hiw-stage-inline { padding-bottom: var(--hx-space-4); }
+.stage-card { padding: var(--hx-space-4); background: var(--hx-cinematic-canvas); border: 1px solid var(--hx-border-night); border-radius: var(--hx-radius-panel); }
+.hiw-stage { display: none; }
+.hiw-stage-stack { display: grid; }
+.hiw-stage-stack > .stage-card { grid-area: 1 / 1; align-self: start; } /* all three share one cell, so the stage never changes height */
+.hiw-stage-stack > .stage-card[data-active="false"] { visibility: hidden; }
+.fade-in { animation: fade var(--hx-dur-base) var(--hx-ease-standard) both; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.hiw-foot { margin-top: var(--hx-space-6); }
+@container (min-width: 944px) {
+  .hiw { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--hx-space-6); align-items: start; }
+  .hiw-left { grid-column: 1 / span 5; }
+  .hiw-stage { display: block; grid-column: 7 / span 6; }
+  .hiw-stage-inline { display: none; }
+  .stage-card { padding: var(--hx-space-6); }
+  .hiw-foot { margin-top: var(--hx-space-8); }
+}
+
+
+/* ------------------------------------------------------------------ product-state crops
+   Ported from 09-Prototypes/product-states-v3/states.html (the 420-wide landing crops), classes prefixed ps-
+   so they can't collide with the kit. Narrow layout only (every slot here is under that file's 560 breakpoint).
+   Changes for the landing: inert illustrations inside role=img; their buttons (Send, Choose) use the secondary
+   style so the hero primary stays the one violet button (product-states open question 1, option a). */
+.ps { display: grid; gap: var(--hx-space-3); font-size: 16px; line-height: 1.55; font-weight: 500; color: var(--hx-night-ink); text-align: left; }
+.ps-card { background: var(--hx-surface-card); border: 1px solid var(--hx-border-night); border-radius: var(--hx-radius-panel); padding: var(--hx-space-4); }
+.ps-card-title { font-size: 1rem; font-weight: 800; line-height: 1.35; letter-spacing: -0.01em; }
+.ps-label { font-size: 0.8125rem; font-weight: 600; line-height: 1.2; color: var(--hx-night-ink-dim); }
+.ps-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border: 1px solid var(--hx-border-night-strong); border-radius: var(--hx-radius-button);
+  background: transparent; color: var(--hx-night-ink); font-size: 0.9375rem; font-weight: 700; }
+.ps-btn-block { width: 100%; }
+.ps-composer { display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 16px; background: var(--hx-night); border: 1px solid var(--hx-border-night); border-radius: 17px; }
+.ps-composer p { flex: 1; min-width: 0; padding: 6px 0; font-size: 0.9375rem; line-height: 1.5; }
+.ps-composer .ps-btn { min-height: 44px; padding: 0 18px; flex: none; }
+.ps-group { margin-top: var(--hx-space-4); }
+.ps-group-label { font-size: 0.8125rem; font-weight: 700; color: var(--hx-night-ink-dim); }
+.ps-facts { margin-top: var(--hx-space-2); display: grid; gap: var(--hx-space-2); }
+.ps-facts > div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 12px; }
+.ps-facts dt { font-size: 0.8125rem; color: var(--hx-night-ink-dim); padding-top: 1px; }
+.ps-facts dd { font-size: 0.9375rem; }
+.ps-body { margin-top: var(--hx-space-2); font-size: 0.9375rem; }
+.ps-biz { display: flex; align-items: center; gap: 12px; }
+.ps-biz > div { flex: 1; min-width: 0; }
+.ps-biz-mark { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--hx-border-night); border-radius: var(--hx-radius-panel); background: var(--hx-night); color: var(--hx-night-ink-muted); }
+.ps-biz-when { margin-top: 2px; font-size: 0.875rem; color: var(--hx-night-ink-muted); }
+.ps-pill { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: var(--hx-radius-pill); font-size: 0.8125rem; font-weight: 700; white-space: nowrap;
+  background: rgba(255, 122, 26, 0.14); color: #ffb784; }
+.ps-decision { margin-top: var(--hx-space-4); border-top: 1px solid var(--hx-border-night); padding-top: 20px; }
+.ps-amount { margin-top: var(--hx-space-2); font-size: 2rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.ps-note { margin-top: var(--hx-space-2); font-size: 0.8125rem; line-height: 1.55; color: var(--hx-night-ink-dim); max-width: 46ch; }
+.ps-breakdown { margin-top: var(--hx-space-3); font-size: 0.875rem; }
+.ps-breakdown summary { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; list-style: none; font-weight: 600; color: var(--hx-link); }
+.ps-breakdown summary::-webkit-details-marker { display: none; }
+.ps-rows { display: grid; gap: var(--hx-space-2); padding-top: var(--hx-space-1); }
+.ps-rows > div { display: flex; justify-content: space-between; gap: var(--hx-space-4); color: var(--hx-night-ink-muted); }
+.ps-rows dd { text-align: right; font-variant-numeric: tabular-nums; }
+.ps-rows .ps-total { margin-top: var(--hx-space-1); padding-top: 10px; border-top: 1px solid var(--hx-border-night); color: var(--hx-night-ink); font-weight: 700; }
+.ps-action { margin-top: var(--hx-space-4); display: grid; gap: var(--hx-space-2); }
+.ps-action p { font-size: 0.8125rem; color: var(--hx-night-ink-dim); text-align: center; }
+.ps-panel-title { font-size: 1.3125rem; font-weight: 800; line-height: 1.25; letter-spacing: -0.025em; }
+.ps-muted { margin-top: var(--hx-space-2); font-size: 0.9375rem; color: var(--hx-night-ink-muted); }
+.ps-tracker { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: var(--hx-space-6); }
+.ps-step { display: grid; grid-template-rows: 2px auto; row-gap: 10px; min-width: 0; }
+.ps-step-line { display: block; height: 2px; border-radius: 1px; background: rgba(255, 255, 255, 0.14); }
+.ps-step[data-state="done"] .ps-step-line, .ps-step[data-state="current"] .ps-step-line { background: var(--hx-night-ink); }
+.ps-step-label { font-size: 0.75rem; line-height: 1.3; font-weight: 600; color: var(--hx-night-ink-dim); }
+.ps-step[data-state="done"] .ps-step-label { color: var(--hx-night-ink-muted); }
+.ps-step[data-state="current"] .ps-step-label { color: var(--hx-night-ink); font-weight: 800; }
+.ps-proof { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--hx-border-night); }
+.ps-proof img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--hx-radius-control); border: 1px solid var(--hx-border-night); }
+.ps-proof figcaption { margin-top: 10px; font-size: 0.9375rem; }
+
+/* ------------------------------------------------------------------ 5. FAQ row */
+.faq { display: grid; gap: var(--hx-space-8); }
+.faq-list { border-top: 1px solid var(--hx-border-night-strong); }
+.faq-row { border-bottom: 1px solid var(--hx-border-night-strong); }
+.faq-row h3 { margin: 0; font-size: inherit; }
+.faq-q { display: flex; width: 100%; min-height: 64px; align-items: center; justify-content: space-between; gap: var(--hx-space-4);
+  padding: var(--hx-space-4) 0; text-align: left; font-size: 1rem; font-weight: 600; line-height: 1.5; color: var(--hx-night-ink); border-radius: 4px; }
+.faq-q:focus-visible, .faq-q.is-focus { outline: 2px solid var(--hx-focus-ring-night); outline-offset: 2px; }
+.faq-chev { display: grid; flex: none; width: 32px; height: 32px; place-items: center; border: 1px solid var(--hx-border-night-strong);
+  border-radius: var(--hx-radius-control); color: var(--hx-night-ink-muted);
+  transition: background-color var(--hx-dur-fast) var(--hx-ease-standard), color var(--hx-dur-fast) var(--hx-ease-standard); }
+.faq-chev svg { transition: transform var(--hx-dur-base) var(--hx-ease-standard); }
+.faq-q:hover .faq-chev, .faq-q.is-hover .faq-chev { background: var(--hx-night); color: var(--hx-night-ink); }
+.faq-q:active .faq-chev, .faq-q.is-active .faq-chev { background: var(--hx-night-soft); }
+.faq-q[aria-expanded="true"] .faq-chev svg { transform: rotate(180deg); }
+.faq-a { max-width: 60ch; padding: 0 var(--hx-space-12) var(--hx-space-6) 0; }
+@container (min-width: 704px) { .faq-q { min-height: 72px; padding-block: var(--hx-space-6); font-size: 1.125rem; } .faq-q[aria-expanded="true"] { padding-bottom: var(--hx-space-3); } }
+@container (min-width: 944px) {
+  .faq { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--hx-space-6); }
+  .faq > .t-h1 { grid-column: 1 / span 4; }
+  .faq-list { grid-column: 5 / span 8; }
+}
+
+/* ------------------------------------------------------------------ 6. footer link block under a framed card */
+.foot-card { overflow: hidden; background: var(--hx-surface-card); border: 1px solid var(--hx-border-night); border-radius: var(--hx-radius-panel); }
+.foot-strip { aspect-ratio: 1470 / 630; border: 0; border-bottom: 1px dashed var(--hx-border-night-strong); border-radius: 0; }
+.foot-body { padding: var(--hx-space-8) var(--hx-space-5) 0; }
+.foot-main { display: grid; gap: var(--hx-space-8); }
+.brand { display: inline-flex; min-height: 44px; align-items: center; gap: 10px; border-radius: var(--hx-radius-control); }
+.brand img { width: 36px; height: 36px; }
+.brand span { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.055em; }
+.brand:focus-visible { outline: 2px solid var(--hx-focus-ring-night); outline-offset: 2px; }
+.foot-area { margin-top: var(--hx-space-3); max-width: 34ch; font-size: 0.9375rem; line-height: 1.6; color: var(--hx-night-ink-muted); }
+.foot-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--hx-space-6) var(--hx-space-4); }
+.foot-group h2 { margin-bottom: var(--hx-space-1); font-size: 0.875rem; font-weight: 600; line-height: 1.4; color: var(--hx-night-ink); }
+.foot-link { position: relative; display: inline-flex; min-height: 44px; align-items: center; border-radius: 4px; font-size: 0.9375rem; color: var(--hx-night-ink-muted);
+  transition: color var(--hx-dur-fast) var(--hx-ease-standard); }
+.foot-link:hover, .foot-link.is-hover { color: var(--hx-night-ink); }
+.foot-link:focus-visible, .foot-link.is-focus { outline: 2px solid var(--hx-focus-ring-night); outline-offset: 2px; }
+.foot-legal { display: flex; flex-direction: column; gap: var(--hx-space-2); margin-top: var(--hx-space-8); padding-block: var(--hx-space-4) var(--hx-space-6);
+  border-top: 1px solid var(--hx-border-night); font-size: 0.8125rem; line-height: 1.5; color: var(--hx-night-ink-dim); }
+.foot-legal > div { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--hx-space-5); }
+.foot-legal .foot-link { font-size: 0.8125rem; color: var(--hx-night-ink-dim); }
+.foot-legal .foot-link:hover { color: var(--hx-night-ink); }
+@container (min-width: 576px) {
+  .foot-strip { aspect-ratio: 5 / 2; }
+  .foot-body { padding: var(--hx-space-10) var(--hx-space-8) 0; }
+  .foot-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--hx-space-8); }
+  .foot-legal { flex-direction: row; justify-content: space-between; align-items: center; margin-top: var(--hx-space-10); }
+}
+@container (min-width: 944px) {
+  .foot-strip { aspect-ratio: 3 / 1; }
+  .foot-body { padding-inline: var(--hx-space-10); }
+  .foot-main { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--hx-space-12); }
+  .foot-link { min-height: 40px; }
+  .foot-link::after { content: ''; position: absolute; inset: -2px 0; } /* 40 visual, 44 hit area */
+}
+
+/* ------------------------------------------------------------------ 7. media frame (montage) */
+.media-head { margin-bottom: var(--hx-space-8); max-width: 34ch; }
+.media { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: var(--hx-surface-card); border: 1px solid var(--hx-border-night); border-radius: var(--hx-radius-panel); }
+.media img, .media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.media-ctl { position: absolute; left: var(--hx-space-3); bottom: var(--hx-space-3); display: inline-flex; min-height: 44px; align-items: center; gap: var(--hx-space-2);
+  padding: 0 var(--hx-space-4) 0 var(--hx-space-3); border: 1px solid var(--hx-border-night-strong); border-radius: var(--hx-radius-pill);
+  background: rgba(21, 18, 27, 0.88); color: var(--hx-night-ink); font-size: 0.875rem; font-weight: 600; line-height: 1.2;
+  transition: background-color var(--hx-dur-fast) var(--hx-ease-standard), transform var(--hx-dur-fast) var(--hx-ease-standard); }
+.media-ctl:hover, .media-ctl.is-hover { background: var(--hx-night); }
+.media-ctl:active, .media-ctl.is-active { transform: scale(0.98); }
+.media-ctl:focus-visible, .media-ctl.is-focus { outline: 2px solid var(--hx-focus-ring-night); outline-offset: 2px; }
+.media-ctl svg { flex: none; }
+@container (min-width: 576px) { .media { aspect-ratio: 5 / 2; } }
+@container (min-width: 944px) { .media { aspect-ratio: 3 / 1; } .media-ctl { left: var(--hx-space-6); bottom: var(--hx-space-6); } .media-head { margin-bottom: var(--hx-space-12); } }
+
+/* ------------------------------------------------------------------ reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .btn:active, .media-ctl:active { transform: none !important; }
+}
+</style>
+</head>
+<body>
+<main class="kit">
+
+  <header class="kit-intro">
+    <h1>Landing component kit</h1>
+    <p>Static specimens for the landing page, built from the tokens and the copy deck. Each component is shown at desktop (1200 content width) and phone (390), with its states. Links are inert. Placeholders mark content other sessions own: the hero photo and the night-sky video. The how-it-works product states are the v3 landing crops, with demo data.</p>
+  </header>
+
+  <!-- ============================================================ BUTTONS -->
+  <section class="kit-sec" id="buttons">
+    <div class="kit-head">
+      <h2>Buttons</h2>
+      <p>One violet primary per screen, a secondary for everything else, and a text link. 48px tall, radius 7, focus ring 2px #B69CFF with a 2px offset.</p>
+    </div>
+    <div class="kit-label">Set, as used on the landing page</div>
+    <div class="btn-set">
+      <a class="btn btn-primary" href="/get-help">Describe your task</a>
+      <a class="btn btn-secondary" href="/business/signup">Register your business</a>
+      <a class="link" href="/demo">Try the demo</a>
+    </div>
+    <div class="kit-row" style="grid-template-columns: 1fr;">
+      <div class="btn-grid">
+        <div class="state"><div class="kit-label">Primary, default</div><button class="btn btn-primary" type="button">Describe your task</button></div>
+        <div class="state"><div class="kit-label">Primary, hover</div><button class="btn btn-primary is-hover" type="button" tabindex="-1">Describe your task</button></div>
+        <div class="state"><div class="kit-label">Primary, focus-visible</div><button class="btn btn-primary is-focus" type="button" tabindex="-1">Describe your task</button></div>
+        <div class="state"><div class="kit-label">Primary, pressed</div><button class="btn btn-primary is-active" type="button" tabindex="-1">Describe your task</button></div>
+        <div class="state"><div class="kit-label">Primary, loading</div><button class="btn btn-primary" type="button" aria-busy="true" aria-disabled="true" tabindex="-1"><span class="spinner" aria-hidden="true"></span>Describe your task</button></div>
+        <div class="state"><div class="kit-label">Primary, disabled</div><button class="btn btn-primary" type="button" disabled>Describe your task</button></div>
+        <div class="state"><div class="kit-label">Secondary, default</div><button class="btn btn-secondary" type="button">Register your business</button></div>
+        <div class="state"><div class="kit-label">Secondary, hover</div><button class="btn btn-secondary is-hover" type="button" tabindex="-1">Register your business</button></div>
+        <div class="state"><div class="kit-label">Secondary, focus-visible</div><button class="btn btn-secondary is-focus" type="button" tabindex="-1">Register your business</button></div>
+        <div class="state"><div class="kit-label">Secondary, pressed</div><button class="btn btn-secondary is-active" type="button" tabindex="-1">Register your business</button></div>
+        <div class="state"><div class="kit-label">Secondary, disabled</div><button class="btn btn-secondary" type="button" disabled>Register your business</button></div>
+        <div class="state"><div class="kit-label">Text link: default, hover, focus</div>
+          <div class="btn-set"><a class="link" href="/demo">Try the demo</a><a class="link is-hover" href="/demo" tabindex="-1">Try the demo</a><a class="link is-focus" href="/demo" tabindex="-1">Try the demo</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 1. HERO COMPOSER BLOCK -->
+  <section class="kit-sec" id="hero">
+    <div class="kit-head">
+      <h2>Hero composer block</h2>
+      <p>Uber and Thumbtack structure: short headline, the promise, the composer as the biggest thing on the screen, the service area beside the action, one reassurance line under it. The landing button stays enabled when empty (it opens /get-help); the /get-help Send keeps the muted-until-text rule.</p>
+    </div>
+    <div class="kit-label">Desktop</div>
+    <div class="cq">
+      <div class="hero" data-hero>
+        <div class="hero-copy">
+          <h1 class="t-hero">Your to-do list, handled.</h1>
+          <p class="t-lead">Describe what needs doing. Review a local business's quote before choosing and paying.</p>
+          <form class="hero-form" data-composer action="/get-help">
+            <label class="sr-only" for="hero-input-d">What can we help you with?</label>
+            <div class="composer">
+              <textarea id="hero-input-d" rows="2" maxlength="2000" placeholder="Assemble my IKEA dresser this Saturday afternoon"></textarea>
+              <div class="composer-bar">
+                <p class="composer-area">Serving the Eastside: Redmond, Bellevue, Kirkland, Sammamish and Issaquah.</p>
+                <button class="btn btn-primary btn-block" type="submit">Describe your task</button>
+              </div>
+            </div>
+          </form>
+          <p class="t-small hero-reassure">Nothing is booked until you approve it.</p>
+        </div>
+        <div class="ph hero-photo"><b>Hero photo</b><span>Approved rotation (cleaner, painter). On the live page it sits full-bleed behind the copy; placement is the north-star session's call.</span></div>
+      </div>
+    </div>
+
+    <div class="kit-row">
+      <div class="spec-phone-wrap">
+        <div class="kit-label">Phone, 390</div>
+        <div class="spec-phone cq">
+          <div class="hero">
+            <div class="hero-copy">
+              <h1 class="t-hero">Your to-do list, handled.</h1>
+              <p class="t-lead">Describe what needs doing. Review a local business's quote before choosing and paying.</p>
+              <form class="hero-form" data-composer action="/get-help">
+                <label class="sr-only" for="hero-input-p">What can we help you with?</label>
+                <div class="composer">
+                  <textarea id="hero-input-p" rows="2" maxlength="2000" placeholder="Assemble my IKEA dresser this Saturday afternoon"></textarea>
+                  <div class="composer-bar">
+                    <p class="composer-area">Serving the Eastside: Redmond, Bellevue, Kirkland, Sammamish and Issaquah.</p>
+                    <button class="btn btn-primary btn-block" type="submit">Describe your task</button>
+                  </div>
+                </div>
+              </form>
+              <p class="t-small hero-reassure">Nothing is booked until you approve it.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="kit-label">Composer states (at 588, the desktop composer width)</div>
+        <div class="states cq" style="grid-template-columns: 1fr; max-width: 588px;">
+          <div class="state"><div class="kit-label">Hover</div>
+            <div class="composer is-hover"><textarea rows="2" tabindex="-1" placeholder="Assemble my IKEA dresser this Saturday afternoon" aria-label="Hover example"></textarea>
+              <div class="composer-bar"><p class="composer-area">Serving the Eastside: Redmond, Bellevue, Kirkland, Sammamish and Issaquah.</p><button class="btn btn-primary" type="button" tabindex="-1">Describe your task</button></div></div></div>
+          <div class="state"><div class="kit-label">Focus-visible, filled</div>
+            <div class="composer is-focus"><textarea rows="2" tabindex="-1" aria-label="Focus example">Trim the bushes and clean up my backyard this weekend</textarea>
+              <div class="composer-bar"><p class="composer-area">Serving the Eastside: Redmond, Bellevue, Kirkland, Sammamish and Issaquah.</p><button class="btn btn-primary" type="button" tabindex="-1">Describe your task</button></div></div></div>
+          <div class="state"><div class="kit-label">Submitting (loading)</div>
+            <div class="composer"><textarea rows="2" tabindex="-1" readonly aria-label="Loading example">Move my couch upstairs tomorrow afternoon</textarea>
+              <div class="composer-bar"><p class="composer-area">Serving the Eastside: Redmond, Bellevue, Kirkland, Sammamish and Issaquah.</p><button class="btn btn-primary" type="button" tabindex="-1" aria-busy="true" aria-disabled="true"><span class="spinner" aria-hidden="true"></span>Describe your task</button></div></div></div>
+          <div class="state"><div class="kit-label">Disabled (intake unavailable; the reason comes from the intake, not invented here)</div>
+            <div class="composer is-disabled"><textarea rows="2" disabled placeholder="Assemble my IKEA dresser this Saturday afternoon" aria-label="Disabled example"></textarea>
+              <div class="composer-bar"><p class="composer-area">Serving the Eastside: Redmond, Bellevue, Kirkland, Sammamish and Issaquah.</p><button class="btn btn-primary" type="button" disabled>Describe your task</button></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 2. TRUST LINE STRIP -->
+  <section class="kit-sec" id="trust">
+    <div class="kit-head">
+      <h2>Trust line strip</h2>
+      <p>No reference exists for this; designed from the principles. Three provable promises, each a title and one line, on one hairline, directly under the hero. No icons, no numbers, no card fill: it is fine print set large, not a feature grid. Not interactive, so it has no states.</p>
+    </div>
+    <div class="kit-label">Desktop</div>
+    <div class="cq">
+      <ul class="trust">
+        <li><h3>See the price first</h3><p class="t-body">A local business sends the scope, time and price. Nothing is booked until you approve it.</p></li>
+        <li><h3>Checked businesses</h3><p class="t-body">Every business shows proof of insurance, and HustleXP reviews each quote before you see it.</p></li>
+        <li><h3>Pay after you approve</h3><p class="t-body">You pay at checkout once you've approved the quote, with the platform fee shown up front.</p></li>
+      </ul>
+    </div>
+    <div class="kit-row">
+      <div class="spec-phone-wrap">
+        <div class="kit-label">Phone, 390</div>
+        <div class="spec-phone cq">
+          <ul class="trust">
+            <li><h3>See the price first</h3><p class="t-body">A local business sends the scope, time and price. Nothing is booked until you approve it.</p></li>
+            <li><h3>Checked businesses</h3><p class="t-body">Every business shows proof of insurance, and HustleXP reviews each quote before you see it.</p></li>
+            <li><h3>Pay after you approve</h3><p class="t-body">You pay at checkout once you've approved the quote, with the platform fee shown up front.</p></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="kit-label" style="margin-top: var(--hx-space-12);">Tablet, 768 viewport (704 content; three columns from 768, 16px gutter)</div>
+    <div class="cq" style="width: 704px; max-width: 100%;">
+      <ul class="trust">
+        <li><h3>See the price first</h3><p class="t-body">A local business sends the scope, time and price. Nothing is booked until you approve it.</p></li>
+        <li><h3>Checked businesses</h3><p class="t-body">Every business shows proof of insurance, and HustleXP reviews each quote before you see it.</p></li>
+        <li><h3>Pay after you approve</h3><p class="t-body">You pay at checkout once you've approved the quote, with the platform fee shown up front.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ 3. SERVICE ENTRY -->
+  <section class="kit-sec" id="services">
+    <div class="kit-head">
+      <h2>Service entry: tiles and chips</h2>
+      <p>Uber's 3×2 phone grid and its dark desktop cards (title and action left, one lit object right) for six tiles; TaskRabbit's chips for the other six. Every tile and chip is a link that starts a request with that service filled in. The order is the hierarchy: six tiles with a 3D character, then six quieter chips.</p>
+    </div>
+    <div class="kit-label">Desktop</div>
+    <div class="cq" data-services>
+      <div class="svc-head">
+        <h2 class="t-h1">What can we help you with?</h2>
+        <p class="t-small">Serving the Eastside: Redmond, Bellevue, Kirkland, Sammamish and Issaquah.</p>
+      </div>
+      <ul class="tiles">
+        <li><a class="tile" href="/get-help?service=moving-help"><img src="../../assets/characters/01-mover.webp" alt="" width="112" height="112"><span class="tile-title">Moving help</span><span class="tile-action">Get a quote</span></a></li>
+        <li><a class="tile" href="/get-help?service=house-cleaning"><img src="../../assets/characters/03-cleaner.webp" alt="" width="112" height="112"><span class="tile-title">House cleaning</span><span class="tile-action">Get a quote</span></a></li>
+        <li><a class="tile" href="/get-help?service=lawn-care"><img src="../../assets/characters/04-landscaper.webp" alt="" width="112" height="112"><span class="tile-title">Lawn care</span><span class="tile-action">Get a quote</span></a></li>
+        <li><a class="tile" href="/get-help?service=furniture-assembly"><img src="../../assets/characters/05-assembler.webp" alt="" width="112" height="112"><span class="tile-title">Furniture assembly</span><span class="tile-action">Get a quote</span></a></li>
+        <li><a class="tile" href="/get-help?service=interior-painting"><img src="../../assets/characters/07-painter.webp" alt="" width="112" height="112"><span class="tile-title">Interior painting</span><span class="tile-action">Get a quote</span></a></li>
+        <li><a class="tile" href="/get-help?service=drywall-repair"><img src="../../assets/characters/08-renovator.webp" alt="" width="112" height="112"><span class="tile-title">Drywall repair</span><span class="tile-action">Get a quote</span></a></li>
+      </ul>
+      <ul class="chips">
+        <li><a class="chip" href="/get-help?service=yard-cleanup">Yard cleanup</a></li>
+        <li><a class="chip" href="/get-help?service=tv-and-fixture-mounting">TV and fixture mounting</a></li>
+        <li><a class="chip" href="/get-help?service=flooring">Flooring</a></li>
+        <li><a class="chip" href="/get-help?service=finish-carpentry">Finish carpentry</a></li>
+        <li><a class="chip" href="/get-help?service=handyman-jobs">Handyman jobs</a></li>
+        <li><a class="chip" href="/get-help?service=car-detailing">Car detailing</a></li>
+      </ul>
+    </div>
+    <div class="kit-row">
+      <div class="spec-phone-wrap">
+        <div class="kit-label">Phone, 390</div>
+        <div class="spec-phone cq">
+          <div class="svc-head">
+            <h2 class="t-h1">What can we help you with?</h2>
+            <p class="t-small">Serving the Eastside: Redmond, Bellevue, Kirkland, Sammamish and Issaquah.</p>
+          </div>
+          <ul class="tiles">
+            <li><a class="tile" href="/get-help?service=moving-help"><img src="../../assets/characters/01-mover.webp" alt="" width="64" height="64"><span class="tile-title">Moving help</span></a></li>
+            <li><a class="tile" href="/get-help?service=house-cleaning"><img src="../../assets/characters/03-cleaner.webp" alt="" width="64" height="64"><span class="tile-title">House cleaning</span></a></li>
+            <li><a class="tile" href="/get-help?service=lawn-care"><img src="../../assets/characters/04-landscaper.webp" alt="" width="64" height="64"><span class="tile-title">Lawn care</span></a></li>
+            <li><a class="tile" href="/get-help?service=furniture-assembly"><img src="../../assets/characters/05-assembler.webp" alt="" width="64" height="64"><span class="tile-title">Furniture assembly</span></a></li>
+            <li><a class="tile" href="/get-help?service=interior-painting"><img src="../../assets/characters/07-painter.webp" alt="" width="64" height="64"><span class="tile-title">Interior painting</span></a></li>
+            <li><a class="tile" href="/get-help?service=drywall-repair"><img src="../../assets/characters/08-renovator.webp" alt="" width="64" height="64"><span class="tile-title">Drywall repair</span></a></li>
+          </ul>
+          <ul class="chips">
+            <li><a class="chip" href="/get-help?service=yard-cleanup">Yard cleanup</a></li>
+            <li><a class="chip" href="/get-help?service=tv-and-fixture-mounting">TV and fixture mounting</a></li>
+            <li><a class="chip" href="/get-help?service=flooring">Flooring</a></li>
+            <li><a class="chip" href="/get-help?service=finish-carpentry">Finish carpentry</a></li>
+            <li><a class="chip" href="/get-help?service=handyman-jobs">Handyman jobs</a></li>
+            <li><a class="chip" href="/get-help?service=car-detailing">Car detailing</a></li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="kit-label">States</div>
+        <div class="states cq" style="grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));">
+          <div class="state"><div class="kit-label">Tile, default</div><a class="tile" href="/get-help?service=moving-help" tabindex="-1"><img src="../../assets/characters/01-mover.webp" alt="" width="112" height="112"><span class="tile-title">Moving help</span></a></div>
+          <div class="state"><div class="kit-label">Tile, hover</div><a class="tile is-hover" href="/get-help?service=moving-help" tabindex="-1"><img src="../../assets/characters/01-mover.webp" alt="" width="112" height="112"><span class="tile-title">Moving help</span></a></div>
+          <div class="state"><div class="kit-label">Tile, focus-visible</div><a class="tile is-focus" href="/get-help?service=moving-help" tabindex="-1"><img src="../../assets/characters/01-mover.webp" alt="" width="112" height="112"><span class="tile-title">Moving help</span></a></div>
+          <div class="state"><div class="kit-label">Tile, pressed</div><a class="tile is-active" href="/get-help?service=moving-help" tabindex="-1"><img src="../../assets/characters/01-mover.webp" alt="" width="112" height="112"><span class="tile-title">Moving help</span></a></div>
+        </div>
+        <div class="states" style="margin-top: var(--hx-space-6); grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));">
+          <div class="state"><div class="kit-label">Chip, default</div><a class="chip" href="/get-help?service=flooring" tabindex="-1">Flooring</a></div>
+          <div class="state"><div class="kit-label">Chip, hover</div><a class="chip is-hover" href="/get-help?service=flooring" tabindex="-1">Flooring</a></div>
+          <div class="state"><div class="kit-label">Chip, focus-visible</div><a class="chip is-focus" href="/get-help?service=flooring" tabindex="-1">Flooring</a></div>
+          <div class="state"><div class="kit-label">Chip, pressed</div><a class="chip is-active" href="/get-help?service=flooring" tabindex="-1">Flooring</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 4. HOW-IT-WORKS STEP FRAME -->
+  <section class="kit-sec" id="how">
+    <div class="kit-head">
+      <h2>How-it-works step frame</h2>
+      <p>Airtasker structure for the static frame (a short headline, one sentence, the product state; copy first, as in the product-states frame); Mercury and Thumbtack for the interactive variant (an accordion list that swaps the product state). The product states are the v3 landing crops (demo data), inert, with their buttons in the secondary style so the hero keeps the page's one violet button.</p>
+    </div>
+    <div class="kit-label">Static frame, desktop</div>
+    <div class="cq">
+      <h2 class="t-h1">How it works</h2>
+      <ol class="steps">
+        <li class="step"><h3 class="t-h2">Tell us what needs doing</h3><p class="t-body">Describe it the way you'd text a neighbour. HustleXP turns it into a clear request.</p><div class="step-ps" data-ps="intake"></div></li>
+        <li class="step"><h3 class="t-h2">Approve the quote</h3><p class="t-body">A local business quotes the scope, time and price. You choose.</p><div class="step-ps" data-ps="quote"></div></li>
+        <li class="step"><h3 class="t-h2">Follow it to done</h3><p class="t-body">See the appointment, progress and proof photos, then confirm the work is complete.</p><div class="step-ps" data-ps="proof"></div></li>
+      </ol>
+      <div class="steps-foot"><a class="link" href="/demo">Try the demo</a></div>
+    </div>
+
+    <div class="kit-label" style="margin-top: var(--hx-space-16);">Interactive variant, desktop (click a step or use the arrow keys)</div>
+    <div class="cq">
+      <div class="hiw" data-hiw>
+        <div class="hiw-left">
+          <h2 class="t-h1 hiw-head">How it works</h2>
+          <div class="hiw-list" data-hiw-list></div>
+          <div class="hiw-foot"><a class="link" href="/demo">Try the demo</a></div>
+        </div>
+        <div class="hiw-stage" data-hiw-stage aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="kit-row">
+      <div class="spec-phone-wrap">
+        <div class="kit-label">Interactive variant, phone 390 (the product state opens inside the step)</div>
+        <div class="spec-phone cq">
+          <div class="hiw" data-hiw>
+            <div class="hiw-left">
+              <h2 class="t-h1 hiw-head">How it works</h2>
+              <div class="hiw-list" data-hiw-list></div>
+              <div class="hiw-foot"><a class="link" href="/demo">Try the demo</a></div>
+            </div>
+            <div class="hiw-stage" data-hiw-stage aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="kit-label">Static frame, phone 390</div>
+        <div class="spec-phone cq">
+          <ol class="steps" style="margin-top: 0;">
+            <li class="step"><h3 class="t-h2">Tell us what needs doing</h3><p class="t-body">Describe it the way you'd text a neighbour. HustleXP turns it into a clear request.</p><div class="step-ps" data-ps="intake"></div></li>
+          </ol>
+        </div>
+        <div class="kit-label" style="margin-top: var(--hx-space-6);">Step header states: default, hover, open, focus-visible</div>
+        <div class="cq" style="max-width: 390px;">
+          <div class="hiw-list">
+            <div class="hiw-item"><h3><button class="hiw-btn" type="button" tabindex="-1" aria-expanded="false">Approve the quote</button></h3></div>
+            <div class="hiw-item"><h3><button class="hiw-btn is-hover" type="button" tabindex="-1" aria-expanded="false">Approve the quote</button></h3></div>
+            <div class="hiw-item"><h3><button class="hiw-btn" type="button" tabindex="-1" aria-expanded="true">Approve the quote</button></h3><p class="t-body hiw-desc">A local business quotes the scope, time and price. You choose.</p></div>
+            <div class="hiw-item"><h3><button class="hiw-btn" type="button" tabindex="-1" aria-expanded="false" style="outline: 2px solid var(--hx-focus-ring-night); outline-offset: 2px;">Approve the quote</button></h3></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 5. FAQ ROW -->
+  <section class="kit-sec" id="faq">
+    <div class="kit-head">
+      <h2>FAQ row</h2>
+      <p>Ramp structure: a plain heading, hairline rows, a chevron in a small square. Each row is a button with aria-expanded controlling its answer; several can be open. Five questions from the copy deck.</p>
+    </div>
+    <div class="kit-label">Desktop (first row open)</div>
+    <div class="cq">
+      <div class="faq" data-faq>
+        <h2 class="t-h1">FAQ</h2>
+        <div class="faq-list" data-faq-list></div>
+      </div>
+    </div>
+    <div class="kit-row">
+      <div class="spec-phone-wrap">
+        <div class="kit-label">Phone, 390</div>
+        <div class="spec-phone cq">
+          <div class="faq" data-faq>
+            <h2 class="t-h1">FAQ</h2>
+            <div class="faq-list" data-faq-list></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="kit-label">Row states: default, hover, focus-visible, pressed</div>
+        <div class="cq">
+          <div class="faq-list">
+            <div class="faq-row"><h3><button class="faq-q" type="button" tabindex="-1" aria-expanded="false"><span>What does it cost?</span><span class="faq-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></h3></div>
+            <div class="faq-row"><h3><button class="faq-q is-hover" type="button" tabindex="-1" aria-expanded="false"><span>What does it cost?</span><span class="faq-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></h3></div>
+            <div class="faq-row"><h3><button class="faq-q is-focus" type="button" tabindex="-1" aria-expanded="false"><span>What does it cost?</span><span class="faq-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></h3></div>
+            <div class="faq-row"><h3><button class="faq-q is-active is-hover" type="button" tabindex="-1" aria-expanded="false"><span>What does it cost?</span><span class="faq-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></h3></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 6. FOOTER -->
+  <section class="kit-sec" id="footer">
+    <div class="kit-head">
+      <h2>Footer link block under a framed card</h2>
+      <p>The framed card from the footer scene (PR #33) with the link block re-set on Linear and Moov: brand and service area on the left, three short columns, policies moved into the legal row. Link strings are the PR's, minus the open "Start earning"; the business link uses the copy deck's "Register your business".</p>
+    </div>
+    <div class="kit-label">Desktop</div>
+    <div class="cq" data-footer-src>
+      <footer class="foot-card">
+        <div class="ph foot-strip"><b>Night-sky video</b><span>Placeholder strip. Uses the media frame's play/pause control and reduced-motion poster.</span></div>
+        <div class="foot-body">
+          <div class="foot-main">
+            <div>
+              <a class="brand" href="/" aria-label="HustleXP home"><img src="../../assets/hustlexp-mark.png" alt="" width="36" height="36"><span>HustleXP</span></a>
+              <p class="foot-area">Serving the Eastside: Redmond, Bellevue, Kirkland, Sammamish and Issaquah.</p>
+            </div>
+            <nav class="foot-nav" aria-label="Footer">
+              <div class="foot-group"><h2>Product</h2><ul>
+                <li><a class="foot-link" href="/get-help">Get a task done</a></li>
+                <li><a class="foot-link" href="/tasks">My tasks</a></li>
+                <li><a class="foot-link" href="/business/signup">Register your business</a></li></ul></div>
+              <div class="foot-group"><h2>Support</h2><ul>
+                <li><a class="foot-link" href="/support">Support</a></li></ul></div>
+              <div class="foot-group"><h2>Company</h2><ul>
+                <li><a class="foot-link" href="/about">About</a></li>
+                <li><a class="foot-link" href="/blog">Blog</a></li>
+                <li><a class="foot-link" href="/contact">Contact</a></li></ul></div>
+            </nav>
+          </div>
+          <div class="foot-legal">
+            <div><span>© 2026 HustleXP</span><span>HUSTLR LLC</span></div>
+            <div><a class="foot-link" href="/legal/privacy">Privacy</a><a class="foot-link" href="/legal/terms">Terms</a></div>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <div class="kit-row">
+      <div class="spec-phone-wrap">
+        <div class="kit-label">Phone, 390</div>
+        <div class="spec-phone cq" data-footer-clone></div>
+      </div>
+      <div>
+        <div class="kit-label">Link states: default, hover, focus-visible</div>
+        <div class="btn-set" style="background: var(--hx-surface-card); padding: var(--hx-space-6); border-radius: var(--hx-radius-panel); border: 1px solid var(--hx-border-night);">
+          <a class="foot-link" href="/about" tabindex="-1">About</a>
+          <a class="foot-link is-hover" href="/about" tabindex="-1">About</a>
+          <a class="foot-link is-focus" href="/about" tabindex="-1">About</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 7. MEDIA FRAME -->
+  <section class="kit-sec" id="media">
+    <div class="kit-head">
+      <h2>Media frame for the montage</h2>
+      <p>Square structure: one rounded frame inside the page margin and one small control, nothing else. The heading is optional. Loads when near the viewport, plays only on screen, keeps a user's pause, and under reduced motion shows the poster with "Play video" instead of autoplaying.</p>
+    </div>
+    <div class="kit-label">Desktop (3:1)</div>
+    <div class="cq">
+      <h2 class="t-h2 media-head">Real jobs, done by local businesses.</h2>
+      <div class="media" data-media>
+        <img src="../../assets/footer-montage/footer-montage-v6-poster.webp" alt="" data-poster>
+      </div>
+    </div>
+    <div class="kit-row">
+      <div class="spec-phone-wrap">
+        <div class="kit-label">Phone, 390 (16:9)</div>
+        <div class="spec-phone cq">
+          <h2 class="t-h2 media-head">Real jobs, done by local businesses.</h2>
+          <div class="media" data-media>
+            <img src="../../assets/footer-montage/footer-montage-v6-poster.webp" alt="" data-poster>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="kit-label">Control states</div>
+        <div class="states" style="grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));">
+          <div class="state"><div class="kit-label">Playing</div><div style="position: relative; height: 68px; background: var(--hx-cinematic-canvas); border-radius: var(--hx-radius-panel);"><button class="media-ctl" type="button" tabindex="-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>Pause video</button></div></div>
+          <div class="state"><div class="kit-label">Paused or reduced motion</div><div style="position: relative; height: 68px; background: var(--hx-cinematic-canvas); border-radius: var(--hx-radius-panel);"><button class="media-ctl" type="button" tabindex="-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>Play video</button></div></div>
+          <div class="state"><div class="kit-label">Hover</div><div style="position: relative; height: 68px; background: var(--hx-cinematic-canvas); border-radius: var(--hx-radius-panel);"><button class="media-ctl is-hover" type="button" tabindex="-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>Pause video</button></div></div>
+          <div class="state"><div class="kit-label">Focus-visible</div><div style="position: relative; height: 68px; background: var(--hx-cinematic-canvas); border-radius: var(--hx-radius-panel);"><button class="media-ctl is-focus" type="button" tabindex="-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>Pause video</button></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Product-state crops, copied from 09-Prototypes/product-states-v3/states.html (landing crops). Demo data: one pretend job and business. -->
+<template id="ps-intake"><div class="ps">
+  <div class="ps-composer"><p>I need a flat-pack bookshelf put together in my living room.</p><span class="ps-btn">Send</span></div>
+  <article class="ps-card"><h4 class="ps-card-title">Assemble a 6 ft bookshelf</h4>
+    <div class="ps-group"><p class="ps-group-label">Job details</p><dl class="ps-facts"><div><dt>Item</dt><dd>Flat-pack bookshelf, about 6 ft tall</dd></div><div><dt>Room</dt><dd>Living room</dd></div></dl></div>
+    <div class="ps-group"><p class="ps-group-label">Instructions</p><p class="ps-body">Anchor the bookshelf to the wall with the included strap</p></div>
+  </article></div></template>
+<template id="ps-quote"><div class="ps"><article class="ps-card">
+  <header class="ps-biz"><span class="ps-biz-mark"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8.5L10 4l7 4.5V16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 17v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><div><h4 class="ps-card-title">Demo Assembly Co.</h4><p class="ps-biz-when">Sat, Dec 5, morning</p></div><span class="ps-pill">Available</span></header>
+  <div class="ps-decision"><p class="ps-label">Quote before tax</p><p class="ps-amount">$96.75</p><p class="ps-note">The quoted total before any sales tax. Your final amount is confirmed at checkout, before you pay.</p>
+    <details class="ps-breakdown" open><summary><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Price details</summary><dl class="ps-rows"><div><dt>Service price</dt><dd>$90.00</dd></div><div><dt>HustleXP platform fee</dt><dd>$6.75</dd></div><div><dt>Separately stated sales tax</dt><dd>Confirmed at checkout</dd></div><div class="ps-total"><dt>Quote before tax</dt><dd>$96.75</dd></div></dl></details></div>
+  <div class="ps-action"><span class="ps-btn ps-btn-block">Choose Demo Assembly Co.</span><p>Next: review and complete payment.</p></div>
+</article></div></template>
+<template id="ps-proof"><div class="ps"><article class="ps-card">
+  <header><h4 class="ps-panel-title">Proof ready for review</h4><p class="ps-muted">The business says the work is finished and has submitted evidence for your review.</p></header>
+  <ol class="ps-tracker"><li class="ps-step" data-state="done"><span class="ps-step-line"></span><span class="ps-step-label">Scheduled</span></li><li class="ps-step" data-state="done"><span class="ps-step-line"></span><span class="ps-step-label">In progress</span></li><li class="ps-step" data-state="current"><span class="ps-step-line"></span><span class="ps-step-label">Proof ready</span></li><li class="ps-step" data-state="todo"><span class="ps-step-line"></span><span class="ps-step-label">Complete</span></li></ol>
+  <figure class="ps-proof"><img src="../product-states-v3/proof-bookshelf.webp" width="1200" height="900" alt=""><figcaption>Demo Assembly Co. completed the agreed work.</figcaption></figure>
+</article></div></template>
+
+<script>
+/* Kit behaviour, plain JS. In the app: React state + the same ARIA. */
+(() => {
+  const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const chevron = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+
+  // Inert links: the kit never navigates.
+  document.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (a) e.preventDefault(); });
+
+  // 1. Composer: Enter submits (Shift+Enter breaks the line); submitting shows the loading state.
+  document.querySelectorAll('form[data-composer]').forEach(form => {
+    const ta = form.querySelector('textarea');
+    const btn = form.querySelector('button[type="submit"]');
+    const submit = () => {
+      if (btn.getAttribute('aria-busy') === 'true') return;
+      btn.setAttribute('aria-busy', 'true'); btn.setAttribute('aria-disabled', 'true'); ta.readOnly = true;
+      btn.insertAdjacentHTML('afterbegin', '<span class="spinner" aria-hidden="true"></span>');
+      setTimeout(() => { btn.removeAttribute('aria-busy'); btn.removeAttribute('aria-disabled'); ta.readOnly = false; btn.querySelector('.spinner')?.remove(); }, 1200);
+    };
+    form.addEventListener('submit', e => { e.preventDefault(); submit(); });
+    ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); submit(); } });
+  });
+
+  // 4. How it works, interactive: one step open at a time; Up/Down/Home/End move between step headers.
+  // Product-state crops: cloned from the <template>s, inert, described once through role=img.
+  const PS_LABEL = {
+    intake: 'Product state: a request typed into the intake, and the request card it builds',
+    quote: 'Product state: a quote from a local business, with the price details open',
+    proof: "Product state: proof ready for review, with the business's photo of the finished work",
+  };
+  const psNode = key => {
+    const wrap = document.createElement('div');
+    wrap.setAttribute('role', 'img'); wrap.setAttribute('aria-label', PS_LABEL[key]);
+    const inner = document.getElementById('ps-' + key).content.firstElementChild.cloneNode(true);
+    inner.setAttribute('inert', ''); wrap.appendChild(inner); return wrap;
+  };
+  document.querySelectorAll('[data-ps]').forEach(slot => slot.appendChild(psNode(slot.dataset.ps)));
+
+  const STEPS = [
+    { title: 'Tell us what needs doing', line: "Describe it the way you'd text a neighbour. HustleXP turns it into a clear request.", ps: 'intake' },
+    { title: 'Approve the quote', line: 'A local business quotes the scope, time and price. You choose.', ps: 'quote' },
+    { title: 'Follow it to done', line: 'See the appointment, progress and proof photos, then confirm the work is complete.', ps: 'proof' },
+  ];
+  let hiwCount = 0;
+  document.querySelectorAll('[data-hiw]').forEach(root => {
+    const id = 'hiw' + (++hiwCount);
+    const list = root.querySelector('[data-hiw-list]');
+    const stage = root.querySelector('[data-hiw-stage]');
+    const card = (s, i) => `<div class="stage-card" data-step="${i}" data-active="false"><div data-ps-slot="${s.ps}"></div></div>`;
+    list.innerHTML = STEPS.map((s, i) => `
+      <div class="hiw-item">
+        <h3><button class="hiw-btn" type="button" id="${id}-b${i}" aria-expanded="false" aria-controls="${id}-d${i} ${id}-stage">${s.title}</button></h3>
+        <div id="${id}-d${i}" hidden><p class="t-body hiw-desc">${s.line}</p><div class="hiw-stage-inline">${card(s, i)}</div></div>
+      </div>`).join('');
+    stage.id = id + '-stage';
+    stage.innerHTML = `<div class="hiw-stage-stack">${STEPS.map(card).join('')}</div>`;
+    root.querySelectorAll('[data-ps-slot]').forEach(slot => slot.appendChild(psNode(slot.dataset.psSlot)));
+    const btns = [...list.querySelectorAll('.hiw-btn')];
+    const open = (i, animate) => {
+      btns.forEach((b, j) => { b.setAttribute('aria-expanded', String(i === j)); document.getElementById(`${id}-d${j}`).hidden = i !== j; });
+      stage.setAttribute('aria-labelledby', `${id}-b${i}`);
+      stage.querySelectorAll('.stage-card').forEach(c => { const on = c.dataset.step === String(i); c.dataset.active = String(on); c.setAttribute('aria-hidden', String(!on)); c.classList.remove('fade-in'); });
+      const activeCard = stage.querySelector(`.stage-card[data-step="${i}"]`);
+      if (animate && !reduce()) { void activeCard.offsetWidth; activeCard.classList.add('fade-in'); document.getElementById(`${id}-d${i}`).classList.add('fade-in'); }
+    };
+    btns.forEach((b, i) => {
+      b.addEventListener('click', () => open(i, true));
+      b.addEventListener('keydown', e => {
+        const k = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: btns.length - 1 }[e.key];
+        if (k === undefined) return;
+        e.preventDefault(); btns[(k + btns.length) % btns.length].focus();
+      });
+    });
+    open(0, false);
+  });
+
+  // 5. FAQ: independent disclosures.
+  const FAQS = [
+    ['What can I ask for?', "Home and yard jobs from local businesses: lawn care, yard cleanup, cleaning, moving help, assembly, mounting, painting, small repairs and more. Describe it, and if it's something we don't offer yet, the intake tells you."],
+    ['How soon can someone come?', 'Each business proposes a time in its quote. Nothing is booked until you approve it.'],
+    ['What does it cost?', 'The business sets its price. HustleXP adds a platform fee, shown on the quote before you pay.'],
+    ['What if something goes wrong?', 'Contact support from your task. We review it with you and the business, including cancellation and refunds where they apply.'],
+    ['How do businesses get paid?', 'Customers pay at checkout after approving a quote; payment goes to the business through its payment account.'],
+  ];
+  let faqCount = 0;
+  document.querySelectorAll('[data-faq-list]').forEach(list => {
+    const id = 'faq' + (++faqCount);
+    list.innerHTML = FAQS.map(([q, a], i) => `
+      <div class="faq-row">
+        <h3><button class="faq-q" type="button" id="${id}-q${i}" aria-expanded="false" aria-controls="${id}-a${i}"><span>${q}</span><span class="faq-chev" aria-hidden="true">${chevron}</span></button></h3>
+        <div id="${id}-a${i}" role="region" aria-labelledby="${id}-q${i}" hidden><p class="t-body faq-a">${a}</p></div>
+      </div>`).join('');
+    list.querySelectorAll('.faq-q').forEach(b => b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(open));
+      const panel = document.getElementById(b.getAttribute('aria-controls'));
+      panel.hidden = !open;
+      if (open && !reduce()) { panel.classList.remove('fade-in'); void panel.offsetWidth; panel.classList.add('fade-in'); }
+    }));
+    const first = list.querySelector('.faq-q'); first.setAttribute('aria-expanded', 'true'); document.getElementById(first.getAttribute('aria-controls')).hidden = false;
+  });
+
+  // 6. Footer phone clone (same markup, phone frame).
+  const fsrc = document.querySelector('[data-footer-src] footer');
+  document.querySelector('[data-footer-clone]').appendChild(fsrc.cloneNode(true));
+
+  // 7. Media frame: lazy load near the viewport, play only on screen, keep the user's pause, poster under reduced motion.
+  const SRC = '../../assets/footer-montage/footer-montage-v6';
+  const ICON_PAUSE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+  const ICON_PLAY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>';
+  const FREEZE = new URLSearchParams(location.search).has('poster'); // screenshots: keep the poster frame
+  document.querySelectorAll('[data-media]').forEach(frame => {
+    let video = null, onScreen = false, userPaused = reduce() || FREEZE;
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'media-ctl';
+    const label = () => { const playing = video && !video.paused; btn.innerHTML = (playing ? ICON_PAUSE : ICON_PLAY) + (playing ? 'Pause video' : 'Play video'); };
+    const ensureVideo = () => {
+      if (video) return;
+      video = document.createElement('video');
+      Object.assign(video, { muted: true, loop: true, playsInline: true, preload: 'none', poster: SRC + '-poster.webp' });
+      video.setAttribute('aria-hidden', 'true'); video.setAttribute('disablepictureinpicture', '');
+      video.innerHTML = `<source src="${SRC}.webm" type="video/webm"><source src="${SRC}.mp4" type="video/mp4">`;
+      ['play', 'pause'].forEach(ev => video.addEventListener(ev, label));
+      frame.insertBefore(video, btn);
+    };
+    const sync = () => {
+      if (!video) return;
+      if (!onScreen || userPaused) { video.pause(); return; }
+      video.play()?.catch(() => { userPaused = true; label(); });
+    };
+    btn.addEventListener('click', () => { ensureVideo(); userPaused = !video.paused ? true : false; if (userPaused) video.pause(); else { onScreen = true; sync(); } label(); });
+    frame.appendChild(btn); label();
+    new IntersectionObserver((en, obs) => { if (en.at(-1).isIntersecting && !reduce() && !FREEZE) { ensureVideo(); obs.disconnect(); sync(); } }, { rootMargin: '100% 0px' }).observe(frame);
+    new IntersectionObserver(en => { onScreen = en.at(-1).isIntersecting; sync(); }, { threshold: 0.5 }).observe(frame);
+  });
+})();
+</script>
+</body>
+</html>

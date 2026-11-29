@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HustleXP product states, v3 specimens</title>
+<link rel="stylesheet" href="../../02-Tokens/tokens.css">
+<style>
+@font-face {
+  font-family: "Manrope";
+  src: url(manrope-variable.ttf) format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --canvas: var(--hx-surface-canvas, #07060b);
+  --work: var(--hx-cinematic-canvas, #0b0a14);
+  --card: #15121b;
+  --raised: var(--hx-night, #29272e);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --ink: var(--hx-night-ink, #f5f4f2);
+  --ink-muted: var(--hx-night-ink-muted, #d1ccd5);
+  --ink-dim: var(--hx-night-ink-dim, #b5afbd);
+  --signal: var(--hx-xp-dark, #7c3aed);
+  --signal-hover: #6d28d9;
+  --link: #b69cff;
+  --needs-bg: rgba(255, 122, 26, 0.14);
+  --needs-ink: #ffb784;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --r-control: var(--hx-radius-control, 6px);
+  --r-button: var(--hx-radius-button, 7px);
+  --r-panel: var(--hx-radius-panel, 10px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--canvas); color: var(--ink); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: "Manrope", system-ui, sans-serif; font-size: 16px; line-height: 1.55; font-weight: 500; }
+h1, h2, h3, h4, p, dl, dd, figure, ol, ul { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+code { font-family: inherit; font-size: 0.875em; color: var(--ink-muted); background: var(--raised); padding: 1px 6px; border-radius: 4px; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- sheet chrome ---------- */
+.sheet { max-width: 1280px; margin: 0 auto; padding: 48px 0 128px; }
+.sheet-head, .state-head, .crop-row { padding: 0 20px; }
+.sheet-head h1 { font-size: clamp(2rem, 3vw, 3rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.04em; max-width: 16ch; }
+.lede { margin-top: 16px; max-width: 60ch; color: var(--ink-muted); }
+.demo-note { margin-top: 12px; max-width: 72ch; font-size: 0.875rem; color: var(--ink-dim); }
+.demo-note strong { color: var(--ink); font-weight: 700; }
+.toc { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 24px; font-size: 0.875rem; font-weight: 600; }
+.toc a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.state { margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--line); }
+.state-head h2 { font-size: clamp(1.3125rem, 2vw, 1.625rem); font-weight: 800; line-height: 1.25; letter-spacing: -0.025em; }
+.state-head p { margin-top: 12px; max-width: 64ch; color: var(--ink-dim); font-size: 0.9375rem; }
+
+.spec-grid { display: grid; grid-template-columns: 1fr; gap: 32px; margin-top: 32px; }
+.spec-cap { padding: 0 20px 12px; font-size: 0.8125rem; font-weight: 600; color: var(--ink-dim); }
+.spec-body { container-type: inline-size; }
+.spec-phone .spec-body, .spec-desk .spec-body { padding: 0 20px; }
+
+.crop-row { display: grid; grid-template-columns: 1fr; gap: 32px; margin-top: 48px; }
+.spec-crop .spec-cap { padding: 0 0 12px; }
+
+.step-frame { max-width: 420px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--work); }
+.step-copy .step-n { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 9999px; font-size: 0.8125rem; font-weight: 700; color: var(--ink-muted); }
+.step-copy h3 { margin-top: 16px; font-size: 1.3125rem; font-weight: 800; line-height: 1.25; letter-spacing: -0.025em; }
+.step-copy p:last-child { margin-top: 8px; color: var(--ink-muted); font-size: 0.9375rem; max-width: 34ch; }
+.step-ui { margin-top: 24px; container-type: inline-size; }
+
+.changes h3 { font-size: 1rem; font-weight: 800; letter-spacing: -0.01em; }
+.changes ul { margin-top: 12px; border-top: 1px solid var(--line); }
+.changes li { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 0.875rem; }
+.changes .was { color: var(--ink-dim); text-decoration: line-through; text-decoration-color: rgba(181, 175, 189, 0.5); }
+.changes .now { color: var(--ink); }
+
+@media (min-width: 1024px) {
+  .sheet { padding: 96px 40px 128px; }
+  .sheet-head, .state-head, .crop-row { padding: 0; }
+  .spec-grid { grid-template-columns: 390px 640px; justify-content: start; column-gap: 64px; row-gap: 48px; }
+  .spec-cap { padding: 0 0 12px; }
+  .spec-phone .spec-body { width: 390px; padding: 24px 20px; background: var(--canvas); outline: 1px dashed rgba(255, 255, 255, 0.10); outline-offset: 0; border-radius: var(--r-panel); }
+  .spec-desk .spec-body { width: 640px; padding: 0; }
+  .step-frame { padding: 24px; }
+  .crop-row { grid-template-columns: 420px minmax(0, 560px); column-gap: 64px; align-items: start; }
+  .changes li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+}
+
+/* ---------- product: shared ---------- */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-panel); padding: 16px; }
+.card-title { font-size: 1rem; font-weight: 800; line-height: 1.35; letter-spacing: -0.01em; }
+.label { font-size: 0.8125rem; font-weight: 600; line-height: 1.2; color: var(--ink-dim); }
+.muted { color: var(--ink-muted); }
+.dim { color: var(--ink-dim); }
+.small { font-size: 0.8125rem; }
+.center { text-align: center; }
+.body { font-size: 0.9375rem; color: var(--ink-muted); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border: 1px solid transparent; border-radius: var(--r-button); font: inherit; font-size: 0.9375rem; font-weight: 700; cursor: pointer; transition: background-color 120ms var(--ease), transform 120ms var(--ease), color 120ms var(--ease); }
+.btn:active:not(:disabled) { transform: scale(0.99); }
+.btn-primary { background: var(--signal); color: #fff; } /* avoid-ai-design-ignore: C2 */
+.btn-primary:hover { background: var(--signal-hover); }
+.btn-secondary { background: transparent; border-color: var(--line-strong); color: var(--ink); }
+.btn-secondary:hover { background: rgba(255, 255, 255, 0.04); }
+.btn-block { width: 100%; }
+.btn-text { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; border: 0; background: none; font: inherit; font-size: 0.875rem; font-weight: 600; color: var(--link); cursor: pointer; } /* avoid-ai-design-ignore: C2 (the contract's link token #B69CFF, not a button fill) */
+.btn-text:hover { text-decoration: underline; }
+.center-block { display: flex; margin: 0 auto; }
+.link { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.875rem; font-weight: 600; }
+
+.pill { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 9999px; font-size: 0.8125rem; font-weight: 700; white-space: nowrap; }
+.pill-needs { background: var(--needs-bg); color: var(--needs-ink); }
+
+/* ---------- 1. intake ---------- */
+.intake-q { font-size: 1.3125rem; font-weight: 800; line-height: 1.25; letter-spacing: -0.025em; margin-bottom: 16px; }
+.composer { display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 16px; background: var(--raised); border: 1px solid var(--line); border-radius: 17px; }
+.composer:focus-within { outline: 2px solid var(--link); outline-offset: 2px; }
+.composer textarea { field-sizing: content; flex: 1; min-width: 0; resize: none; border: 0; background: none; color: var(--ink); font: inherit; font-size: 1rem; line-height: 1.5; padding: 6px 0; outline: none; }
+.composer textarea::placeholder { color: var(--ink-dim); }
+.send { min-height: 44px; padding: 0 18px; flex: none; }
+.send-muted { background: rgba(255, 255, 255, 0.06); color: var(--ink-dim); cursor: default; }
+.chat { display: grid; gap: 16px; margin-bottom: 16px; }
+.bubble-me { justify-self: end; max-width: 85%; padding: 12px 16px; background: var(--raised); border-radius: 14px; font-size: 0.9375rem; }
+.assistant { font-size: 0.9375rem; color: var(--ink-muted); max-width: 60ch; }
+.request-card .group { margin-top: 16px; }
+.group-label { font-size: 0.8125rem; font-weight: 700; color: var(--ink-dim); }
+.facts { margin-top: 8px; display: grid; gap: 8px; }
+.facts > div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 12px; }
+.facts dt { font-size: 0.8125rem; color: var(--ink-dim); padding-top: 1px; }
+.facts dd { font-size: 0.9375rem; color: var(--ink); }
+.supply { margin-top: 8px; font-size: 0.9375rem; }
+.supply .dim { font-size: 0.8125rem; margin-right: 8px; }
+.request-card .body { margin-top: 8px; color: var(--ink); }
+.card-actions { margin-top: 24px; }
+.composer-dock { margin-top: 24px; }
+.crop-intake { display: grid; gap: 12px; }
+.crop-intake .composer textarea { font-size: 0.9375rem; }
+
+@container (min-width: 560px) {
+  .card { padding: 24px; }
+  .facts { grid-template-columns: 1fr 1fr; column-gap: 24px; }
+  .facts > div { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* ---------- 2. quote ---------- */
+.biz { display: flex; align-items: center; gap: 12px; }
+.biz > div { flex: 1; min-width: 0; }
+.biz-mark { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--raised); color: var(--ink-muted); }
+.biz-links { display: flex; gap: 16px; font-size: 0.875rem; font-weight: 600; }
+.biz-links a { display: inline-flex; align-items: center; min-height: 32px; }
+.biz-links a:first-child { color: var(--ink-muted); }
+.decision { margin-top: 16px; border-top: 1px solid var(--line); }
+.price, .timing { padding: 20px 0; }
+.timing { border-top: 1px solid var(--line); }
+.amount { margin-top: 8px; font-size: 2rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.note { margin-top: 8px; font-size: 0.8125rem; line-height: 1.55; color: var(--ink-dim); max-width: 46ch; }
+.breakdown { margin-top: 12px; font-size: 0.875rem; }
+.breakdown summary { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; cursor: pointer; list-style: none; font-weight: 600; color: var(--link); }
+.breakdown summary::-webkit-details-marker { display: none; }
+.chev { transform: rotate(-90deg); transition: transform 120ms var(--ease); }
+.breakdown[open] .chev { transform: rotate(0deg); }
+.breakdown .when-open { display: none; }
+.breakdown[open] .when-open { display: inline; }
+.breakdown[open] .when-closed { display: none; }
+.rows { display: grid; gap: 8px; padding-top: 4px; }
+.rows > div { display: flex; justify-content: space-between; gap: 16px; color: var(--ink-muted); }
+.rows dd { text-align: right; font-variant-numeric: tabular-nums; }
+.rows .total { margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--ink); font-weight: 700; }
+.when { margin-top: 8px; font-size: 1.125rem; font-weight: 700; }
+.quote-note { padding: 20px 0; border-top: 1px solid var(--line); }
+.quote-note .body { margin-top: 8px; color: var(--ink); }
+.quote-status { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+.quote-action { margin-top: 16px; display: grid; gap: 8px; }
+.quote-card.is-crop .decision { margin-top: 16px; }
+.quote-card.is-crop .timing { padding-bottom: 4px; }
+
+@container (min-width: 560px) {
+  .decision { display: grid; grid-template-columns: minmax(0, 1fr) 200px; }
+  .price { padding-right: 24px; }
+  .timing { border-top: 0; border-left: 1px solid var(--line); padding-left: 24px; }
+  .quote-action { grid-template-columns: auto 1fr; align-items: center; column-gap: 16px; }
+  .quote-action .btn-block { width: auto; }
+  .quote-action .center { text-align: left; }
+  .quote-action .center-block { grid-column: 1 / -1; margin: 0; }
+}
+
+/* ---------- 3 and 4. task panel ---------- */
+.task-facts { display: grid; gap: 12px; margin-top: 20px; padding: 16px; background: var(--raised); border: 1px solid var(--line); border-radius: var(--r-panel); }
+.task-facts dt { font-size: 0.8125rem; font-weight: 600; color: var(--ink-dim); }
+.task-facts dd { margin-top: 2px; font-size: 0.9375rem; font-weight: 700; }
+.panel-title { font-size: 1.3125rem; font-weight: 800; line-height: 1.25; letter-spacing: -0.025em; }
+.task-head .muted { margin-top: 8px; font-size: 0.9375rem; }
+
+.tracker { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 24px; }
+.step { display: grid; grid-template-rows: 2px auto; row-gap: 10px; min-width: 0; }
+.step-line { display: block; height: 2px; border-radius: 1px; background: rgba(255, 255, 255, 0.14); }
+.step[data-state="done"] .step-line, .step[data-state="current"] .step-line { background: var(--ink); }
+.step-label { font-size: 0.75rem; line-height: 1.3; font-weight: 600; color: var(--ink-dim); }
+.step[data-state="done"] .step-label { color: var(--ink-muted); }
+.step[data-state="current"] .step-label { color: var(--ink); font-weight: 800; }
+
+.stage { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.stage h4 { font-size: 1rem; font-weight: 800; letter-spacing: -0.01em; }
+.stage p { margin-top: 8px; font-size: 0.9375rem; color: var(--ink-muted); max-width: 60ch; }
+.stage p.dim { color: var(--ink-dim); font-size: 0.875rem; }
+.task-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 20px; }
+
+.proof { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.proof img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-control); border: 1px solid var(--line); }
+.proof figcaption { margin-top: 10px; font-size: 0.9375rem; color: var(--ink); }
+.code-box { margin-top: 16px; padding: 16px; background: var(--raised); border: 1px solid var(--line); border-radius: var(--r-panel); }
+.code-box p.label { margin-top: 0; }
+.code-box .code { margin-top: 6px; font-size: 2rem; font-weight: 800; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.code-box p.small { font-size: 0.8125rem; }
+.stage p.done-date { margin-top: 0; color: var(--ink); font-weight: 700; }
+
+.task-panel.is-crop .proof { margin-top: 20px; }
+.inline-link { margin-left: 12px; font-size: 0.875rem; font-weight: 600; }
+.biz-when { margin-top: 2px; font-size: 0.875rem; color: var(--ink-muted); }
+
+@container (min-width: 560px) {
+  .task-facts { grid-template-columns: 1fr 1.4fr; gap: 24px; }
+  .step-label { font-size: 0.8125rem; }
+  .tracker { gap: 8px; }
+  .proof { display: grid; grid-template-columns: 240px 1fr; gap: 20px; align-items: start; }
+  .proof figcaption { margin-top: 0; grid-column: 2; grid-row: 1; }
+  .proof img { grid-column: 1; grid-row: 1; }
+  .code-box { padding: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+
+</style>
+</head>
+<body>
+<main class="sheet">
+<header class="sheet-head">
+<h1>Product states, rebuilt in v3</h1>
+<p class="lede">Four customer states from the /demo flow, restyled to the v3 contract for the landing page’s how-it-works steps. Each is shown at phone width, at a desktop card width, and as the crop that sits in a step frame.</p>
+<p class="demo-note"><strong>Demo data.</strong> One pretend job (assemble a 6 ft bookshelf), one pretend business (Demo Assembly Co.) and the demo’s prices ($90.00 service price, $6.75 HustleXP platform fee). The proof photo is the demo’s photo. None of it is a real business, customer or booking.</p>
+<p class="demo-note">Timeline used everywhere: request sent Tue, Dec 1; quote expires Thu, Dec 3; service Sat, Dec 5, morning; proof sent and completion confirmed Sat, Dec 5.</p>
+<nav class="toc" aria-label="States"><a href="#intake">Intake</a><a href="#quote">Quote card</a><a href="#scheduled">Scheduled</a><a href="#proof">Proof and completed</a></nav>
+</header>
+<section class="state" id="intake" aria-labelledby="intake-h"><div class="state-head"><h2 id="intake-h">1. Intake</h2><p>The composer with the example request typed in, then the request card the intake builds from the conversation (V4 intake: <code>V4IntakeCards.tsx</code>, <code>V4WorkList.tsx</code>).</p></div><div class="spec-grid"><figure class="spec spec-phone"><figcaption class="spec-cap">Phone, 390: request typed</figcaption><div class="spec-body"><div class="intake"><h3 class="intake-q">What can we help you with?</h3><form class="composer" onsubmit="return false"><label class="sr-only" for="c1">Message HustleXP</label><textarea id="c1" rows="2" readonly>I need a flat-pack bookshelf put together in my living room.</textarea><button class="btn btn-primary send" type="button">Send</button></form></div></div></figure><figure class="spec spec-desk"><figcaption class="spec-cap">Desktop card, 640: request typed</figcaption><div class="spec-body"><div class="intake"><h3 class="intake-q">What can we help you with?</h3><form class="composer" onsubmit="return false"><label class="sr-only" for="c2">Message HustleXP</label><textarea id="c2" rows="2" readonly>I need a flat-pack bookshelf put together in my living room.</textarea><button class="btn btn-primary send" type="button">Send</button></form></div></div></figure><figure class="spec spec-phone"><figcaption class="spec-cap">Phone, 390: request card</figcaption><div class="spec-body"><div class="intake"><div class="chat"><p class="bubble-me">About six feet tall. Yes, please anchor it, it came with a wall strap.</p><p class="assistant">Here’s the work in your request. Add or correct anything below, or continue to the details.</p></div><article class="card request-card"><h3 class="card-title">Assemble a 6 ft bookshelf</h3><div class="group"><p class="group-label">Job details</p><dl class="facts"><div><dt>Item</dt><dd>Flat-pack bookshelf, about 6 ft tall</dd></div><div><dt>Room</dt><dd>Living room</dd></div></dl></div><div class="group"><p class="group-label">Materials &amp; tools</p><p class="supply"><span class="dim">Materials</span> Wall strap (included in the box)</p></div><div class="group"><p class="group-label">Instructions</p><p class="body">Anchor the bookshelf to the wall with the included strap</p></div><div class="card-actions"><button class="btn btn-primary" type="button">Continue to details</button></div></article><div class="composer-dock"><form class="composer" onsubmit="return false"><label class="sr-only" for="c3">Message HustleXP</label><textarea id="c3" rows="1" placeholder="Add or correct anything" readonly></textarea><button class="btn send send-muted" type="button" disabled>Send</button></form></div></div></div></figure><figure class="spec spec-desk"><figcaption class="spec-cap">Desktop card, 640: request card</figcaption><div class="spec-body"><div class="intake"><div class="chat"><p class="bubble-me">About six feet tall. Yes, please anchor it, it came with a wall strap.</p><p class="assistant">Here’s the work in your request. Add or correct anything below, or continue to the details.</p></div><article class="card request-card"><h3 class="card-title">Assemble a 6 ft bookshelf</h3><div class="group"><p class="group-label">Job details</p><dl class="facts"><div><dt>Item</dt><dd>Flat-pack bookshelf, about 6 ft tall</dd></div><div><dt>Room</dt><dd>Living room</dd></div></dl></div><div class="group"><p class="group-label">Materials &amp; tools</p><p class="supply"><span class="dim">Materials</span> Wall strap (included in the box)</p></div><div class="group"><p class="group-label">Instructions</p><p class="body">Anchor the bookshelf to the wall with the included strap</p></div><div class="card-actions"><button class="btn btn-primary" type="button">Continue to details</button></div></article><div class="composer-dock"><form class="composer" onsubmit="return false"><label class="sr-only" for="c4">Message HustleXP</label><textarea id="c4" rows="1" placeholder="Add or correct anything" readonly></textarea><button class="btn send send-muted" type="button" disabled>Send</button></form></div></div></div></figure></div><div class="crop-row"><figure class="spec spec-crop"><figcaption class="spec-cap">Landing crop, step 1 frame, 420 wide</figcaption><div class="step-frame"><div class="step-copy"><p class="step-n">1</p><h3>Tell us what needs doing</h3><p>Describe it the way you’d text a neighbour. HustleXP turns it into a clear request.</p></div><div class="step-ui" inert><div class="crop-intake"><form class="composer" onsubmit="return false"><label class="sr-only" for="c5">Message HustleXP</label><textarea id="c5" rows="2" readonly>I need a flat-pack bookshelf put together in my living room.</textarea><button class="btn btn-primary send" type="button">Send</button></form><article class="card request-card"><h3 class="card-title">Assemble a 6 ft bookshelf</h3><div class="group"><p class="group-label">Job details</p><dl class="facts"><div><dt>Item</dt><dd>Flat-pack bookshelf, about 6 ft tall</dd></div><div><dt>Room</dt><dd>Living room</dd></div></dl></div><div class="group"><p class="group-label">Instructions</p><p class="body">Anchor the bookshelf to the wall with the included strap</p></div></article></div></div></div></figure><div class="changes"><h3>Wording changes</h3><ul><li><span class="was">Uppercase violet group labels</span><span class="now">Sentence-case labels in muted text (case only, the words are the same)</span></li><li><span class="was">Send: dark violet, light border, 10px radius</span><span class="now">Send and Continue to details share the one primary style; Send is muted until there is text</span></li><li><span class="was">(no other wording changes)</span><span class="now">Every other string is the product’s</span></li></ul></div></div></section><section class="state" id="quote" aria-labelledby="quote-h"><div class="state-head"><h2 id="quote-h">2. Quote card</h2><p>The customer’s view of one approved quote with the price details open (<code>DraftDetail.tsx</code> ProposalCard, <code>customerFinancialPresentation.ts</code>).</p></div><div class="spec-grid"><figure class="spec spec-phone"><figcaption class="spec-cap">Phone, 390</figcaption><div class="spec-body"><article class="card quote-card"><header class="biz"><span class="biz-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 8.5L10 4l7 4.5V16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 17v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><div><h3 class="card-title">Demo Assembly Co.</h3><p class="biz-links"><a href="#">Business details</a><a href="#">Message</a></p></div></header><div class="decision"><div class="price"><p class="label">Quote before tax</p><p class="amount">$96.75</p><p class="note">The quoted total before any sales tax. Your final amount is confirmed at checkout, before you pay.</p><details class="breakdown" open><summary><svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="when-closed">View price details</span><span class="when-open">Price details</span></summary><dl class="rows"><div><dt>Service price</dt><dd>$90.00</dd></div><div><dt>HustleXP platform fee</dt><dd>$6.75</dd></div><div><dt>Separately stated sales tax</dt><dd>Confirmed at checkout</dd></div><div class="total"><dt>Quote before tax</dt><dd>$96.75</dd></div></dl></details></div><div class="timing"><p class="label">Timing</p><p class="when">Sat, Dec 5, morning</p><p class="note">Matches your requested timing</p></div></div><div class="quote-note"><p class="label">Note from the business</p><p class="body">“Assembly and wall anchoring, about two hours. We bring our own tools.”</p></div><div class="quote-status"><span class="pill pill-needs">Available</span><span class="dim small">Expires Thu, Dec 3</span></div><div class="quote-action"><button class="btn btn-primary btn-block" type="button">Choose Demo Assembly Co.</button><p class="dim small center">Next: review and complete payment.</p><button class="btn-text center-block" type="button">Not interested</button></div></article></div></figure><figure class="spec spec-desk"><figcaption class="spec-cap">Desktop card, 640</figcaption><div class="spec-body"><article class="card quote-card"><header class="biz"><span class="biz-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 8.5L10 4l7 4.5V16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 17v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><div><h3 class="card-title">Demo Assembly Co.</h3><p class="biz-links"><a href="#">Business details</a><a href="#">Message</a></p></div></header><div class="decision"><div class="price"><p class="label">Quote before tax</p><p class="amount">$96.75</p><p class="note">The quoted total before any sales tax. Your final amount is confirmed at checkout, before you pay.</p><details class="breakdown" open><summary><svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="when-closed">View price details</span><span class="when-open">Price details</span></summary><dl class="rows"><div><dt>Service price</dt><dd>$90.00</dd></div><div><dt>HustleXP platform fee</dt><dd>$6.75</dd></div><div><dt>Separately stated sales tax</dt><dd>Confirmed at checkout</dd></div><div class="total"><dt>Quote before tax</dt><dd>$96.75</dd></div></dl></details></div><div class="timing"><p class="label">Timing</p><p class="when">Sat, Dec 5, morning</p><p class="note">Matches your requested timing</p></div></div><div class="quote-note"><p class="label">Note from the business</p><p class="body">“Assembly and wall anchoring, about two hours. We bring our own tools.”</p></div><div class="quote-status"><span class="pill pill-needs">Available</span><span class="dim small">Expires Thu, Dec 3</span></div><div class="quote-action"><button class="btn btn-primary btn-block" type="button">Choose Demo Assembly Co.</button><p class="dim small center">Next: review and complete payment.</p><button class="btn-text center-block" type="button">Not interested</button></div></article></div></figure></div><div class="crop-row"><figure class="spec spec-crop"><figcaption class="spec-cap">Landing crop, step 2 frame, 420 wide</figcaption><div class="step-frame"><div class="step-copy"><p class="step-n">2</p><h3>Approve the quote</h3><p>A local business quotes the scope, time and price. You choose.</p></div><div class="step-ui" inert><article class="card quote-card is-crop"><header class="biz"><span class="biz-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 8.5L10 4l7 4.5V16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 17v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><div><h3 class="card-title">Demo Assembly Co.</h3><p class="biz-when">Sat, Dec 5, morning</p></div><span class="pill pill-needs">Available</span></header><div class="decision"><div class="price"><p class="label">Quote before tax</p><p class="amount">$96.75</p><p class="note">The quoted total before any sales tax. Your final amount is confirmed at checkout, before you pay.</p><details class="breakdown" open><summary><svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="when-closed">View price details</span><span class="when-open">Price details</span></summary><dl class="rows"><div><dt>Service price</dt><dd>$90.00</dd></div><div><dt>HustleXP platform fee</dt><dd>$6.75</dd></div><div><dt>Separately stated sales tax</dt><dd>Confirmed at checkout</dd></div><div class="total"><dt>Quote before tax</dt><dd>$96.75</dd></div></dl></details></div></div><div class="quote-action"><button class="btn btn-primary btn-block" type="button">Choose Demo Assembly Co.</button><p class="dim small center">Next: review and complete payment.</p></div></article></div></div></figure><div class="changes"><h3>Wording changes</h3><ul><li><span class="was">No reviews yet</span><span class="now">Removed. The line is empty until a business has reviews</span></li><li><span class="was">Message, with an arrow glyph after it</span><span class="now">Message</span></li><li><span class="was">View price details (open, no marker)</span><span class="now">Price details, with a chevron that turns when open (the checkout summary’s own open label)</span></li><li><span class="was">Separately stated sales tax: Not confirmed here</span><span class="now">Separately stated sales tax: Confirmed at checkout</span></li><li><span class="was">(no total row)</span><span class="now">Total row “Quote before tax $96.75”, the same label as the headline figure</span></li><li><span class="was">Available: Nov 26, 2026</span><span class="now">Timing: Sat, Dec 5, morning (“Timing” is the label the same component already uses; the date is fixed and the requested daypart shown)</span></li><li><span class="was">Proposal note</span><span class="now">Note from the business</span></li><li><span class="was">AVAILABLE pill, Expires Nov 28, 2026</span><span class="now">Available pill, Expires Thu, Dec 3 (before the service date)</span></li><li><span class="was">Choose Demo Assembly Co., with an arrow glyph after it</span><span class="now">Choose Demo Assembly Co.</span></li></ul></div></div></section><section class="state" id="scheduled" aria-labelledby="scheduled-h"><div class="state-head"><h2 id="scheduled-h">3. Scheduled, then in progress</h2><p>The customer task page’s workflow panel with the appointment (<code>TaskDetail.tsx</code> CustomerWorkflowPanel and masthead facts). The customer page doesn’t change while the business works; “In progress” is the same panel with the tracker moved on.</p></div><div class="spec-grid"><figure class="spec spec-phone"><figcaption class="spec-cap">Phone, 390: scheduled</figcaption><div class="spec-body"><article class="card task-panel"><header class="task-head"><h3 class="panel-title">Your task is scheduled</h3><p class="muted">The business has accepted the work and the task is ready for service.</p></header><dl class="task-facts"><div><dt>Business</dt><dd>Demo Assembly Co. <a class="inline-link" href="#">Message</a></dd></div><div><dt>Scheduled service</dt><dd>Saturday, December 5, morning</dd></div></dl><ol class="tracker" aria-label="Task progress"><li class="step" data-state="current" aria-current="step"><span class="step-line"></span><span class="step-label">Scheduled</span></li><li class="step" data-state="todo"><span class="step-line"></span><span class="step-label">In progress</span></li><li class="step" data-state="todo"><span class="step-line"></span><span class="step-label">Proof ready</span></li><li class="step" data-state="todo"><span class="step-line"></span><span class="step-label">Complete</span></li></ol><div class="stage"><h4>Waiting for work to begin</h4><p>There is nothing you need to confirm right now. Use the appointment controls if the schedule needs to change.</p><p class="dim">The status updates here when the business starts the task.</p></div><div class="task-actions"><a class="link" href="#">Request a new date</a></div></article></div></figure><figure class="spec spec-desk"><figcaption class="spec-cap">Desktop card, 640: scheduled</figcaption><div class="spec-body"><article class="card task-panel"><header class="task-head"><h3 class="panel-title">Your task is scheduled</h3><p class="muted">The business has accepted the work and the task is ready for service.</p></header><dl class="task-facts"><div><dt>Business</dt><dd>Demo Assembly Co. <a class="inline-link" href="#">Message</a></dd></div><div><dt>Scheduled service</dt><dd>Saturday, December 5, morning</dd></div></dl><ol class="tracker" aria-label="Task progress"><li class="step" data-state="current" aria-current="step"><span class="step-line"></span><span class="step-label">Scheduled</span></li><li class="step" data-state="todo"><span class="step-line"></span><span class="step-label">In progress</span></li><li class="step" data-state="todo"><span class="step-line"></span><span class="step-label">Proof ready</span></li><li class="step" data-state="todo"><span class="step-line"></span><span class="step-label">Complete</span></li></ol><div class="stage"><h4>Waiting for work to begin</h4><p>There is nothing you need to confirm right now. Use the appointment controls if the schedule needs to change.</p><p class="dim">The status updates here when the business starts the task.</p></div><div class="task-actions"><a class="link" href="#">Request a new date</a></div></article></div></figure><figure class="spec spec-phone"><figcaption class="spec-cap">Phone, 390: in progress</figcaption><div class="spec-body"><article class="card task-panel"><header class="task-head"><h3 class="panel-title">Work in progress</h3><p class="muted">The business is completing the agreed scope.</p></header><dl class="task-facts"><div><dt>Business</dt><dd>Demo Assembly Co. <a class="inline-link" href="#">Message</a></dd></div><div><dt>Scheduled service</dt><dd>Saturday, December 5, morning</dd></div></dl><ol class="tracker" aria-label="Task progress"><li class="step" data-state="done"><span class="step-line"></span><span class="step-label">Scheduled</span></li><li class="step" data-state="current" aria-current="step"><span class="step-line"></span><span class="step-label">In progress</span></li><li class="step" data-state="todo"><span class="step-line"></span><span class="step-label">Proof ready</span></li><li class="step" data-state="todo"><span class="step-line"></span><span class="step-label">Complete</span></li></ol><div class="stage"><h4>Work is underway</h4><p>No action is required from you right now. When the work is finished, the business will submit completion proof for you to review.</p></div></article></div></figure><figure class="spec spec-desk"><figcaption class="spec-cap">Desktop card, 640: in progress</figcaption><div class="spec-body"><article class="card task-panel"><header class="task-head"><h3 class="panel-title">Work in progress</h3><p class="muted">The business is completing the agreed scope.</p></header><dl class="task-facts"><div><dt>Business</dt><dd>Demo Assembly Co. <a class="inline-link" href="#">Message</a></dd></div><div><dt>Scheduled service</dt><dd>Saturday, December 5, morning</dd></div></dl><ol class="tracker" aria-label="Task progress"><li class="step" data-state="done"><span class="step-line"></span><span class="step-label">Scheduled</span></li><li class="step" data-state="current" aria-current="step"><span class="step-line"></span><span class="step-label">In progress</span></li><li class="step" data-state="todo"><span class="step-line"></span><span class="step-label">Proof ready</span></li><li class="step" data-state="todo"><span class="step-line"></span><span class="step-label">Complete</span></li></ol><div class="stage"><h4>Work is underway</h4><p>No action is required from you right now. When the work is finished, the business will submit completion proof for you to review.</p></div></article></div></figure></div><div class="crop-row"><figure class="spec spec-crop"><figcaption class="spec-cap">Landing crop, step 3 frame, 420 wide</figcaption><div class="step-frame"><div class="step-copy"><p class="step-n">3</p><h3>Follow it to done</h3><p>See the appointment, progress and proof photos, then confirm the work is complete.</p></div><div class="step-ui" inert><article class="card task-panel is-crop"><header class="task-head"><h3 class="panel-title">Your task is scheduled</h3><p class="muted">The business has accepted the work and the task is ready for service.</p></header><dl class="task-facts"><div><dt>Business</dt><dd>Demo Assembly Co.</dd></div><div><dt>Scheduled service</dt><dd>Saturday, December 5, morning</dd></div></dl><ol class="tracker" aria-label="Task progress"><li class="step" data-state="current" aria-current="step"><span class="step-line"></span><span class="step-label">Scheduled</span></li><li class="step" data-state="todo"><span class="step-line"></span><span class="step-label">In progress</span></li><li class="step" data-state="todo"><span class="step-line"></span><span class="step-label">Proof ready</span></li><li class="step" data-state="todo"><span class="step-line"></span><span class="step-label">Complete</span></li></ol></article></div></div></figure><div class="changes"><h3>Wording changes</h3><ul><li><span class="was">CURRENT WORKFLOW, CURRENT STATE, WHAT HAPPENS NEXT eyebrows; SCHEDULED pill; “Current state” under the step</span><span class="now">Removed. The tracker is the one status signal; the title says it in words</span></li><li><span class="was">Friday, November 27, 2026 · morning</span><span class="now">Saturday, December 5, morning</span></li><li><span class="was">The business will start the task when work begins. The status will update here automatically.</span><span class="now">The status updates here when the business starts the task.</span></li><li><span class="was">Work is underway: … Keep this page available for updates from the business.</span><span class="now">Dropped that sentence; kept the product’s next-step line instead (“When the work is finished, the business will submit completion proof for you to review.”)</span></li><li><span class="was">Message, with an arrow glyph after it</span><span class="now">Message, next to the business name</span></li><li><span class="was">Appointment controls in the side panel</span><span class="now">Request a new date, as a text link under the panel (the control’s own label)</span></li></ul></div></div></section><section class="state" id="proof" aria-labelledby="proof-h"><div class="state-head"><h2 id="proof-h">4. Proof ready, then completed</h2><p>Proof to review with the completion code, then the completed panel (<code>TaskDetail.tsx</code>, <code>TaskProofReview.tsx</code>).</p></div><div class="spec-grid"><figure class="spec spec-phone"><figcaption class="spec-cap">Phone, 390: proof ready</figcaption><div class="spec-body"><article class="card task-panel"><header class="task-head"><h3 class="panel-title">Proof ready for review</h3><p class="muted">The business says the work is finished and has submitted evidence for your review.</p></header><dl class="task-facts"><div><dt>Business</dt><dd>Demo Assembly Co. <a class="inline-link" href="#">Message</a></dd></div><div><dt>Scheduled service</dt><dd>Saturday, December 5, morning</dd></div></dl><ol class="tracker" aria-label="Task progress"><li class="step" data-state="done"><span class="step-line"></span><span class="step-label">Scheduled</span></li><li class="step" data-state="done"><span class="step-line"></span><span class="step-label">In progress</span></li><li class="step" data-state="current" aria-current="step"><span class="step-line"></span><span class="step-label">Proof ready</span></li><li class="step" data-state="todo"><span class="step-line"></span><span class="step-label">Complete</span></li></ol><figure class="proof"><img src="proof-bookshelf.webp" width="1200" height="900" alt="Demo photo: the assembled bookshelf standing against the living-room wall"/><figcaption>Demo Assembly Co. completed the agreed work.</figcaption></figure><div class="stage"><h4>Satisfied with the work?</h4><div class="code-box"><p class="label">Completion code</p><p class="code">246 810</p><p>Share this code with the business only after you are satisfied that the agreed work has been completed.</p><p class="dim small">This code expires after 30 minutes.</p></div></div><div class="task-actions"><button class="btn btn-secondary" type="button">Report a problem with the work</button><button class="btn-text" type="button">Refresh proof</button></div></article></div></figure><figure class="spec spec-desk"><figcaption class="spec-cap">Desktop card, 640: proof ready</figcaption><div class="spec-body"><article class="card task-panel"><header class="task-head"><h3 class="panel-title">Proof ready for review</h3><p class="muted">The business says the work is finished and has submitted evidence for your review.</p></header><dl class="task-facts"><div><dt>Business</dt><dd>Demo Assembly Co. <a class="inline-link" href="#">Message</a></dd></div><div><dt>Scheduled service</dt><dd>Saturday, December 5, morning</dd></div></dl><ol class="tracker" aria-label="Task progress"><li class="step" data-state="done"><span class="step-line"></span><span class="step-label">Scheduled</span></li><li class="step" data-state="done"><span class="step-line"></span><span class="step-label">In progress</span></li><li class="step" data-state="current" aria-current="step"><span class="step-line"></span><span class="step-label">Proof ready</span></li><li class="step" data-state="todo"><span class="step-line"></span><span class="step-label">Complete</span></li></ol><figure class="proof"><img src="proof-bookshelf.webp" width="1200" height="900" alt="Demo photo: the assembled bookshelf standing against the living-room wall"/><figcaption>Demo Assembly Co. completed the agreed work.</figcaption></figure><div class="stage"><h4>Satisfied with the work?</h4><div class="code-box"><p class="label">Completion code</p><p class="code">246 810</p><p>Share this code with the business only after you are satisfied that the agreed work has been completed.</p><p class="dim small">This code expires after 30 minutes.</p></div></div><div class="task-actions"><button class="btn btn-secondary" type="button">Report a problem with the work</button><button class="btn-text" type="button">Refresh proof</button></div></article></div></figure><figure class="spec spec-phone"><figcaption class="spec-cap">Phone, 390: completed</figcaption><div class="spec-body"><article class="card task-panel"><header class="task-head"><h3 class="panel-title">Task completed</h3><p class="muted">You confirmed that the agreed work was completed.</p></header><dl class="task-facts"><div><dt>Business</dt><dd>Demo Assembly Co. <a class="inline-link" href="#">Message</a></dd></div><div><dt>Scheduled service</dt><dd>Saturday, December 5, morning</dd></div></dl><ol class="tracker" aria-label="Task progress"><li class="step" data-state="done"><span class="step-line"></span><span class="step-label">Scheduled</span></li><li class="step" data-state="done"><span class="step-line"></span><span class="step-label">In progress</span></li><li class="step" data-state="done"><span class="step-line"></span><span class="step-label">Proof ready</span></li><li class="step" data-state="current" aria-current="step"><span class="step-line"></span><span class="step-label">Complete</span></li></ol><div class="stage"><p class="done-date">Completed Sat, Dec 5</p><p class="dim">You can rate the business, or request corrective work if something isn’t right.</p></div><div class="task-actions"><button class="btn btn-secondary" type="button">Rate Demo Assembly Co.</button></div></article></div></figure><figure class="spec spec-desk"><figcaption class="spec-cap">Desktop card, 640: completed</figcaption><div class="spec-body"><article class="card task-panel"><header class="task-head"><h3 class="panel-title">Task completed</h3><p class="muted">You confirmed that the agreed work was completed.</p></header><dl class="task-facts"><div><dt>Business</dt><dd>Demo Assembly Co. <a class="inline-link" href="#">Message</a></dd></div><div><dt>Scheduled service</dt><dd>Saturday, December 5, morning</dd></div></dl><ol class="tracker" aria-label="Task progress"><li class="step" data-state="done"><span class="step-line"></span><span class="step-label">Scheduled</span></li><li class="step" data-state="done"><span class="step-line"></span><span class="step-label">In progress</span></li><li class="step" data-state="done"><span class="step-line"></span><span class="step-label">Proof ready</span></li><li class="step" data-state="current" aria-current="step"><span class="step-line"></span><span class="step-label">Complete</span></li></ol><div class="stage"><p class="done-date">Completed Sat, Dec 5</p><p class="dim">You can rate the business, or request corrective work if something isn’t right.</p></div><div class="task-actions"><button class="btn btn-secondary" type="button">Rate Demo Assembly Co.</button></div></article></div></figure></div><div class="crop-row"><figure class="spec spec-crop"><figcaption class="spec-cap">Landing crop, step 3 frame, 420 wide</figcaption><div class="step-frame"><div class="step-copy"><p class="step-n">3</p><h3>Follow it to done</h3><p>See the appointment, progress and proof photos, then confirm the work is complete.</p></div><div class="step-ui" inert><article class="card task-panel is-crop"><header class="task-head"><h3 class="panel-title">Proof ready for review</h3><p class="muted">The business says the work is finished and has submitted evidence for your review.</p></header><ol class="tracker" aria-label="Task progress"><li class="step" data-state="done"><span class="step-line"></span><span class="step-label">Scheduled</span></li><li class="step" data-state="done"><span class="step-line"></span><span class="step-label">In progress</span></li><li class="step" data-state="current" aria-current="step"><span class="step-line"></span><span class="step-label">Proof ready</span></li><li class="step" data-state="todo"><span class="step-line"></span><span class="step-label">Complete</span></li></ol><figure class="proof"><img src="proof-bookshelf.webp" width="1200" height="900" alt="Demo photo: the assembled bookshelf standing against the living-room wall"/><figcaption>Demo Assembly Co. completed the agreed work.</figcaption></figure></article></div></div></figure><div class="changes"><h3>Wording changes</h3><ul><li><span class="was">ACTION AVAILABLE: Review the completed work / Check the business’s completion proof before confirming the job.</span><span class="now">Removed: it repeated the panel title “Proof ready for review”</span></li><li><span class="was">COMPLETION CONFIRMATION: Your completion code is below. Share it with the business only when the agreed work is complete to confirm completion.</span><span class="now">Removed the lead-in; the code box keeps one instruction</span></li><li><span class="was">Share this code only after you are satisfied that the agreed work has been completed.</span><span class="now">Share this code with the business only after you are satisfied that the agreed work has been completed.</span></li><li><span class="was">Completion code in a monospace face</span><span class="now">Manrope with tabular figures (no mono in customer copy)</span></li><li><span class="was">Task completed (twice), COMPLETE eyebrow, COMPLETED pill</span><span class="now">Task completed once, as the panel title</span></li><li><span class="was">Completed Nov 23, 2026 (before the Nov 27 service date)</span><span class="now">Completed Sat, Dec 5 (the service day)</span></li><li><span class="was">You can review the business or manage any corrective-work request below.</span><span class="now">You can rate the business, or request corrective work if something isn’t right.</span></li></ul></div></div></section>
+</main>
+</body>
+</html>

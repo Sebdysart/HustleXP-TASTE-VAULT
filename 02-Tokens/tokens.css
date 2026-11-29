@@ -1,0 +1,110 @@
+/* HustleXP design tokens — mirrored from Sebdysart/hustleXPsiteFINAL @ 86ab006
+   (tailwind.config.ts + src/index.css :root). The repo stays the source of truth;
+   update this file when the repo changes.
+   [updated 2026-11-24: rechecked against dev @ a0c8dc7. Colour, shape and depth values are unchanged.
+   The motion block below was wrong; see the note there.] */
+:root {
+  /* Night (brand / marketing / intake) */
+  --hx-surface-canvas: #07060b;
+  --hx-cinematic-canvas: #0b0a14;
+  --hx-cinematic-core: #2a1457;
+  --hx-cinematic-glow: rgba(168, 85, 247, 0.14);
+  --hx-night: #29272e;
+  --hx-night-soft: #343139;
+  --hx-night-elevated: #403c46;
+  --hx-night-border: #55505c;
+  --hx-night-ink: #f5f4f2;
+  --hx-night-ink-muted: #d1ccd5;
+  --hx-night-ink-dim: #b5afbd;
+
+  /* Workspace (dashboards / records) */
+  --hx-canvas: #f5f4f2;
+  --hx-surface: #fafaf8;
+  --hx-surface-muted: #eeedea;
+  --hx-ink: #29272e;
+  --hx-ink-muted: #646168;
+  --hx-ink-dim: #716d75;
+  --hx-border: #e1deda;
+  --hx-border-strong: #c9c3d0;
+
+  /* Violet (action) */
+  --hx-xp: #a855f7;
+  --hx-xp-dark: #7c3aed;
+  --hx-xp-text: #6620c7;
+  --hx-violet-deep: #4d168f;
+  --hx-primary-border: #4d1b91;
+  --hx-focus-ring: #7c3aed;
+  --hx-primary-gradient: linear-gradient(125deg, #5920a8 0%, #6625bb 100%);
+  --hx-primary-gradient-hover: linear-gradient(125deg, #6525bb 0%, #722dca 100%);
+  --hx-brand-facet-gradient: linear-gradient(115deg, #4d168f 0%, #7127d0 55%, #9651e6 100%);
+  --hx-grad-hero: radial-gradient(125% 100% at 50% -10%, #2a1457 0%, #0b0a14 54%);
+  --hx-grad-xp: linear-gradient(90deg, #a855f7, #22d3ee);
+
+  /* Accents */
+  --hx-hustle: #ff7a1a;
+  --hx-hustle-text: #b45309;
+  --hx-neon-pink: #ff4d9d;
+  --hx-neon-cyan: #22d3ee;
+  --hx-neon-green: #00e58f;
+
+  /* Semantic */
+  --hx-success: #12b76a; --hx-success-text: #047a4e; --hx-success-tint: #e7f8ef;
+  --hx-danger: #c72d3a;  --hx-danger-text: #b4232e;  --hx-danger-tint: #ffe8ea;
+  --hx-warning: #f79009; --hx-warning-text: #9a4d00; --hx-warning-tint: #fef3e2;
+  --hx-info: #2e90fa;    --hx-info-text: #175cd3;    --hx-info-tint: #eff8ff;
+
+  /* Tiers (gamification) */
+  --hx-tier-rookie: #94a3b8;  --hx-tier-rookie-text: #51607a;
+  --hx-tier-grinder: #2db7f5; --hx-tier-grinder-text: #0c6fa8;
+  --hx-tier-pro: #a855f7;     --hx-tier-pro-text: #6620c7;
+  --hx-tier-elite: #ffa51f;   --hx-tier-elite-text: #95560a;
+  --hx-tier-master: #ff3b6b;  --hx-tier-master-text: #c20e45;
+
+  /* Shape */
+  --hx-radius-control: 6px;
+  --hx-radius-button: 7px;
+  --hx-radius-panel: 10px;
+  --hx-radius-pill: 9999px;
+
+  /* Depth */
+  --hx-shadow-card: 0 1px 2px rgba(41, 39, 46, .03);
+  --hx-shadow-soft: 0 1px 2px rgba(16, 18, 22, .06), 0 6px 20px -12px rgba(16, 18, 22, .16);
+  --hx-shadow-lift: 0 5px 16px -8px rgba(41, 39, 46, .16);
+  --hx-shadow-glass: 0 1px 2px rgba(16, 18, 22, 0.05), 0 10px 30px -18px rgba(16, 18, 22, 0.18);
+
+  /* Type */
+  --hx-font: "Manrope", system-ui, sans-serif;
+  --hx-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Motion
+     [updated 2026-11-24: --hx-ease-out does not exist in the repo (0.16,1,0.3,1 is only inline in the
+     fade-up animation). --hx-flow-ease and --hx-flow-time are not :root tokens; they are scoped to
+     .hx-hero-cta (index.css:10895-10896). The repo has no motion tokens. These are the vault's (Motion.md),
+     for the viewer only, until Martin adds them:] */
+  --hx-motion-fast: 120ms;
+  --hx-motion-base: 200ms;
+  --hx-motion-slow: 320ms;
+  --hx-ease: cubic-bezier(0.2, 0, 0, 1);
+  /* Kept only because the vault viewer (index.html) uses it; not a repo token. */
+  --hx-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Proposed v3 additions [2026-11-24] — NOT in the repo yet. Used by the landing kit
+   (09-Prototypes/kit) and product-states-v3 specimens; see 03-Components/Landing-Kit.md
+   → Proposed token changes and 02-Tokens/Layout-and-Spacing.md → Code reconciliation.
+   Martin adds them to the repo; until then builders copy these values, never invent new ones. */
+:root {
+  --hx-v3-signal: #7c3aed;              /* flat primary fill; never as text (3.5:1) */
+  --hx-v3-signal-hover: #6d28d9;
+  --hx-v3-focus-ring-dark: #b69cff;     /* 2px ring on dark surfaces, >= 6.4:1 */
+  --hx-v3-link-dark: #b69cff;           /* underlined at rest inside body text */
+  --hx-v3-card: #15121b;
+  --hx-v3-border: rgba(255, 255, 255, 0.08);   /* card borders and dividers */
+  --hx-v3-border-strong: rgba(255, 255, 255, 0.16);
+  --hx-v3-disabled-fill: #343139;
+  --hx-v3-disabled-ink: #b5afbd;        /* 5.98:1 on the disabled fill */
+  --hx-v3-danger-text-dark: #f97066;    /* error text on dark; #c72d3a is 3.7:1 */
+  --hx-v3-video-control: rgba(21, 18, 27, 0.88);
+  /* Spacing scale: 4 8 12 16 20 24 32 40 48 64 96 128 */
+  /* Type roles (Manrope): lead 18 · title 16/800 · small 14 · footer links 15 */
+}

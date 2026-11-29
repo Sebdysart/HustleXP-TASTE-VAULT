@@ -1,0 +1,73 @@
+---
+tags: [hustlexp, design, decisions]
+---
+# Keep Register
+
+Locked items. A builder, critic or judge may not change these. Only Sebastian unlocks an item, and the unlock is logged here with its date. See [[Round Protocol]].
+
+## Founder decisions (locked)
+| Item | Decision | Since |
+|---|---|---|
+| Headline | "Your to-do list, handled." | R0 |
+| Theme | One dark system: canvas #07060B, violet from the mark #7B1AFB, lavender #B69CFF for active states | Round D |
+| Type | **Geist** for display (about 560, tight tracking); Manrope for body and UI. Archivo retired: "screams Airtasker" | Round L picks |
+| Hero | A live AI intake demo in the hero, with product UI and a live video | Round 3 / F |
+| AI orb | The animated orb appears inside the demo chat only. It never sits in the chat header | Round G → H |
+| Video | Videos always play **and loop** (never stop on the last frame). No visible pause buttons; a keyboard-focus-only control and reduced-motion stills stay for accessibility | Round H → K review |
+| Hero clip | The founder's gutter-cleaning clip is the default. "Clean my gutters" is the first chip | Round I |
+| Imagery | Generated imagery and video; the founder finds it authentic. The drill blur is intentional | Rounds F, K |
+| Characters | 3D characters kept, purple uniforms included; **re-rendered brighter by the founder from Claude's prompts** | Round F → K review |
+| Footer | Blends into the page: full-bleed night scene fading into the canvas. **Never boxed, framed or separated** | Round F (regressed in I, restored in K.1) |
+| Reviews | Real Nextdoor recommendations, quoted verbatim (old-model wording cut with "…"), no Nextdoor logo or green. **Nextdoor-style post UI unlocked: founder found it gimmicky, not enterprise (K review)** | Rounds H → K review |
+| Reviewers | Confirmed with no connection to the team (Julie F., Dennis W.) | 2026-11-24 |
+| Offer | "No HustleXP platform fee on your first job." | Round F |
+| Fee | 7.5%, may be stated. Always "HustleXP platform fee", never "payout" | Round F |
+| Services | The deck's 12 services plus gutter cleaning | 2026-11-24 |
+| People band heading | "Real jobs, done by local businesses." | Round F |
+| Trust titles | See the price first / Insured businesses / Every quote reviewed | Round F |
+| Primary label | "Describe your task" on every link to /get-help | Round F |
+| Step 2 | "A local business sends its quote. You choose." | Round F |
+
+| Nav | Match the live hustlexp.app nav: very minimal, no dropdown. Its button says "Describe your task" | K review, L picks |
+| Texture | Business-dashboard texture (cap and body, hairline rows, edged wells, tight under-shadow, tonal diagonal surface, flat facets) plus the sign-in page's smoked buttons | L picks |
+| Gradients | **Unlocked** for the dashboard's tonal card shading and the sign-in button finish. Still banned: glows, glass blur, sparkles, decorative gradient fills | L picks |
+| FAQ | Keep as built in round K (may change later) | K review |
+| Asset maker | Founder generates from Claude's prompts | K review |
+| Motion level | Medium (Uber/DoorDash: springy UI, reveals) | K review |
+
+| Sections locked as Keep | Hero, nav, trust, Nextdoor (29 at 32px), How it works, people montage, business — as built in round L fix pass | L review (2026-11-25) |
+| FAQ and footer headings | 52px, matching the rest of the page | L review |
+| Brand color in type | "handled." in the mark's gradient (indigo→violet→lavender facets); product wins ("Quote chosen", "Quote reviewed" check, active step, stage bar) in the mark's colors. Declined: footer sky retune, ramp primary buttons, lavender details, a restraint rule | Round M picks |
+| Button motion | No shine/sweep flicker on buttons | L review |
+
+| Round M score | Founder 8.5/10. Round M changes kept (not locked) | M review (2026-11-25) |
+| Unlocked for round N | Nextdoor section (founder: "no enterprise trust vibe, needs custom HustleXP trust icons"); hero demo card header ("HustleXP  Example" reads gimmicky); services titles/chips (N2 accepted); montage (N3 accepted: second beat of three stills, no captions) | M review |
+| Declined suggestions (M) | N1 darker tiles (waits on renders), N4, N5, N6, N7 | M review |
+
+| Round N score | Founder 8.5/10. Nextdoor variant B picked; demo header B (status line) by default (founder skipped, Claude chose). Trust icons, service titles, stills kept | N review (2026-11-27) |
+| Page length | "Don't bloat the homepage, clean, simple yet modern." How it works section removed; its steps live inside the hero AI demo as one full interactive demo | N review |
+| Unlocked for round O | Hero demo card (to absorb How it works), trust section (O1 icons, phone crop fix), Nextdoor (still least premium), montage still crops only ("approval only if it comes out clean") | N review, 2026-11-27 |
+| Nextdoor link | https://nextdoor.com/page/hustlexp-redmond-wa/ | 2026-11-27 |
+
+| Round O score | Founder 9/10 | O review (2026-11-27) |
+| Hero demo | Locked as Keep: one card, Describe → Quote → Scheduled → Done, stepper. Round P: stepper becomes the status (status line dropped, P1) and motion polish to enterprise grade ("a little buggy, the animation doesn't quite execute seamlessly") | O review |
+| Nextdoor | Final: merged into the trust section as one proof row, linked to the Nextdoor page. B-refined retired | O review |
+| Proof photos | Product /demo photos (TV, faucet, cleaning) and the gutter clip crop approved for the Done stage | O review |
+| Declined (O) | Gutter after-photo (P2), production port for now (P3) | O review |
+
+## Rules (always)
+- No glows, glass blur, sparkles or eyebrows. Gradients only as unlocked above.
+- No invented numbers, ratings or reviews.
+- No real brand logos.
+- Generated people are never presented as real customers or providers.
+- The hygiene gates in [[Round Protocol]] apply to every build.
+
+## Candidates (round K list, superseded by the round L locks above)
+- One-card hero (the chat folds into the quote).
+- Nextdoor section with the large "29".
+- Services with a lead tile.
+- People band: frame plus inset clip.
+- How it works with 64px numerals and lifted UI cards.
+- Business steps copy.
+- The 64px section headings.
+- One section spacing value throughout.

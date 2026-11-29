@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HustleXP header menu, Kit Lab 1</title><style>
+@font-face{font-family:'Manrope';src:url(../../assets/fonts/manrope-variable.ttf) format('truetype');font-weight:200 800;font-display:swap}
+:root{
+  --canvas:#07060B; --night:#29272E; --night-soft:#343139; --night-elevated:#403C46; --night-border:#55505C;
+  --ink:#F5F4F2; --ink-muted:#D1CCD5; --ink-dim:#B5AFBD; --signal:#7C3AED; --signal-hover:#6D28D9; --link:#B69CFF;
+  --ease:cubic-bezier(0.2,0,0,1); --fast:120ms; --base:200ms;
+  /* measured on the Moov replica, 1x */
+  --col-card:281px; --gap-card:40px; --gap-col:8px; --row:56px; --row-gap:4px;
+  --inset-icon:12px; --icon:20px; --inset-text:47px; --pad:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--canvas);color:var(--ink);font-family:'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+/* Study backdrop: today's Home page (production screenshot), so the menu is judged in context */
+#page{min-height:calc(100vh - 73px);background:var(--canvas) url(../../07-Before-After/before/before-home-1440.webp) center -73px/1440px auto no-repeat}
+
+/* Header bar: today's LandingNavbar. While the menu is open it uses its solid (scrolled) state */
+.bar{position:sticky;top:0;z-index:20;background:#0b0a0f;border-bottom:1px solid rgba(255,255,255,0.08)}
+.bar-in{width:min(calc(100% - 2rem),1180px);margin-inline:auto;min-height:72px;padding-inline:28px;display:flex;align-items:center}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;border-radius:6px}
+.brand img{width:44px;height:44px}
+.brand span{font-weight:800;font-size:20px;letter-spacing:-0.055em;color:#f7f5f9}
+.nav{display:flex;gap:4px;margin-left:28px}
+.nav-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding-inline:12px;border-radius:8px;
+  font-size:14px;font-weight:600;color:rgba(245,243,247,0.74);transition:color var(--fast) var(--ease),background-color var(--fast) var(--ease)}
+.nav-link:hover,.nav-link[aria-expanded="true"]{color:#fff}
+.nav-link[aria-expanded="true"]{background:var(--night)}
+.chev{width:14px;height:14px;transition:transform var(--base) var(--ease)}
+[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.right{margin-left:auto;display:flex;align-items:center;gap:20px}
+.btn-outline{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:7px;border:1px solid var(--night-border);
+  font-size:14px;font-weight:700;color:var(--ink);transition:background-color var(--fast) var(--ease)}
+.btn-outline:hover{background:var(--night)}
+.btn-outline:active{background:var(--night-soft);transform:scale(0.99)}
+.btn-primary{display:inline-flex;align-items:center;border-radius:7px;background:var(--signal);color:#fff;font-size:14px;font-weight:700;
+  transition:background-color var(--fast) var(--ease)}
+.btn-primary:hover{background:var(--signal-hover)}
+.btn-primary:active{background:var(--signal-hover);transform:scale(0.99)}
+.toggle{display:none}
+
+/* Scrim under the panel (desktop) */
+.scrim{position:fixed;inset:73px 0 0 0;background:rgba(7,6,11,0.82);z-index:10;opacity:0;visibility:hidden;
+  transition:opacity 120ms var(--ease),visibility 0s 120ms}
+.scrim.is-open{opacity:1;visibility:visible;transition:opacity var(--base) var(--ease)}
+
+/* The menu panel (desktop) */
+.menu{position:absolute;left:50%;top:80px;width:calc(min(100% - 2rem,1180px) - 24px);
+  background:var(--night);border:1px solid var(--night-elevated);border-radius:16px;padding:var(--pad);
+  opacity:0;visibility:hidden;transform:translate(-50%,-4px);
+  transition:opacity 120ms var(--ease),transform 120ms var(--ease),visibility 0s 120ms}
+.menu.is-open{opacity:1;visibility:visible;transform:translate(-50%,0);
+  transition:opacity var(--base) var(--ease),transform var(--base) var(--ease)}
+.menu-grid{display:grid;grid-template-columns:var(--col-card) 1fr;column-gap:var(--gap-card)}
+.label{font-size:13px;line-height:16px;font-weight:500;color:var(--ink-dim);display:flex;align-items:center;gap:13px;height:19px}
+.services .label{margin-top:6px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;column-gap:var(--gap-col);row-gap:var(--row-gap);margin-top:4px}
+.card{position:relative;display:flex;flex-direction:column;min-height:205px;padding:16px 15px 17px;border-radius:12px;background:var(--night-soft);border:1px solid var(--night-elevated);
+  transition:background-color var(--fast) var(--ease),transform var(--fast) var(--ease)}
+.card .chip{flex:1;display:flex;align-items:center;justify-content:center}
+.card .chip span{display:grid;place-items:center;width:96px;height:96px;border-radius:22px;background:var(--night-elevated);border:1px solid var(--night-border)}
+.card img{width:56px;height:56px}
+.card:hover{background:var(--night-elevated)}
+.card:active{background:var(--night-elevated);transform:scale(0.99)}
+.item{display:flex;align-items:center;min-height:var(--row);border-radius:8px;padding:6px 8px 6px var(--inset-icon);
+  transition:background-color var(--fast) var(--ease)}
+.ic{width:var(--icon);height:var(--icon);flex:none;color:var(--ink-dim);transition:color var(--fast) var(--ease)}
+.tx{display:flex;flex-direction:column;margin-left:calc(var(--inset-text) - var(--inset-icon) - var(--icon))}
+.card .tx{margin-left:0}
+.t{font-size:15px;line-height:20px;font-weight:600;letter-spacing:-0.01em;color:var(--ink)}
+.d{font-size:13px;line-height:18px;font-weight:500;color:var(--ink-dim)}
+.item:hover{background:var(--night-soft)}
+.item:hover .ic{color:var(--ink-muted)}
+.item:active{background:var(--night-elevated)}
+.biz{grid-column:1 / -1;margin-top:4px}
+.biz .label{margin-top:18px}
+.biz .label::after{content:"";flex:1;height:1px;background:var(--night-elevated)}
+.biz ul{display:grid;grid-template-columns:var(--col-card) calc(var(--gap-card) - 2*var(--gap-col)) repeat(3,1fr);column-gap:var(--gap-col);margin-top:4px}
+.biz li:nth-child(1){grid-column:1}
+.biz li:nth-child(2){grid-column:3}
+.biz li:nth-child(3){grid-column:4}
+.biz li:nth-child(4){grid-column:5}
+.footer,.mobile-only{display:none}
+/* Small desktop: a narrower card column keeps three readable text columns */
+@media (min-width:1024px) and (max-width:1279px){
+  :root{--col-card:184px;--gap-card:24px}
+}
+
+/* Mobile and tablet: the same menu as a full-screen sheet with a stacked list */
+@media (max-width:1023px){
+  .right{display:none}
+  .nav{display:block;margin:0}
+  .nav > li:not(:first-child),.nav .nav-link{display:none}
+  .bar-in{width:100%;padding-inline:20px}
+  .toggle{display:inline-flex;order:3;margin-left:auto;width:44px;height:44px;align-items:center;justify-content:center;
+    border:1px solid var(--night-elevated);border-radius:8px;color:var(--ink)}
+  .toggle svg{width:20px;height:20px}
+  .toggle .i-close{display:none}
+  .toggle[aria-expanded="true"] .i-close{display:block}
+  .toggle[aria-expanded="true"] .i-open{display:none}
+  .scrim{display:none}
+  .menu{position:fixed;inset:73px 0 0 0;width:auto;transform:none;border:0;border-radius:0;overflow-y:auto;
+    padding:16px 20px 0;background:var(--night);display:flex;flex-direction:column}
+  .menu.is-open{transform:none}
+  .menu-grid{display:block}
+  .menu-grid .card{display:none}
+  .services .label{margin-top:8px}
+  .company .label::after{content:"";flex:1;height:1px;background:var(--night-elevated)}
+  .grid3{grid-template-columns:1fr;row-gap:0;margin-top:8px}
+  .item{min-height:60px;padding-block:9px}
+  .biz{margin-top:24px}
+  .biz .label{margin-top:0}
+  .biz ul{grid-template-columns:1fr;margin-top:8px}
+  .biz li:nth-child(n){grid-column:auto}
+  .biz li:nth-child(4){display:none} /* Sign in lives in the sheet footer */
+  .mobile-only{display:block}
+  .company{margin-top:24px;margin-bottom:24px}
+  .company ul{margin-top:8px}
+  .item.plain{min-height:48px;padding-left:12px}
+  .item.plain .tx{margin-left:0}
+  .footer{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:sticky;bottom:0;margin:auto -20px 0;padding:12px 20px 20px;
+    background:var(--night);border-top:1px solid var(--night-elevated)}
+  .footer a{min-height:48px;justify-content:center;width:100%}
+  body.sheet-open{overflow:hidden}
+}
+@media (min-width:640px) and (max-width:1023px){
+  .grid3,.biz ul,.company ul{grid-template-columns:1fr 1fr;column-gap:var(--gap-col)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="/" aria-label="HustleXP home"><img src="../../assets/hustlexp-mark-240.png" alt=""><span>HustleXP</span></a>
+    <button class="toggle" type="button" aria-expanded="true" aria-controls="hx-menu" aria-label="Menu"><svg class="i-open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /> </svg><svg class="i-close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button>
+    <nav aria-label="Primary navigation">
+      <ul class="nav">
+        <li><button class="nav-link" type="button" aria-expanded="true" aria-controls="hx-menu">Get help <svg class="chev" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></button><div class="menu" id="hx-menu">
+  <div class="menu-grid">
+    <a class="card" href="/get-help"><span class="chip"><span><img src="../../assets/hustlexp-mark-240.png" alt=""></span></span><span class="tx"><span class="t">Describe your task</span><span class="d">Review a local quote before you pay</span></span></a>
+    <section class="services" aria-labelledby="hx-services"><h2 class="label" id="hx-services">Services</h2><ul class="grid3"><li><a class="item" href="/get-help/build"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20" /> <path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13" /> </svg><span class="tx"><span class="t">Yard work</span><span class="d">Lawn care, cleanup, landscaping</span></span></a></li><li><a class="item" href="/get-help/build"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <path d="m16 22-1-4" /> <path d="M19 14a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2h-3a1 1 0 0 1-1-1V4a2 2 0 0 0-4 0v5a1 1 0 0 1-1 1H6a2 2 0 0 0-2 2v1a1 1 0 0 0 1 1" /> <path d="M19 14H5l-1.973 6.767A1 1 0 0 0 4 22h16a1 1 0 0 0 .973-1.233z" /> <path d="m8 22 1-4" /> </svg><span class="tx"><span class="t">Cleaning</span><span class="d">Homes, offices, pressure washing</span></span></a></li><li><a class="item" href="/get-help/build"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <polyline points="3.29 7 12 12 20.71 7" /> <path d="m7.5 4.27 9 5.15" /> </svg><span class="tx"><span class="t">Moving help</span><span class="d">Loading and unloading</span></span></a></li><li><a class="item" href="/get-help/build"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <path d="m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9" /> <path d="m18 15 4-4" /> <path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5" /> </svg><span class="tx"><span class="t">Handyman &amp; Assembly</span><span class="d">Assembly, mounting, repairs</span></span></a></li><li><a class="item" href="/get-help/build"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M12 9v6" /> <path d="M16 15v6" /> <path d="M16 3v6" /> <path d="M3 15h18" /> <path d="M3 9h18" /> <path d="M8 15v6" /> <path d="M8 3v6" /> </svg><span class="tx"><span class="t">Renovation &amp; Construction</span><span class="d">Remodels, builds and repairs</span></span></a></li><li><a class="item" href="/get-help/build"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /> <circle cx="7" cy="17" r="2" /> <path d="M9 17h6" /> <circle cx="17" cy="17" r="2" /> </svg><span class="tx"><span class="t">Auto help</span><span class="d">Mobile detailing, oil changes</span></span></a></li><li><a class="item" href="/get-help/build"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <rect width="16" height="6" x="2" y="2" rx="2" /> <path d="M10 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" /> <rect width="4" height="6" x="8" y="16" rx="1" /> </svg><span class="tx"><span class="t">Painting</span><span class="d">Rooms, ceilings, fences, decks</span></span></a></li><li><a class="item" href="/get-help/build"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z" /> </svg><span class="tx"><span class="t">Plumbing</span><span class="d">Sinks, drains, pipes, toilets</span></span></a></li><li><a class="item" href="/get-help/build"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 22v-5" /> <path d="M15 8V2" /> <path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z" /> <path d="M9 8V2" /> </svg><span class="tx"><span class="t">Electrical</span><span class="d">Wiring, outlets, ceiling fans</span></span></a></li></ul></section>
+    <section class="biz" aria-labelledby="hx-biz"><h2 class="label" id="hx-biz">For businesses</h2><ul><li><a class="item" href="/business/signup"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" /> <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" /> <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" /> </svg><span class="tx"><span class="t">Join as a business</span><span class="d">Create an account</span></span></a></li><li><a class="item" href="/provider-os"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 2v2" /> <path d="M7 21v-2a2 2 0 012-2h6a2 2 0 012 2v2" /> <path d="M8 2v2" /> <circle cx="12" cy="10" r="3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> </svg><span class="tx"><span class="t">Provider OS</span><span class="d">Clients, locations and notes</span></span></a></li><li><a class="item" href="/business/dashboard"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" /> </svg><span class="tx"><span class="t">Business dashboard</span><span class="d">Quotes, jobs and payments</span></span></a></li><li><a class="item" href="/sign-in"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <path d="m10 17 5-5-5-5" /> <path d="M15 12H3" /> <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /> </svg><span class="tx"><span class="t">Sign in</span><span class="d">To your business account</span></span></a></li></ul></section>
+  </div>
+  <section class="company mobile-only" aria-labelledby="hx-co"><h2 class="label" id="hx-co">Company</h2><ul>
+    <li><a class="item plain" href="/about"><span class="tx"><span class="t">About</span></span></a></li>
+    <li><a class="item plain" href="/blog"><span class="tx"><span class="t">Blog</span></span></a></li></ul></section>
+  <div class="footer"><a class="btn-outline" href="/sign-in">Sign in</a><a class="btn-primary" href="/get-help">Post a task</a></div>
+</div></li>
+        <li><a class="nav-link" href="/business/signup">For businesses</a></li>
+        <li><a class="nav-link" href="/about">About</a></li>
+        <li><a class="nav-link" href="/blog">Blog</a></li>
+      </ul>
+    </nav>
+    <div class="right"><a class="nav-link" href="/sign-in">Sign in</a><a class="btn-outline" href="/get-help">Post a task</a></div>
+  </div>
+</header>
+<div class="scrim" aria-hidden="true"></div>
+<main id="page" aria-label="Page content"></main>
+<script>
+const mq=window.matchMedia('(max-width:1023px)');const page=document.getElementById('page');
+const pairs=[...document.querySelectorAll('[aria-controls="hx-menu"]')];const menu=document.getElementById('hx-menu');const scrim=document.querySelector('.scrim');
+let open=false;
+function setOpen(v,returnFocusTo,focusFirst){open=v;pairs.forEach(b=>b.setAttribute('aria-expanded',String(v)));
+  menu.classList.toggle('is-open',v);scrim.classList.toggle('is-open',v);
+  const sheet=v&&mq.matches;page.inert=sheet;document.body.classList.toggle('sheet-open',sheet);
+  if(v&&focusFirst)[...menu.querySelectorAll('a')].find(x=>x.offsetParent!==null).focus();
+  if(!v&&returnFocusTo)returnFocusTo.focus();}
+setOpen(!new URLSearchParams(location.search).has('closed'));
+pairs.forEach(b=>b.addEventListener('click',e=>setOpen(!open,null,e.detail===0&&mq.matches)));
+menu.parentElement.addEventListener('focusout',e=>{if(!mq.matches&&open&&e.relatedTarget&&!menu.parentElement.contains(e.relatedTarget))setOpen(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open){setOpen(false,pairs.find(b=>b.offsetParent!==null));}});
+document.addEventListener('click',e=>{if(open&&!menu.contains(e.target)&&!pairs.some(b=>b.contains(e.target)))setOpen(false);});
+document.querySelectorAll('#hx-menu a').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+</script>
+</body></html>

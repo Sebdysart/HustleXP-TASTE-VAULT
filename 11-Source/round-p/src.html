@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" class="round-m round-n round-o round-p">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HustleXP: your to-do list, handled</title>
+<meta name="description" content="Describe what needs doing. Review a local business’s quote before choosing and paying. Serving the Eastside: Redmond, Bellevue, Kirkland, Sammamish and Issaquah.">
+<link rel="preload" href="../../../assets/fonts/manrope-variable.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="video/hero-gutters.webp" as="image" fetchpriority="high">
+<script>document.documentElement.classList.add('js')</script>
+<!--compare--><script>/* round P preview (brief P): ?compare=before opens on round O exactly (the round-p class off: the
+   demo card with its status line and round O's motion, Nextdoor Merged); ?poster leaves the switch out */
+(function () { var q = location.search, h = document.documentElement;
+  if (/[?&]compare=before\b/.test(q)) h.classList.remove('round-p');
+  if (/[?&]poster\b/.test(q)) h.classList.add('cmp-off'); })();</script><!--/compare-->
+<style>
+/*CSS*/
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="hx-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <!-- Round O: lifted out of the Nextdoor section to the top of the page (the trust section uses the set now, and the
+       Merged variant hides the Nextdoor section; a mask inside display:none stops drawing). Round O adds the 20 px
+       reviewed and insured drawings for the trust chips.
+       HustleXP trust icons (round N2, icons/gen2.py): one drawing per size, 2 px line on whole pixels, the mark's
+       lavender line and one violet face cut on the bolt's 62-degree slant. Drawn for this page; no icon library. -->
+  <symbol id="hx-i-neighbors-32" viewBox="0 0 32 32"><path style="fill:var(--ic-plane,#7d22f7)" d="M21.04 9.04 27 15 27 24 13.08 24Z"/><path style="fill:none;stroke:var(--ic-line,#e6b6fb);stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:2;stroke-linecap:round" d="M16 4 27 15 27 24 11 24 5 30 5 15Z"/></symbol>
+  <symbol id="hx-i-price-24" viewBox="0 0 24 24"><defs><mask id="hx-i-price-24-k" maskUnits="userSpaceOnUse" x="-4" y="-4" width="64" height="64"><rect x="-4" y="-4" width="64" height="64" fill="#fff"/><path d="M6.25 9a2.75 2.75 0 1 0 5.5 0a2.75 2.75 0 1 0 -5.5 0Z" fill="#000"/></mask></defs><path style="fill:var(--ic-plane,#7d22f7)" mask="url(#hx-i-price-24-k)" d="M15.78 7.78 20 12 12 20 10.22 18.22Z"/><path style="fill:none;stroke:var(--ic-line,#e6b6fb);stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:2;stroke-linecap:round" d="M4 4 12 4 20 12 12 20 4 12Z"/><circle style="fill:var(--ic-line,#e6b6fb)" cx="9" cy="9" r="1.75"/></symbol>
+  <symbol id="hx-i-insured-24" viewBox="0 0 24 24"><defs><mask id="hx-i-insured-24-k" maskUnits="userSpaceOnUse" x="-4" y="-4" width="64" height="64"><rect x="-4" y="-4" width="64" height="64" fill="#fff"/><path d="M14.2 5.6 8.4 12.9 11.5 12.9 9.8 18.4 15.6 11.1 12.5 11.1Z" fill="#000"/></mask><clipPath id="hx-i-insured-24-c"><path d="M12 3 L19 6 V11.5 C19 16 16.2 19.4 12 21 C7.8 19.4 5 16 5 11.5 V6 Z"/></clipPath></defs><path style="fill:var(--ic-plane,#7d22f7)" mask="url(#hx-i-insured-24-k)" clip-path="url(#hx-i-insured-24-c)" d="M0 0H24V24H0Z"/><path style="fill:none;stroke:var(--ic-line,#e6b6fb);stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:2;stroke-linecap:round" d="M12 3 L19 6 V11.5 C19 16 16.2 19.4 12 21 C7.8 19.4 5 16 5 11.5 V6 Z"/></symbol>
+  <symbol id="hx-i-reviewed-24" viewBox="0 0 24 24"><defs><mask id="hx-i-reviewed-24-k" maskUnits="userSpaceOnUse" x="-4" y="-4" width="64" height="64"><rect x="-4" y="-4" width="64" height="64" fill="#fff"/><path d="M8 12 11 15 16 10" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path style="fill:var(--ic-plane,#7d22f7)" mask="url(#hx-i-reviewed-24-k)" d="M15.08 4.32 19 6 19 12 12 21 8.56 16.58Z"/><path style="fill:none;stroke:var(--ic-line,#e6b6fb);stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:2;stroke-linecap:round" d="M12 3 19 6 19 12 12 21 5 12 5 6Z"/><path style="fill:none;stroke:var(--ic-line,#e6b6fb);stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:2;stroke-linecap:round" d="M8 12 11 15 16 10"/></symbol>
+  <symbol id="hx-i-rec-20" viewBox="0 0 20 20"><defs><mask id="hx-i-rec-20-k" maskUnits="userSpaceOnUse" x="-4" y="-4" width="64" height="64"><rect x="-4" y="-4" width="64" height="64" fill="#fff"/><path d="M6 7H12M6 10H9" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path style="fill:var(--ic-plane,#7d22f7)" mask="url(#hx-i-rec-20-k)" d="M15.78 3 18 3 18 14 9.93 14Z"/><path style="fill:none;stroke:var(--ic-line,#e6b6fb);stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:2;stroke-linecap:round" d="M2 3 18 3 18 14 9 14 5 18 5 14 2 14Z"/><path style="fill:none;stroke:var(--ic-line,#e6b6fb);stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:2;stroke-linecap:round" d="M6 7H12M6 10H9"/></symbol>
+  <symbol id="hx-i-reviewed-20" viewBox="0 0 20 20"><defs><mask id="hx-i-reviewed-20-k" maskUnits="userSpaceOnUse" x="-4" y="-4" width="64" height="64"><rect x="-4" y="-4" width="64" height="64" fill="#fff"/><path d="M7 10 9 12 13 8" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path style="fill:var(--ic-plane,#7d22f7)" mask="url(#hx-i-reviewed-20-k)" d="M12.7 3.35 16 5 16 10 10 18 7.02 14.03Z"/><path style="fill:none;stroke:var(--ic-line,#e6b6fb);stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:2;stroke-linecap:round" d="M10 2 16 5 16 10 10 18 4 10 4 5Z"/><path style="fill:none;stroke:var(--ic-line,#e6b6fb);stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:2;stroke-linecap:round" d="M7 10 9 12 13 8"/></symbol>
+  <symbol id="hx-i-insured-20" viewBox="0 0 20 20"><defs><mask id="hx-i-insured-20-k" maskUnits="userSpaceOnUse" x="-4" y="-4" width="64" height="64"><rect x="-4" y="-4" width="64" height="64" fill="#fff"/><path d="M11.83 4.67 7 10.75 9.58 10.75 8.17 15.33 13 9.25 10.42 9.25Z" fill="#000"/></mask><clipPath id="hx-i-insured-20-c"><path d="M10 2 L16 5 V9.5 C16 13.3 13.5 16.3 10 18 C6.5 16.3 4 13.3 4 9.5 V5 Z"/></clipPath></defs><path style="fill:var(--ic-plane,#7d22f7)" mask="url(#hx-i-insured-20-k)" clip-path="url(#hx-i-insured-20-c)" d="M0 0H20V20H0Z"/><path style="fill:none;stroke:var(--ic-line,#e6b6fb);stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:2;stroke-linecap:round" d="M10 2 L16 5 V9.5 C16 13.3 13.5 16.3 10 18 C6.5 16.3 4 13.3 4 9.5 V5 Z"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<!-- Round L (founder: "match the live hustlexp.app nav", research-l/live.md §1): the live links and routes, "Sign in" as
+     a text link, one button reading "Describe your task". No Services dropdown. -->
+<header class="nav" data-nav data-menu>
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="HustleXP home"><img class="brand-img" src="mark.png" alt="" width="44" height="44"><span>HustleXP</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="nav-link" href="/get-help">Get help</a>
+      <a class="nav-link" href="/business/signup">For businesses</a>
+      <a class="nav-link" href="/demo">Demo</a>
+      <a class="nav-link" href="/about">About</a>
+      <a class="nav-link" href="/blog">Blog</a>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-link nav-signin" href="/sign-in">Sign in</a>
+      <a class="nav-cta" href="/get-help" data-nav-cta><span>Describe your task</span></a>
+    </div>
+    <button class="m-menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="m-nav" aria-label="Open menu"><svg class="mb-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><svg class="mb-x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  </div>
+  <nav class="m-nav" id="m-nav" aria-label="Mobile navigation" data-menu-panel hidden>
+    <div class="wrap m-nav-in">
+      <a class="m-link" href="/get-help">Get help</a>
+      <a class="m-link" href="/business/signup">For businesses</a>
+      <a class="m-link" href="/demo">Demo</a>
+      <a class="m-link" href="/about">About</a>
+      <a class="m-link" href="/blog">Blog</a>
+      <a class="m-link" href="/sign-in">Sign in</a>
+      <a class="m-nav-cta" href="/get-help">Describe your task</a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+
+<section class="wrap hero" aria-labelledby="hero-h">
+  <div class="copy">
+    <h1 id="hero-h">Your to-&#8288;do list,<br> <span class="hd">handled.</span></h1><!-- avoid-ai-design-ignore: SD5, C6 (founder pick, round M: "handled." in the mark's facets) -->
+    <p class="lead">Describe what needs doing. Review a local business’s quote before choosing and paying.</p>
+    <form class="ask" action="/get-help" method="get" data-ask>
+      <label class="sr-only" for="hx-ask">What needs doing? Use your own words</label>
+      <div class="ask-pill">
+        <input id="hx-ask" name="description" type="text" maxlength="2000" autocomplete="off" placeholder="What needs doing?" data-ask-input role="combobox" aria-controls="ask-ex" aria-expanded="false" aria-autocomplete="none">
+        <button class="btn-primary" type="submit">Describe your task</button>
+      </div>
+      <ul class="ask-ex surface needs-js" id="ask-ex" role="listbox" aria-label="Example requests" data-ask-ex hidden>
+        <li role="option" id="ask-ex-0" aria-selected="false">Assemble my IKEA dresser this Saturday afternoon</li>
+        <li role="option" id="ask-ex-1" aria-selected="false">Trim the bushes and clean up my backyard this weekend</li>
+        <li role="option" id="ask-ex-2" aria-selected="false">Move my couch upstairs tomorrow afternoon</li>
+      </ul>
+    </form>
+    <div class="examples needs-js">
+      <p class="sr-only" id="ex-label">Or try an example</p>
+      <div class="choices" role="group" aria-labelledby="ex-label" data-chips>
+        <button class="btn-sec" type="button" data-key="gutters" aria-pressed="true">Clean my gutters</button>
+        <button class="btn-sec" type="button" data-key="tv" aria-pressed="false">Mount a TV</button>
+        <button class="btn-sec" type="button" data-key="faucet" aria-pressed="false">Fix a faucet</button>
+        <button class="btn-sec" type="button" data-key="cleaning" aria-pressed="false">Clean before guests</button>
+              </div>
+      <!-- Round O (judge N via the coordinator: on phones the chip row scrolled "Try the demo" to x=570, off screen): the
+           link leaves the scrolling row and takes its own line under the chips at every width (where it already sat on
+           a desktop), so it is always in view. It starts the demo from Describe, the stepper's first step. -->
+      <button class="text-link demo-link demo-line" type="button" data-demo>Try the demo</button>
+    </div>
+    <div class="fine">
+      <p class="offer"><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>No HustleXP platform fee on your first job.</span></p>
+      <p class="area"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s5-4.6 5-8.3A5 5 0 0 0 3 6.2c0 3.7 5 8.3 5 8.3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="6.3" r="1.7" fill="currentColor"/></svg><span>Serving the Eastside: Redmond, Bellevue, Kirkland, Sammamish and Issaquah.</span></p>
+    </div>
+  </div>
+
+  <!-- Round J: one composed object. The clip (560 x 640) in a thin violet frame, and ONE card overlapping its lower-left.
+       Round O (founder: "take out the How it works section ... include that in the AI demo, so it's a full interactive
+       demo"): the card tells the whole job in four stages, Describe, Quote, Scheduled, Done. The chat plays, then it
+       compresses to the request row, the quote slides in under it, "Quote reviewed" lands, then "Quote chosen"; then the
+       appointment is set, the proof photos arrive and "Confirm complete" turns into "Task completed". The stepper in the
+       card's top strip jumps to any stage. The quote is the resting state (no script, reduced motion, ?poster).
+       O2: the stages overlap in the card and swap by one crossfade; the request row and the business row stay put. -->
+  <div class="stage rev-in" id="demo" data-state="quote">
+    <figure class="photo" data-hero-media data-clip="gutters">
+      <video class="vid" data-clip="gutters" data-loop autoplay muted loop playsinline preload="auto" poster="video/hero-gutters.webp" width="720" height="900" aria-label="A man on a ladder scoops leaves out of a house’s gutters into a bucket">
+        <source src="video/hero-gutters.webm" type="video/webm" media="(prefers-reduced-motion: no-preference)"><source src="video/hero-gutters.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)"></video>
+      <button class="vctl needs-js" type="button" data-vctl aria-label="Pause the video"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3" width="3" height="10" rx="1" fill="currentColor"/><rect x="9.5" y="3" width="3" height="10" rx="1" fill="currentColor"/></svg></button>
+    </figure>
+
+    <section class="panel surface facet" aria-label="Example: a request to HustleXP, followed from describing it to done" data-panel>
+      <!-- Round N (founder: "'HustleXP  Example' looks gimmicky AI slop"): no head, a slim status line over the request
+           row that follows the demo. Round O: the status runs Draft, Quoted, Chosen, Scheduled, Done, and the stepper sits
+           beside it in the same strip (two rows on phones): the product's tracker, each step a 44 px button that shows
+           its stage (aria-current="step" on the one showing). Variant A is gone (brief O). -->
+      <div class="panel-head">
+        <!--before--><p class="ph-b"><span class="ph-k">Request</span><span class="ph-v" data-status>Chosen</span></p><!--/before-->
+        <ol class="dsteps needs-js" aria-label="Demo steps" data-steps>
+          <li><button class="dstep" type="button" data-step="chat"><span class="ds-l">Describe</span><span class="ds-on" aria-hidden="true">Describe</span></button></li>
+          <li><button class="dstep" type="button" data-step="quote" aria-current="step"><span class="ds-l">Quote</span><span class="ds-on" aria-hidden="true">Quote</span></button></li>
+          <li><button class="dstep" type="button" data-step="sched"><span class="ds-l">Scheduled</span><span class="ds-on" aria-hidden="true">Scheduled</span></button></li>
+          <li><button class="dstep" type="button" data-step="done"><span class="ds-l">Done</span><span class="ds-on" aria-hidden="true">Done</span></button></li>
+        </ol>
+        <span class="ds-ind needs-js" aria-hidden="true" data-ind></span>
+      </div>
+      <div class="pin" data-pin><div><div class="ready pin-row"><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p class="ui-title" data-pin-title>Clean the gutters on a 2-&#8288;story home</p><p data-pin-line>About 140 ft of gutter, full of leaves.</p></div></div></div>
+      <!-- O2 (critic: "keep the business row fixed"): the business row belongs to no stage. Quote, Scheduled and Done share
+           it, so it stays put while the stage under it changes: its second line is the quote's two tags (Quote,
+           Scheduled), then the proof line (Done). Round N's own row (in the quote) shows on Before only. -->
+      <div class="st-biz" data-biz><div class="q-head"><span class="mono" aria-hidden="true">RG</span><div class="q-id"><p class="q-name">Redmond gutter business</p><div class="sb-sub"><p class="q-tags"><span class="q-tag">Insured</span><span class="q-tag q-rev"><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Quote reviewed</span></p><p class="q-meta sb-done"><span>Sent proof photos</span><span>Sat, Dec 5</span></p></div></div></div></div>
+      <div class="scroll" data-scroll>
+        <ol class="log" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions" data-log>
+          <li data-role="customer"><p class="bubble"><span class="sr-only">You: </span>I need the gutters on my house cleaned out. They’re full of leaves.</p></li>
+          <li data-role="assistant"><p class="say"><span class="sr-only">HustleXP: </span>How many stories is the house, and about how long are the gutters?</p></li>
+          <li data-role="customer"><p class="bubble"><span class="sr-only">You: </span>Two stories, about 140 feet of gutter around the house.</p></li>
+          <li data-role="assistant" class="ready-li"><p class="say"><span class="sr-only">HustleXP: </span>Got it. Here’s your request.</p>
+            <div class="ready"><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p class="ui-title">Clean the gutters on a 2-&#8288;story home</p><p>About 140 ft of gutter, full of leaves.</p></div></li>
+        </ol>
+      </div>
+      <div class="qbody" data-qbody role="group" aria-label="Example quote">
+        <div class="qb-in" data-qb>
+          <div class="q-head"><span class="mono" aria-hidden="true">RG</span><div class="q-id"><p class="q-name">Redmond gutter business</p><p class="q-tags"><span class="q-tag">Insured</span><span class="q-tag q-rev"><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Quote reviewed</span></p></div></div>
+          <p class="q-scope">Clear all 140 ft of gutter and haul the leaves away</p>
+          <div class="q-sum"><div><p class="label q-label">Quote before tax</p><p class="q-amount">$193.50</p></div><!-- avoid-ai-design-ignore: L11 (the demo card's quote total, product UI at its product size; the scanner matches How it works' 56 px rule, which is Before-only and not in production) -->
+          <dl class="rows"><div><dt>Service price</dt><dd>$180.00</dd></div><div><dt>HustleXP platform fee</dt><dd>$13.50</dd></div><div><dt>Timing</dt><dd>Sat, Dec 5, morning</dd></div></dl></div>
+          <div class="q-act"><span class="q-btn is-chosen" aria-hidden="true"><span class="q-lit"></span><span class="q-choose">Choose this quote</span><span class="q-sel"><span class="check"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Quote chosen<span class="q-next">Payment comes next</span></span></span></div>
+        </div>
+      </div>
+      <!-- Round O, stage 3: the appointment (the product's task page: the date as the card's figure, the checklist How it
+           works followed: appointment set, work started, proof photos sent). demo.js writes it for each job. -->
+      <div class="st-sched" data-sched role="group" aria-label="Example appointment">
+        <div class="sc-in" data-sc>
+          <div class="sc-when"><p class="label q-label">Appointment</p><p class="sc-date"><span>Sat, Dec 5</span><span class="sc-part">Morning</span></p></div>
+          <ul class="sc-ev">
+            <li class="ev-set"><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Appointment set</span></li>
+            <li><span class="check is-wait" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Work started</span></li>
+            <li><span class="check is-wait" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Proof photos sent</span></li>
+          </ul>
+          <p class="sc-note">The status updates here when the business starts the task.</p>
+        </div>
+      </div>
+      <!-- Round O, stage 4: the proof (the product's demo proof photo for the job), then "Confirm complete", which lands as
+           "Task completed" in the mark's colors, as "Quote chosen" does. -->
+      <div class="st-done" data-done role="group" aria-label="Example proof photos">
+        <div class="dn-in" data-dn>
+          <figure class="dn-ph"><img data-proof alt="" width="728" height="410" decoding="async"></figure>
+          <div class="q-act"><span class="q-btn is-chosen" aria-hidden="true"><span class="q-rdy"></span><span class="q-lit"></span><span class="q-choose">Confirm complete</span><span class="q-sel"><span class="check"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Task completed</span></span></div>
+        </div>
+      </div>
+      <form class="compose" action="/get-help" method="get" data-form>
+        <label class="sr-only" for="hx-composer" data-composer-label>Describe what you need done</label>
+        <div class="composer">
+          <textarea id="hx-composer" name="description" rows="1" maxlength="2000" placeholder="Add or correct anything" data-composer></textarea>
+          <button class="send" type="submit" data-send aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+        </div>
+        <p class="compose-note">Nothing is booked until you approve it.</p>
+      </form>
+    </section>
+    <div class="stage-note"><p>Businesses and prices are illustrative.</p><button class="ex-ctl needs-js" type="button" data-play data-mode="replay">Replay the demo</button></div>
+  </div>
+</section>
+<p class="sr-only" aria-live="polite" data-announce></p>
+
+<!-- Round O (O1, founder accepted): the HustleXP icons take the trust section, replacing the old check and shield on the
+     photo's two chips (the 20 px drawings) and leading the three promises (24 px); Nextdoor drops its repeated promise
+     row. The judge (via the coordinator): the chips leave the people's heads (bottom left on a desktop), and the phone
+     crop shows both faces. Merged (the preview's default and the production build): the Nextdoor proof joins the panel's
+     foot as one compact row, and the Nextdoor section goes. -->
+<section class="wrap trust" aria-labelledby="trust-h">
+  <div class="trust-in">
+    <figure class="trust-photo frame">
+      <img src="trust-g.webp" alt="A business owner with a clipboard goes over a job with a homeowner in her driveway" width="1800" height="1004" loading="lazy">
+      <div class="proofs" aria-hidden="true">
+        <p class="proof p1"><span class="p-ic"><svg class="hx-ic p-new" width="20" height="20" aria-hidden="true" focusable="false"><use href="#hx-i-reviewed-20"/></svg></span><span><b>Quote reviewed</b><small>By HustleXP, before you see it</small></span></p>
+        <p class="proof p2"><span class="p-ic"><svg class="hx-ic p-new" width="20" height="20" aria-hidden="true" focusable="false"><use href="#hx-i-insured-20"/></svg></span><span><b>Insured business</b><small>Proof of insurance shown</small></span></p>
+      </div>
+    </figure>
+    <div class="trust-copy">
+      <h2 class="sec-h" id="trust-h">Checked before it reaches you.</h2>
+      <ul class="promises">
+        <li><svg class="hx-ic pr-ic" width="24" height="24" aria-hidden="true" focusable="false"><use href="#hx-i-price-24"/></svg><h3 class="title">See the price first</h3><p>Each quote shows the scope, the time and the price, HustleXP platform fee included, before you choose.</p></li>
+        <li><svg class="hx-ic pr-ic" width="24" height="24" aria-hidden="true" focusable="false"><use href="#hx-i-insured-24"/></svg><h3 class="title">Insured businesses</h3><p>Every business on HustleXP shows proof of insurance.</p></li>
+        <li><svg class="hx-ic pr-ic" width="24" height="24" aria-hidden="true" focusable="false"><use href="#hx-i-reviewed-24"/></svg><h3 class="title">Every quote reviewed</h3><p>HustleXP reviews each quote before you see it.</p></li>
+      </ul>
+    </div>
+    <!-- Round O, Nextdoor Merged (brief O item 3, M): no Nextdoor section; its proof is one compact row at the trust panel's
+         foot: the source icon, the one fact the page can count (the link to HustleXP's Nextdoor business page, NEXTDOOR_URL in demo.js) and
+         one verbatim sentence, Julie's, whole (no cut needed), with her name and neighbourhood. -->
+    <div class="tr-nd">
+      <p class="trn-src"><svg class="hx-ic trn-ic" width="20" height="20" aria-hidden="true" focusable="false"><use href="#hx-i-rec-20"/></svg><span class="trn-29" data-nd-link><span class="trn-n">29</span> <span class="trn-l">recommendations on Nextdoor</span></span></p>
+      <figure class="trn-q"><blockquote><p>“The pricing was fair and transparent, and I appreciated how easy the whole process was.”</p></blockquote><figcaption>Julie F., Union Hill</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Round O: whole-pixel keeper (see .o-sub below How it works): the services grid, locked, keeps round N's sub-pixel offset
+     whichever Nextdoor shows -->
+<div class="o-sub o-sub-1" aria-hidden="true"></div>
+
+<section class="wrap sec services" id="services" aria-labelledby="svc-h">
+  <h2 class="sec-h" id="svc-h">What can we help you with?</h2>
+  <ul class="svc-grid">
+    <li><a class="svc" href="/get-help?service=furniture-assembly"><h3 class="title">Furniture assembly</h3><p class="svc-d">Beds, desks, shelves and dressers</p><span class="svc-go"><span class="sr-only">Get a quote</span><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span><img src="../../../assets/characters/05-assembler.webp" alt="" width="320" height="320" loading="lazy"></a></li>
+    <li><a class="svc" href="/get-help?service=house-cleaning"><h3 class="title">House cleaning</h3><p class="svc-d">Regular and deep cleans</p><span class="svc-go"><span class="sr-only">Get a quote</span><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span><img src="../../../assets/characters/03-cleaner.webp" alt="" width="320" height="320" loading="lazy"></a></li>
+    <li><a class="svc" href="/get-help?service=moving-help"><h3 class="title">Moving help</h3><p class="svc-d">Loading, unloading and heavy lifting</p><span class="svc-go"><span class="sr-only">Get a quote</span><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span><img src="../../../assets/characters/01-mover.webp" alt="" width="320" height="320" loading="lazy"></a></li>
+    <li><a class="svc" href="/get-help?service=lawn-care"><h3 class="title">Lawn care</h3><p class="svc-d">Mowing, edging and trimming</p><span class="svc-go"><span class="sr-only">Get a quote</span><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span><img src="../../../assets/characters/04-landscaper.webp" alt="" width="320" height="320" loading="lazy"></a></li>
+    <li><a class="svc" href="/get-help?service=interior-painting"><h3 class="title">Interior painting</h3><p class="svc-d">Walls, ceilings and trim</p><span class="svc-go"><span class="sr-only">Get a quote</span><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span><img src="../../../assets/characters/07-painter.webp" alt="" width="320" height="320" loading="lazy"></a></li>
+    <li><a class="svc" href="/get-help?service=drywall-repair"><h3 class="title">Drywall repair</h3><p class="svc-d">Holes, cracks and patches</p><span class="svc-go"><span class="sr-only">Get a quote</span><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span><img src="../../../assets/characters/08-renovator.webp" alt="" width="320" height="320" loading="lazy"></a></li>
+    <li class="svc-more">
+    <p class="label" id="more-h">More services</p>
+    <ul aria-labelledby="more-h">
+      <li><a class="btn-sec" href="/get-help?service=yard-cleanup">Yard cleanup</a></li>
+      <li><a class="btn-sec" href="/get-help?service=gutter-cleaning">Gutter cleaning</a></li>
+      <li><a class="btn-sec" href="/get-help?service=tv-and-fixture-mounting">TV and fixture mounting</a></li>
+      <li><a class="btn-sec" href="/get-help?service=flooring">Flooring</a></li>
+      <li><a class="btn-sec" href="/get-help?service=finish-carpentry">Finish carpentry</a></li>
+      <li><a class="btn-sec" href="/get-help?service=handyman-jobs">Handyman jobs</a></li>
+      <li><a class="btn-sec" href="/get-help?service=car-detailing">Car detailing</a></li>
+      <li class="svc-any"><a class="btn-sec" href="/get-help">Describe your task</a></li><!-- round N (N2): the eighth chip, the page's one label for /get-help -->
+    </ul>
+    </li>
+  </ul>
+</section>
+
+<!-- Round O (founder: "take out the How it works section, you can just include that in the AI demo"): the section is
+     gone; its three steps live in the hero card's four stages. Round N's section stays only for the preview's Before. -->
+<!-- Round O: whole-pixel keeper. Removing How it works moves every section under it up by its height, which is not a
+     whole number of pixels at every width; this empty box (style.css, --o-sub) adds back the fraction, so the people
+     band, the business slab, the FAQ and the footer keep round N's exact sub-pixel offsets (they are locked). -->
+<div class="o-sub o-sub-2" aria-hidden="true"></div>
+
+<section class="wrap people" aria-labelledby="ppl-h">
+  <h2 class="sec-h" id="ppl-h">Real jobs, done by local businesses.</h2>
+  <!-- Round L: one montage (encode_l.py): eight generated shots, 2 s each, hard cuts, one warm grade, a seamless loop.
+       16:9 above 600, 4:5 below (the script picks the file when it arms the sources as the band nears the view).
+       L2: the poster too is set by the script, once the band is within 1200 px, and only the one for this screen (round
+       L fetched the 16:9 poster on every first screen and both posters on phones); without script, CSS shows it. -->
+  <figure class="ppl-frame" data-reveal>
+    <div class="ppl-well" data-ppl>
+      <video class="vid" data-loop data-lazy autoplay muted loop playsinline preload="none" data-poster="video/ppl-montage-16x9.webp" data-poster-phone="video/ppl-montage-4x5.webp" width="1280" height="720" aria-label="A montage of home jobs: raking leaves, clearing a gutter, carrying a tool bag, mounting a shelf, pressure-washing a driveway, looking over a new fence, painting a wall and carrying cleaning supplies to a front door">
+        <source data-src="video/ppl-montage-16x9.webm" data-src-phone="video/ppl-montage-4x5.webm" type="video/webm"><source data-src="video/ppl-montage-16x9.mp4" data-src-phone="video/ppl-montage-4x5.mp4" type="video/mp4"></video>
+      <button class="vctl needs-js" type="button" data-vctl aria-label="Pause the video"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3" width="3" height="10" rx="1" fill="currentColor"/><rect x="9.5" y="3" width="3" height="10" rx="1" fill="currentColor"/></svg></button>
+    </div>
+  </figure>
+  <!-- Round N (N3, founder accepted): the second beat. Three stills from the montage's own source clips, in close on the
+       hands and tools (stills/make.py: the montage's warm grade, webp). No captions, no controls. N2 (critic): the rake
+       (under its own poster frame, and upscaled) gives way to a 1:1 crop of the fence clip's new boards; the row runs
+       wash, paint, fence. On phones it is a 16:9 swipe row that snaps, with the next still peeking in. -->
+    <!-- Round O (founder unlock, via the coordinator: "the stills cut off heads"): the same three moments, wash, paint, fence,
+       re-cut from the same source frames so no head or face is cut at a frame edge (stills/make_o.py: 1:1 crops, the
+       montage's warm grade, no upscaling). -->
+  <ul class="ppl-beat ppl-beat-o" data-beat>
+    <li><img src="beat-wash-o.webp" srcset="beat-wash-o-432.webp 432w, beat-wash-o.webp 864w" sizes="(max-width: 599px) 78vw, (max-width: 1439px) 31vw, 438px" alt="A pressure washer’s spray lifting moss off a driveway" width="864" height="486" loading="lazy" decoding="async"></li>
+    <li><img src="beat-paint-o.webp" srcset="beat-paint-o-432.webp 432w, beat-paint-o.webp 864w" sizes="(max-width: 599px) 78vw, (max-width: 1439px) 31vw, 438px" alt="A painter running a roller along blue painter’s tape on a wall" width="864" height="486" loading="lazy" decoding="async"></li>
+    <li><img src="beat-fence-o.webp" srcset="beat-fence-o-432.webp 432w, beat-fence-o.webp 864w" sizes="(max-width: 599px) 78vw, (max-width: 1439px) 31vw, 438px" alt="A man checks a fence’s new boards, beside the weathered old ones" width="864" height="486" loading="lazy" decoding="async"></li>
+  </ul>
+</section>
+
+<div class="wrap biz-wrap">
+<section class="biz" id="business" aria-labelledby="biz-h">
+  <div class="biz-copy">
+    <h2 class="sec-h" id="biz-h">Run a service business on the Eastside?</h2>
+    <p class="lead">Get requests that arrive already scoped, send your quote, and take payment at checkout.</p>
+    <a class="btn-primary" href="/business/signup">Register your business</a>
+  </div>
+  <ol class="biz-steps" aria-label="How it works for a business">
+    <li><span class="bs-n" aria-hidden="true">1</span><div><h3 class="bs-t">Get a scoped request</h3><p>HustleXP asks the follow-up questions, so the details arrive with the job.</p></div></li>
+    <li><span class="bs-n" aria-hidden="true">2</span><div><h3 class="bs-t">Send your quote</h3><p>HustleXP reviews it before the customer sees it.</p></div></li>
+    <li><span class="bs-n" aria-hidden="true">3</span><div><h3 class="bs-t">Take payment at checkout</h3><p>The customer approves and pays; payment goes to your payment account.</p></div></li>
+  </ol>
+  <figure class="biz-photo frame"><img src="biz-g.webp" alt="A business owner in his workshop, reading a request on his phone" width="1200" height="1607" loading="lazy"></figure>
+  <section class="req surface" aria-label="Example: a new request, as the business sees it">
+    <div class="req-cap"><div class="req-top"><span class="chip chip-lit">New request</span><span class="req-when">Bellevue 98004</span></div>
+    <h3 class="ui-title">Assemble a 6 ft bookshelf</h3></div>
+    <div class="req-body">
+    <div class="said"><p class="label">The customer wrote</p><p>“I need a flat-pack bookshelf put together in my living room.”</p></div>
+    <p class="label req-scoped"><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Scoped by HustleXP</p>
+    <dl class="facts"><div><dt>Item</dt><dd>Flat-pack bookshelf, about 6 ft tall</dd></div><div><dt>Room</dt><dd>Living room</dd></div><div><dt>Materials</dt><dd>Wall strap (in the box)</dd></div><div><dt>Timing</dt><dd>Sat, Dec 5, morning</dd></div></dl>
+    <div class="q-act"><span class="q-btn" aria-hidden="true">Send a quote</span></div>
+    </div>
+  </section>
+</section>
+</div>
+
+<section class="wrap sec faq" aria-labelledby="faq-h">
+  <div class="faq-side">
+    <h2 class="sec-h" id="faq-h">Good to know.</h2>
+    <div class="help card">
+      <p class="ui-title">Still have a question?</p>
+      <p>Our support team can help before you start, or any time from your task.</p>
+      <a class="btn-sec" href="/support">Contact support</a>
+    </div>
+  </div>
+  <div class="faq-list">
+    <div class="faq-row"><h3><button class="faq-q title" type="button" id="faq-q0" aria-expanded="true" aria-controls="faq-a0"><span>What can I ask for?</span><span class="faq-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></h3>
+      <div class="faq-p is-open" id="faq-a0" role="region" aria-labelledby="faq-q0"><div><p class="faq-a">Home and yard jobs from local businesses: lawn care, yard cleanup, gutter cleaning, cleaning, moving help, assembly, mounting, painting, small repairs and more. Describe it, and if it’s something we don’t offer yet, the intake tells you.</p></div></div></div>
+    <div class="faq-row"><h3><button class="faq-q title" type="button" id="faq-q1" aria-expanded="true" aria-controls="faq-a1"><span>How soon can someone come?</span><span class="faq-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></h3>
+      <div class="faq-p is-open" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p class="faq-a">Each business proposes a time in its quote. Nothing is booked until you approve it.</p></div></div></div>
+    <div class="faq-row"><h3><button class="faq-q title" type="button" id="faq-q2" aria-expanded="true" aria-controls="faq-a2"><span>What does it cost?</span><span class="faq-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></h3>
+      <div class="faq-p is-open" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p class="faq-a">The business sets its price. HustleXP adds a 7.5% platform fee, shown on the quote before you pay. Your first job has no HustleXP platform fee. A person on HustleXP’s team reviews every quote before it reaches you; that’s what “Quote reviewed” on a quote means.</p></div></div></div>
+    <div class="faq-row"><h3><button class="faq-q title" type="button" id="faq-q3" aria-expanded="true" aria-controls="faq-a3"><span>What if something goes wrong?</span><span class="faq-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></h3>
+      <div class="faq-p is-open" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p class="faq-a">Contact support from your task. We review it with you and the business, including cancellation and refunds where they apply.</p></div></div></div>
+    <div class="faq-row"><h3><button class="faq-q title" type="button" id="faq-q4" aria-expanded="true" aria-controls="faq-a4"><span>How do businesses get paid?</span><span class="faq-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></h3>
+      <div class="faq-p is-open" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p class="faq-a">Customers pay at checkout after approving a quote; payment goes to the business through its payment account.</p></div></div></div>
+  </div>
+</section>
+</main>
+
+<!-- Round K.1: round H's blended footer is back (founder, round F: "the footer shouldn't be separated like that, it
+     should fade/blend into the page"). The night scene runs full width with no frame; the page dissolves into its sky
+     and its lake dissolves into the links. Round K's links and full area line are kept. -->
+<footer class="site-foot">
+  <div class="foot-scene">
+    <img src="footer-scene.webp" alt="" width="2688" height="1146" loading="lazy">
+    <div class="wrap foot-cta">
+        <h2 class="sec-h" id="close-h">Tell us what’s on your list.</h2>
+        <form class="ask" action="/get-help" method="get" data-ask-simple>
+          <label class="sr-only" for="hx-ask-foot">What needs doing? Use your own words</label>
+          <div class="ask-pill">
+            <input id="hx-ask-foot" name="description" type="text" maxlength="2000" autocomplete="off" placeholder="What needs doing?">
+            <button class="btn-primary" type="submit">Describe your task</button>
+          </div>
+        </form>
+    </div>
+  </div>
+  <div class="wrap foot-body">
+      <div class="foot-main">
+        <div class="foot-brand">
+          <a class="brand" href="/" aria-label="HustleXP home"><span class="brand-mark"><img src="mark.png" alt=""></span><span>HustleXP</span></a>
+          <p class="foot-area">Serving the Eastside: Redmond, Bellevue, Kirkland, Sammamish and Issaquah.</p>
+        </div>
+        <nav class="foot-nav" aria-label="Footer">
+          <div class="foot-group"><h2>Product</h2><ul>
+            <li><a class="foot-link" href="/get-help">Describe your task</a></li>
+            <li><a class="foot-link" href="/demo">Try the demo</a></li>
+            <li><a class="foot-link" href="/tasks">My tasks</a></li></ul></div>
+          <div class="foot-group"><h2>Businesses</h2><ul>
+            <li><a class="foot-link" href="/business/signup">Register your business</a></li>
+            <li><a class="foot-link" href="#business">How it works</a></li>
+            <li><a class="foot-link" href="/sign-in">Sign in</a></li></ul></div>
+          <div class="foot-group"><h2>Company</h2><ul>
+            <li><a class="foot-link" href="/about">About</a></li>
+            <li><a class="foot-link" href="/blog">Blog</a></li>
+            <li><a class="foot-link" href="/support">Support</a></li>
+            <li><a class="foot-link" href="/contact">Contact</a></li></ul></div>
+        </nav>
+      </div>
+      <div class="foot-legal">
+        <div class="foot-legal-l"><p><span>© 2026 HustleXP</span><span>HUSTLR LLC</span></p><p class="note">Examples show how HustleXP works; businesses and prices are illustrative.</p></div>
+        <div class="foot-legal-r"><a class="foot-link" href="/legal/privacy">Privacy</a><a class="foot-link" href="/legal/terms">Terms</a></div>
+      </div>
+  </div>
+</footer>
+<!--compare-->
+<!-- Round P preview (brief P): the before/after switch. Preview only: build.py --no-compare cuts it out. "Before" takes the
+     round-p class off <html> and reloads, so the demo runs round O's own code: the page is round O exactly (Nextdoor
+     Merged, the final variant). No variant pair is left (B-refined is retired). Where the nav row is too narrow, the
+     "Round P" name is left to screen readers, and narrower still one "Round P" button opens After / Before. -->
+<fieldset class="cmp needs-js" data-cmp>
+  <legend class="cmp-l">Round P<span class="cmp-dot" aria-hidden="true"> ·</span></legend>
+  <span class="cmp-g cmp-main"><button class="cmp-b" type="button" aria-pressed="true" data-cmp-after>After<span class="sr-only">: round P</span></button><span class="cmp-sep" aria-hidden="true">/</span><button class="cmp-b" type="button" aria-pressed="false" data-cmp-before>Before<span class="sr-only">: round O</span></button></span>
+  <button class="cmp-b cmp-more" type="button" aria-expanded="false" aria-controls="cmp-pop" data-cmp-more><span class="cmp-rn">Round P<span class="sr-only"> preview</span></span></button>
+  <div class="cmp-pop" id="cmp-pop" data-cmp-pop></div>
+</fieldset>
+<!--/compare-->
+<script>
+/* avoid-ai-design-ignore: M4 (the vendored Motion library's own easing table; the page uses bounce 0 and, for small UI only, 0.15) */
+/*MOTION*/
+</script>
+<script>
+/*DEMO*/
+</script>
+</body>
+</html>

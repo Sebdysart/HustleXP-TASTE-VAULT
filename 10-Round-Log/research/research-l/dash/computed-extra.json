@@ -1,0 +1,314 @@
+{
+ "readiness_pill": [
+  {
+   "tag": "SPAN",
+   "cls": "h-1.5 w-1.5 rounded-full bg-amber-300",
+   "bg": "rgb(252, 211, 77)",
+   "bgi": "none",
+   "bt": "0px solid rgb(229, 231, 235)",
+   "bl": "0px solid rgb(229, 231, 235)",
+   "bb": "0px solid rgb(229, 231, 235)",
+   "radius": "9999px",
+   "shadow": "none",
+   "pad": "0px",
+   "fs": "11px",
+   "fw": "700",
+   "ls": "0.88px",
+   "fvn": "normal",
+   "ff": "Manrope, system-ui, sans-serif",
+   "color": "rgb(237, 233, 254)",
+   "before": null,
+   "after": null
+  }
+ ],
+ "pills": [
+  {
+   "t": "VERIFIED",
+   "cls": "rounded-full border px-2 py-1 text-[10px] font-bold uppercase tracking-[0.05em] border-emerald-400/20 bg-emerald-400/[0.07] text-emerald-300",
+   "bg": "rgba(52, 211, 153, 0.07)",
+   "border": "1px solid rgba(52, 211, 153, 0.2)",
+   "color": "rgb(110, 231, 183)",
+   "fs": "10px",
+   "fw": "700",
+   "ls": "0.5px",
+   "radius": "9999px",
+   "pad": "4px 8px"
+  },
+  {
+   "t": "ENABLED",
+   "cls": "rounded-full border px-2 py-1 text-[10px] font-bold uppercase tracking-[0.05em] border-emerald-400/20 bg-emerald-400/[0.07] text-emerald-300",
+   "bg": "rgba(52, 211, 153, 0.07)",
+   "border": "1px solid rgba(52, 211, 153, 0.2)",
+   "color": "rgb(110, 231, 183)",
+   "fs": "10px",
+   "fw": "700",
+   "ls": "0.5px",
+   "radius": "9999px",
+   "pad": "4px 8px"
+  },
+  {
+   "t": "OWNER",
+   "cls": "rounded-full border px-2 py-1 text-[10px] font-bold uppercase tracking-[0.05em] border-white/[0.09] bg-white/[0.045] text-white/65",
+   "bg": "rgba(255, 255, 255, 0.043)",
+   "border": "1px solid rgba(255, 255, 255, 0.09)",
+   "color": "rgba(255, 255, 255, 0.65)",
+   "fs": "10px",
+   "fw": "700",
+   "ls": "0.5px",
+   "radius": "9999px",
+   "pad": "4px 8px"
+  }
+ ],
+ "readiness_panel": null,
+ "readiness_rows": {
+  "cls": "flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0",
+  "bt": "1px solid rgba(255, 255, 255, 0.07)",
+  "bb": "0px solid rgba(255, 255, 255, 0.07)"
+ },
+ "tracker": [
+  {
+   "tag": "DIV",
+   "cls": "hx-detail-progress",
+   "bg": "rgba(0, 0, 0, 0)",
+   "bgi": "none",
+   "bt": "0px solid rgb(229, 231, 235)",
+   "bl": "0px solid rgb(229, 231, 235)",
+   "bb": "0px solid rgb(229, 231, 235)",
+   "radius": "0px",
+   "shadow": "none",
+   "pad": "0px",
+   "fs": "16px",
+   "fw": "400",
+   "ls": "normal",
+   "fvn": "normal",
+   "ff": "Manrope, system-ui, sans-serif",
+   "color": "rgb(247, 245, 249)",
+   "before": null,
+   "after": null
+  },
+  {
+   "tag": "DIV",
+   "cls": "mt-6 rounded-[9px] border border-white/[0.055] bg-black/10 px-4 py-3.5 sm:px-5",
+   "bg": "rgba(0, 0, 0, 0.1)",
+   "bgi": "none",
+   "bt": "1px solid rgba(255, 255, 255, 0.055)",
+   "bl": "1px solid rgba(255, 255, 255, 0.055)",
+   "bb": "1px solid rgba(255, 255, 255, 0.055)",
+   "radius": "9px",
+   "shadow": "none",
+   "pad": "14px 20px",
+   "fs": "16px",
+   "fw": "400",
+   "ls": "normal",
+   "fvn": "normal",
+   "ff": "Manrope, system-ui, sans-serif",
+   "color": "rgb(247, 245, 249)",
+   "before": null,
+   "after": null
+  },
+  {
+   "tag": "DIV",
+   "cls": "relative px-6 pb-5 pt-6 sm:px-7 sm:pt-7",
+   "bg": "rgba(0, 0, 0, 0)",
+   "bgi": "none",
+   "bt": "0px solid rgb(229, 231, 235)",
+   "bl": "0px solid rgb(229, 231, 235)",
+   "bb": "0px solid rgb(229, 231, 235)",
+   "radius": "0px",
+   "shadow": "none",
+   "pad": "28px 28px 20px",
+   "fs": "16px",
+   "fw": "400",
+   "ls": "normal",
+   "fvn": "normal",
+   "ff": "Manrope, system-ui, sans-serif",
+   "color": "rgb(247, 245, 249)",
+   "before": null,
+   "after": null
+  }
+ ],
+ "action_stage": [
+  {
+   "cls": "hx-section-eyebrow !text-violet-500",
+   "bl": "0px solid rgb(229, 231, 235)",
+   "pl": "0px",
+   "before": null
+  },
+  {
+   "cls": "relative pl-6",
+   "bl": "0px solid rgb(229, 231, 235)",
+   "pl": "24px",
+   "before": null
+  },
+  {
+   "cls": "px-6 pb-7 pt-6 sm:px-7 sm:pb-8",
+   "bl": "0px solid rgb(229, 231, 235)",
+   "pl": "28px",
+   "before": null
+  },
+  {
+   "cls": "hx-task-execution-panel order-first overflow-hidden lg:order-none _executionPanel_vwftt_3",
+   "bl": "1px solid rgba(255, 255, 255, 0.09)",
+   "pl": "0px",
+   "before": null
+  }
+ ],
+ "next_row": [
+  {
+   "cls": "hx-task-control-label pt-0.5",
+   "bt": "0px solid rgb(229, 231, 235)",
+   "fs": "9.76px",
+   "ls": "0.976px"
+  },
+  {
+   "cls": "grid gap-2 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-5",
+   "bt": "0px solid rgb(229, 231, 235)",
+   "fs": "16px",
+   "ls": "normal"
+  },
+  {
+   "cls": "mt-8 border-t border-white/[0.075] pt-5",
+   "bt": "1px solid rgba(255, 255, 255, 0.075)",
+   "fs": "16px",
+   "ls": "normal"
+  }
+ ],
+ "address_well": {
+  "cls": "hx-panel-shape mt-4 whitespace-pre-wrap border border-border bg-white p-5 font-medium leading-relaxed",
+  "bg": "rgb(17, 16, 23)",
+  "border": "1px solid rgba(255, 255, 255, 0.086)",
+  "radius": "10px",
+  "shadow": "none",
+  "pad": "20px",
+  "fs": "16px"
+ },
+ "money": [],
+ "masthead_rule": [
+  {
+   "tag": "SPAN",
+   "cls": "hx-detail-masthead-context-rule",
+   "bg": "rgba(0, 0, 0, 0)",
+   "bgi": "linear-gradient(90deg, rgb(124, 58, 237), rgb(168, 85, 247))",
+   "bt": "0px solid rgb(229, 231, 235)",
+   "bl": "0px solid rgb(229, 231, 235)",
+   "bb": "0px solid rgb(229, 231, 235)",
+   "radius": "0px",
+   "shadow": "none",
+   "pad": "0px",
+   "fs": "11.2px",
+   "fw": "800",
+   "ls": "1.232px",
+   "fvn": "normal",
+   "ff": "Manrope, system-ui, sans-serif",
+   "color": "rgb(247, 245, 249)",
+   "before": null,
+   "after": null
+  }
+ ],
+ "masthead_metrics": [
+  {
+   "tag": "DIV",
+   "cls": "hx-detail-masthead-metrics",
+   "bg": "rgba(0, 0, 0, 0)",
+   "bgi": "none",
+   "bt": "0px solid rgb(229, 231, 235)",
+   "bl": "0px solid rgb(229, 231, 235)",
+   "bb": "0px solid rgb(229, 231, 235)",
+   "radius": "0px",
+   "shadow": "none",
+   "pad": "0px",
+   "fs": "16px",
+   "fw": "400",
+   "ls": "normal",
+   "fvn": "normal",
+   "ff": "Manrope, system-ui, sans-serif",
+   "color": "rgb(247, 245, 249)",
+   "before": null,
+   "after": null
+  }
+ ],
+ "inline_cards": [
+  {
+   "cls": "hx-task-payment-wrap pt-5",
+   "bg": "rgba(0, 0, 0, 0)",
+   "bgi": "none",
+   "border": "0px solid rgb(229, 231, 235)",
+   "radius": "0px",
+   "shadow": "none"
+  },
+  {
+   "cls": "hx-task-inline-card p-6 sm:p-7",
+   "bg": "rgba(0, 0, 0, 0)",
+   "bgi": "none",
+   "border": "0px none rgb(247, 245, 249)",
+   "radius": "0px",
+   "shadow": "none"
+  }
+ ],
+ "tracker_inprogress": [
+  {
+   "tag": "SPAN",
+   "cls": "hx-detail-progress-line",
+   "bg": "rgba(0, 0, 0, 0)",
+   "bgi": "linear-gradient(90deg, rgb(112, 36, 214), rgb(163, 76, 240))",
+   "bt": "0px solid rgb(229, 231, 235)",
+   "bl": "0px solid rgb(229, 231, 235)",
+   "bb": "0px solid rgb(229, 231, 235)",
+   "radius": "0px",
+   "shadow": "none",
+   "pad": "0px",
+   "fs": "16px",
+   "fw": "400",
+   "ls": "normal",
+   "fvn": "normal",
+   "ff": "Manrope, system-ui, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "before": null,
+   "after": null
+  }
+ ],
+ "proof_drop": [
+  {
+   "tag": "LABEL",
+   "cls": "\n        hx-task-proof-drop\n        focus-within:border-[#7c3aed]/60\n        focus-within:shadow-[0_0_0_3px_rgba(124,58,237,0.16)]\n        ",
+   "bg": "rgb(16, 15, 21)",
+   "bgi": "radial-gradient(340px 180px at 100% 0px, rgba(107, 33, 190, 0.07), rgba(0, 0, 0, 0) 68%), none",
+   "bt": "1px solid rgba(255, 255, 255, 0.106)",
+   "bl": "1px solid rgba(255, 255, 255, 0.106)",
+   "bb": "1px solid rgba(255, 255, 255, 0.106)",
+   "radius": "8px",
+   "shadow": "rgba(11, 9, 18, 0.9) 0px 0px 0px 2px, rgba(167, 139, 250, 0.95) 0px 0px 0px 4px",
+   "pad": "17.6px 18.4px",
+   "fs": "16px",
+   "fw": "400",
+   "ls": "normal",
+   "fvn": "normal",
+   "ff": "Manrope, system-ui, sans-serif",
+   "color": "rgb(247, 245, 249)",
+   "before": null,
+   "after": null
+  }
+ ],
+ "proof_icon": [
+  {
+   "tag": "SPAN",
+   "cls": "hx-task-proof-drop-icon",
+   "bg": "rgba(255, 255, 255, 0.035)",
+   "bgi": "none",
+   "bt": "1px solid rgba(255, 255, 255, 0.09)",
+   "bl": "1px solid rgba(255, 255, 255, 0.09)",
+   "bb": "1px solid rgba(255, 255, 255, 0.09)",
+   "radius": "7px",
+   "shadow": "none",
+   "pad": "0px",
+   "fs": "16px",
+   "fw": "400",
+   "ls": "normal",
+   "fvn": "normal",
+   "ff": "Manrope, system-ui, sans-serif",
+   "color": "rgb(139, 66, 217)",
+   "before": null,
+   "after": null
+  }
+ ]
+}

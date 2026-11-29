@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type specimen, round L</title>
+<style>
+/* Every face is a local file from npm @fontsource-variable (SIL OFL 1.1, licenses in fonts/). No CDN. */
+@font-face { font-family: "Manrope"; src: url(fonts/manrope-latin-wght-normal.woff2) format("woff2"); font-weight: 200 800; }
+@font-face { font-family: "Archivo Condensed"; src: url(fonts/archivo-condensed-75.woff2) format("woff2"); font-weight: 700 800; }
+@font-face { font-family: "Geist"; src: url(fonts/geist-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Inter Display"; src: url(fonts/inter-latin-opsz-normal.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Instrument Sans"; src: url(fonts/instrument-sans-latin-wdth-normal.woff2) format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; }
+
+:root {
+  --canvas: #07060b;
+  --card: #1c1824;
+  --ink: #f5f4f2;
+  --ink-dim: #b5afbd;
+  --ink-quiet: #8f899a;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --violet: #7b1afb;
+  --lit: #b69cff;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--canvas); color: var(--ink); font-family: "Manrope", system-ui, sans-serif; font-weight: 500; -webkit-font-smoothing: antialiased; }
+.wrap { width: min(1344px, calc(100% - 96px)); margin: 0 auto; }
+
+/* board chrome: quiet, Manrope, sentence case */
+.board-head { padding: 56px 0 32px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: end; border-bottom: 1px solid var(--line); }
+.board-head h1 { font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
+.board-head p { margin-top: 8px; max-width: 72ch; font-size: 15px; line-height: 1.55; color: var(--ink-dim); }
+.swatches { display: flex; gap: 16px; font-size: 13px; color: var(--ink-dim); }
+.swatches span { display: inline-flex; align-items: center; gap: 8px; }
+.swatches i { width: 20px; height: 20px; border-radius: 6px; border: 1px solid var(--line-strong); }
+
+.refs { padding: 32px 0 40px; display: grid; grid-template-columns: 634fr 500fr 390fr; gap: 24px; align-items: start; border-bottom: 1px solid var(--line); }
+.refs figure { display: grid; gap: 12px; }
+.refs img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); }
+.refs figcaption { font-size: 13px; line-height: 1.5; color: var(--ink-dim); }
+.refs figcaption b { color: var(--ink); font-weight: 600; }
+
+/* one candidate */
+.cand { padding: 48px 0 56px; border-bottom: 1px solid var(--line); }
+.c-top { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 16px; align-items: start; }
+.c-n { padding-top: 1px; }
+.c-n { font-size: 15px; font-weight: 700; color: var(--ink-quiet); font-variant-numeric: tabular-nums; }
+.c-name { font-size: 17px; line-height: 1.3; font-weight: 700; }
+.c-spec { margin-top: 2px; font-size: 13px; line-height: 1.45; color: var(--ink-dim); }
+.c-read { margin-top: 2px; font-size: 13px; line-height: 1.45; color: var(--ink-quiet); max-width: 80ch; }
+.lockup { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.lockup img { width: 40px; height: 40px; }
+.lockup span { font-size: 24px; line-height: 1; color: #f7f5f9; }
+
+.c-hero { margin-top: 36px; display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 0; align-items: start; }
+.c-hero img { width: 88px; height: 88px; margin-top: 4px; }
+.c-hero h2 { font-size: 88px; line-height: 0.98; color: var(--ink); }
+
+.c-body { margin-top: 40px; margin-left: 104px; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; align-items: end; }
+.c-body h3 { font-size: 64px; line-height: 1.02; color: var(--ink); text-wrap: balance; }
+.c-body p.lead { margin-top: 20px; max-width: 52ch; font-family: "Manrope", system-ui, sans-serif; font-size: 18px; line-height: 1.55; font-weight: 500; color: var(--ink-dim); }
+.btn { margin-top: 24px; display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--violet); color: #fff; font-family: "Manrope", system-ui, sans-serif; font-size: 16px; font-weight: 600; }
+
+.quote { padding: 24px 26px 26px; border: 1px solid var(--line-strong); border-radius: 20px; background: var(--card); }
+.q-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink-dim); }
+.q-ex { height: 24px; display: inline-flex; align-items: center; padding: 0 10px; border-radius: 999px; background: rgba(182, 156, 255, 0.14); color: var(--lit); font-size: 12px; font-weight: 600; }
+.q-amt { margin-top: 10px; font-size: 56px; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
+.q-rows { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); display: grid; gap: 6px; font-size: 14px; color: var(--ink-dim); }
+.q-rows div { display: flex; justify-content: space-between; }
+.q-rows dd { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* tuned settings per candidate (by eye against Mercury and Apple, see refs) */
+.f-ac .d { font-family: "Archivo Condensed"; font-weight: 800; letter-spacing: -0.004em; word-spacing: 0.05em; }
+.f-ac h3.d { letter-spacing: 0; word-spacing: 0.04em; }
+.f-ac .q-amt.d { letter-spacing: 0; }
+.f-ac .lockup .d { letter-spacing: 0.005em; font-size: 26px; }
+
+.f-mr .d { font-family: "Manrope"; font-weight: 650; letter-spacing: -0.045em; }
+.f-mr h3.d { letter-spacing: -0.04em; }
+.f-mr .q-amt.d { font-weight: 700; letter-spacing: -0.03em; }
+.f-mr .lockup .d { font-weight: 700; letter-spacing: -0.045em; }
+
+.f-gs .d { font-family: "Geist"; font-weight: 560; letter-spacing: -0.04em; }
+.f-gs h3.d { letter-spacing: -0.035em; }
+.f-gs .q-amt.d { letter-spacing: -0.02em; }
+.f-gs .lockup .d { font-weight: 600; letter-spacing: -0.035em; }
+
+.f-id .d { font-family: "Inter Display"; font-variation-settings: "opsz" 32; font-weight: 600; letter-spacing: -0.03em; }
+.f-id h3.d { letter-spacing: -0.025em; }
+.f-id .q-amt.d { letter-spacing: -0.015em; }
+.f-id .lockup .d { font-weight: 650; letter-spacing: -0.025em; }
+
+.f-is .d { font-family: "Instrument Sans"; font-stretch: 94%; font-weight: 600; letter-spacing: -0.03em; }
+.f-is h3.d { letter-spacing: -0.025em; }
+.f-is .q-amt.d { letter-spacing: -0.01em; }
+.f-is .lockup .d { font-weight: 650; letter-spacing: -0.02em; }
+
+.foot { padding: 32px 0 56px; font-size: 13px; line-height: 1.6; color: var(--ink-quiet); }
+
+@media (max-width: 700px) {
+  .wrap { width: calc(100% - 40px); }
+  .board-head { grid-template-columns: 1fr; padding-top: 32px; }
+  .board-head h1 { font-size: 22px; }
+  .swatches { flex-wrap: wrap; }
+  .refs { grid-template-columns: 1fr; }
+  .cand { padding: 32px 0 40px; }
+  .c-top { grid-template-columns: 28px minmax(0, 1fr); }
+  .lockup { grid-column: 1 / -1; justify-self: start; margin-top: 8px; }
+  .c-hero { margin-top: 24px; grid-template-columns: 1fr; }
+  .c-hero img { width: 48px; height: 48px; margin: 0 0 12px; }
+  .c-hero h2 { font-size: 52px; }
+  .c-body { margin-left: 0; margin-top: 28px; grid-template-columns: 1fr; gap: 28px; }
+  .c-body h3 { font-size: 40px; }
+  .c-body p.lead { font-size: 16px; }
+  .q-amt { font-size: 40px; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="board-head">
+    <div>
+      <h1>Type specimen for round L: which display face reads as high-tech enterprise trust and matches the mark</h1>
+      <p>Each candidate sets the locked headline at hero size (88px), a 64px section heading and the quote price, with the HustleXP mark beside it and its own wordmark lockup. The body paragraph is Manrope 500 in every row, so only the display face changes. Weights and tracking were tuned by eye against the Mercury and Apple crops below. The price is example data.</p>
+    </div>
+    <div class="swatches"><span><i style="background:#07060b"></i>Canvas #07060B</span><span><i style="background:#7b1afb"></i>Violet #7B1AFB</span></div>
+  </header>
+
+  <section class="refs" aria-label="References">
+    <figure><img src="ref/mercury-heading.png" alt="Mercury section heading: Standard protection stops short. Mercury goes further." width="634" height="92">
+      <figcaption><b>Mercury heading.</b> A medium-weight grotesk (about 500) at large size. Tracking near zero, open counters, no heavy weight anywhere.</figcaption></figure>
+    <figure><img src="ref/mercury-money.png" alt="Mercury product: Accounts, $5,144,707.07 available" width="500" height="212">
+      <figcaption><b>Mercury money.</b> The product title is light (about 400). The balance is regular weight, with cents set small and raised. Calm numerals with no extra bold.</figcaption></figure>
+    <figure><img src="ref/apple-chip.png" alt="Apple A20 Pro chip label" width="390" height="284">
+      <figcaption><b>Apple.</b> SF Pro at semibold to bold with tight tracking. Geometric, engineered, and evenly spaced.</figcaption></figure>
+  </section>
+
+  <section class="cand f-ac" aria-label="Candidate 1">
+    <div class="c-top"><span class="c-n">1</span>
+      <div><p class="c-name">Archivo Condensed 800 (control, round K.1 as shipped)</p>
+        <p class="c-spec">Archivo variable pinned to 75% width. Headline 800, tracking −0.004em, word spacing 0.05em; heading and price 800, tracking 0</p>
+        <p class="c-read">This is the face behind the "screams Airtasker" note: condensed, heavy and poster-like. The mark is italic and faceted; this is upright and blunt.</p></div>
+      <span class="lockup"><img src="mark.png" alt=""><span class="d">HustleXP</span></span></div>
+    <div class="c-hero"><img src="mark.png" alt=""><h2 class="d">Your to-do list,<br>handled.</h2></div>
+    <div class="c-body"><div><h3 class="d">What can we help you with?</h3><p class="lead">Describe what needs doing. Review a local business’s quote before choosing and paying.</p><span class="btn">Describe your task</span></div>
+      <div class="quote"><div class="q-top"><span>Quote before tax</span><span class="q-ex">Example</span></div><p class="q-amt d">$193.50</p>
+        <dl class="q-rows"><div><dt>Service price</dt><dd>$180.00</dd></div><div><dt>HustleXP platform fee</dt><dd>$13.50</dd></div></dl></div></div>
+  </section>
+
+  <section class="cand f-mr" aria-label="Candidate 2">
+    <div class="c-top"><span class="c-n">2</span>
+      <div><p class="c-name">Manrope 650 (the product's own face)</p>
+        <p class="c-spec">Headline 650, tracking −0.045em; heading 650, −0.04em; price 700, −0.03em. The product uses 800 at −0.04em to −0.055em</p>
+        <p class="c-read">One family for the whole page, matching the app and sign-in exactly. Its round geometric shapes read friendly rather than engineered. At 650 it loses the product's punch without gaining Mercury's calm.</p></div>
+      <span class="lockup"><img src="mark.png" alt=""><span class="d">HustleXP</span></span></div>
+    <div class="c-hero"><img src="mark.png" alt=""><h2 class="d">Your to-do list,<br>handled.</h2></div>
+    <div class="c-body"><div><h3 class="d">What can we help you with?</h3><p class="lead">Describe what needs doing. Review a local business’s quote before choosing and paying.</p><span class="btn">Describe your task</span></div>
+      <div class="quote"><div class="q-top"><span>Quote before tax</span><span class="q-ex">Example</span></div><p class="q-amt d">$193.50</p>
+        <dl class="q-rows"><div><dt>Service price</dt><dd>$180.00</dd></div><div><dt>HustleXP platform fee</dt><dd>$13.50</dd></div></dl></div></div>
+  </section>
+
+  <section class="cand f-gs" aria-label="Candidate 3">
+    <div class="c-top"><span class="c-n">3</span>
+      <div><p class="c-name">Geist 560</p>
+        <p class="c-spec">Headline 560, tracking −0.04em; heading −0.035em; price −0.02em</p>
+        <p class="c-read">Vercel's grotesk: squared curves, flat terminals, a developer-tool feel. Sharp enough to sit with the faceted mark. The tight period reads crisp in the price.</p></div>
+      <span class="lockup"><img src="mark.png" alt=""><span class="d">HustleXP</span></span></div>
+    <div class="c-hero"><img src="mark.png" alt=""><h2 class="d">Your to-do list,<br>handled.</h2></div>
+    <div class="c-body"><div><h3 class="d">What can we help you with?</h3><p class="lead">Describe what needs doing. Review a local business’s quote before choosing and paying.</p><span class="btn">Describe your task</span></div>
+      <div class="quote"><div class="q-top"><span>Quote before tax</span><span class="q-ex">Example</span></div><p class="q-amt d">$193.50</p>
+        <dl class="q-rows"><div><dt>Service price</dt><dd>$180.00</dd></div><div><dt>HustleXP platform fee</dt><dd>$13.50</dd></div></dl></div></div>
+  </section>
+
+  <section class="cand f-id" aria-label="Candidate 4">
+    <div class="c-top"><span class="c-n">4</span>
+      <div><p class="c-name">Inter Display 600 (Inter 4, optical size 32)</p>
+        <p class="c-spec">Headline 600, tracking −0.03em; heading −0.025em; price −0.015em. The display optical size has tighter spacing and finer joins than Inter Tight</p>
+        <p class="c-read">The closest free match to Apple's SF Pro Display: neutral, engineered and trusted. Safe to the point of anonymous; the mark has to carry the personality.</p></div>
+      <span class="lockup"><img src="mark.png" alt=""><span class="d">HustleXP</span></span></div>
+    <div class="c-hero"><img src="mark.png" alt=""><h2 class="d">Your to-do list,<br>handled.</h2></div>
+    <div class="c-body"><div><h3 class="d">What can we help you with?</h3><p class="lead">Describe what needs doing. Review a local business’s quote before choosing and paying.</p><span class="btn">Describe your task</span></div>
+      <div class="quote"><div class="q-top"><span>Quote before tax</span><span class="q-ex">Example</span></div><p class="q-amt d">$193.50</p>
+        <dl class="q-rows"><div><dt>Service price</dt><dd>$180.00</dd></div><div><dt>HustleXP platform fee</dt><dd>$13.50</dd></div></dl></div></div>
+  </section>
+
+  <section class="cand f-is" aria-label="Candidate 5">
+    <div class="c-top"><span class="c-n">5</span>
+      <div><p class="c-name">Instrument Sans 600 at 94% width (picked over Host Grotesk and Schibsted Grotesk)</p>
+        <p class="c-spec">Headline 600, width 94%, tracking −0.03em; heading −0.025em; price −0.01em</p>
+        <p class="c-read">A slightly narrow grotesk with angled cuts on t, f and r that echo the bolt's slant, without the condensed poster feel. Host Grotesk's wide word gaps and Schibsted's newspaper tone both read less technical.</p></div>
+      <span class="lockup"><img src="mark.png" alt=""><span class="d">HustleXP</span></span></div>
+    <div class="c-hero"><img src="mark.png" alt=""><h2 class="d">Your to-do list,<br>handled.</h2></div>
+    <div class="c-body"><div><h3 class="d">What can we help you with?</h3><p class="lead">Describe what needs doing. Review a local business’s quote before choosing and paying.</p><span class="btn">Describe your task</span></div>
+      <div class="quote"><div class="q-top"><span>Quote before tax</span><span class="q-ex">Example</span></div><p class="q-amt d">$193.50</p>
+        <dl class="q-rows"><div><dt>Service price</dt><dd>$180.00</dd></div><div><dt>HustleXP platform fee</dt><dd>$13.50</dd></div></dl></div></div>
+  </section>
+
+  <p class="foot">Fonts: npm @fontsource-variable/manrope, geist, inter (opsz axis file), instrument-sans (wdth axis file), all 5.3.0 and SIL OFL 1.1; Archivo Condensed is the round K.1 subset. Licenses are in fonts/. The example price splits as $180.00 service plus $13.50 HustleXP platform fee; that's demo data only and not a quoted rate.</p>
+</main>
+</body>
+</html>

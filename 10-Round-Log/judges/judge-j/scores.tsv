@@ -1,0 +1,109 @@
+id	section	device	score	reason
+6cdfc1	hero	desktop	8	Distinctive illustrated type lockup, clear CTA pair, proof row tidy; illustration carries the brand.
+5810dd	hero	desktop	8	Disciplined form-first left column, photo mosaic with glass overlay card; restrained and well spaced.
+7f432e	hero	desktop	7	Refined dark mega menu, good icon/label rhythm; low-res crop limits judgment.
+496ed0	hero	desktop	7	Strong condensed headline and pill input; quote card is well-built UI but dense, heavy 4px violet frame on photo, chip/link row wraps unevenly.
+5ec8df	hero	desktop	7	Same disciplined form/mosaic layout; nav sliced at top edge of the crop.
+8b6143	hero	desktop	7	Confident brand colour and real food photography framing; all-caps headline and centered stack are blunt.
+035843	hero	desktop	7	Same as other orange hero: bold, product-photo edges well cropped, type crude.
+60d960	hero	desktop	8	Real interior photography, solid search card, clean stats row; top banner adds noise.
+729b91	hero	phone	7	Clean, form-first, good touch targets; no imagery so little character.
+9b0565	hero	phone	6	Headline and input strong; photo is almost fully covered by the quote card, so the image does no work; long stack before anything changes.
+9c7dd1	hero	phone	6	Big empty orange field, food imagery cropped to a sliver, CTA hierarchy muddled.
+8b25a2	hero	phone	8	Illustration and type scale down gracefully, stacked CTAs are clear.
+83533c	hero	phone	7	Good card and stats; background photo soft/low-res at top.
+4978ac	services	desktop	8	Elegant light type, bento with real architecture photography and frosted cards; concept-shot polish.
+42849e	services	desktop	8	Dark bento with embedded product UI fragments and controlled glows; strong depth, generic agency look.
+ffeb94	services	desktop	6	Consistent duotone icon strip, nothing else; functional, no hierarchy.
+979f01	services	desktop	8	Real photography cards, tidy tab rail, local headline; clean and shippable.
+f8f7db	services	desktop	7	Real lifestyle photo with overlapping text card, chip row; stray decorative stripes and floating badge add clutter.
+de4dd7	services	desktop	7	Tidy 3x2 card grid with 3D object renders; standard and well aligned, low ambition.
+2be75e	services	desktop	7	Same card grid; clean, consistent, plain.
+15e640	services	desktop	7	Even 3x2 grid, consistent 3D character set cropped at card base; big empty band above heading, all cards same weight, characters read AI-generated.
+3b3fae	services	phone	7	Clean 2-col tile grid, characters scale well, chip rail hints scroll; tiles identical so no lead.
+f6e854	services	phone	6	Narrow photo cards with labels breaking across lines; cramped.
+0d9d0c	services	phone	6	Visible scrollbar, crowded chips, image pushed far down.
+9922fb	services	phone	7	Neat 3-col icon tiles, consistent.
+9d2c80	services	phone	5	Clipped icon strip, no structure.
+a9d76f	howitworks	desktop	9	Rich, credible product UI (receipt, dashboard table) layered over gradient art; precise detail.
+a2bff5	howitworks	desktop	9	Two-tone headline, restrained diagram UI and dotted globe; calm, exact spacing.
+592e90	howitworks	desktop	7	Clean phone mock on brand block, condensed headline; skeleton placeholders and generous dead space.
+fa8fc2	howitworks	desktop	8	Fine data-viz with fading edges; crop mid-scroll leaves the lower half empty.
+8712e7	howitworks	desktop	9	Accordion list paired with live account UI, cursor, typographic money; quiet depth.
+415f1c	howitworks	desktop	7	Same phone-on-blue pattern; simple and clear, low craft ceiling.
+e1f98c	howitworks	desktop	9	Two-column head, overlapping roadmap and chart panes, exemplary dark surface handling.
+5efa94	howitworks	desktop	9	Best-in-class product UI drawing: terminal, checkout, usage chart on gradient fields.
+5f3907	howitworks	desktop	9	Bento of product moments with card, form and globe; consistent corner and type system.
+e93f0e	howitworks	desktop	9	Same diagram pair with captions; tight rhythm.
+9e87a1	howitworks	desktop	7	Credible product UI (chat, itemized quote, progress tracker with real proof photo); but all panels share one flat dark grey, step 1/2 cards have dead space, step 3 text floats mid-height, numerals small.
+2330bd	howitworks	desktop	9	Accordion with large live dashboard, cursor, fine numerics.
+91050b	howitworks	desktop	7	Phone-on-blue step; clear, plain.
+11769a	howitworks	phone	8	Roadmap UI cropped intentionally above text; good dark execution.
+8baf7f	howitworks	phone	7	Stacks cleanly; UI is simple.
+2e037e	howitworks	phone	7	Stacks cleanly with legible UI and a real proof photo; long scroll, identical card treatments, numerals and headings slightly crowded.
+d236a8	howitworks	phone	7	Product UI shrinks to illegible thumbnails; dim.
+ad2b13	howitworks	phone	8	Bento converts to single column cleanly; UI becomes very small.
+335032	howitworks	phone	7	Phone-on-blue stacks fine; plain.
+ce6226	howitworks	phone	7	Same; consistent, plain.
+c81959	howitworks	phone	8	Diagrams survive at phone width, clean captions.
+6caba1	media	desktop	7	Big believable job footage with picture-in-picture inset and status chip; ~150px dead band above headline, chip floats loose, inset crowds right edge, frame softness.
+7a3295	media	desktop	9	Cinematic product render, perfect lighting and vignette.
+71f2c4	media	desktop	8	Bold brand film card with custom wordmark; confident, simple.
+4129c9	media	desktop	8	Real product screens with multiplayer cursors on a soft field; lively and precise.
+867157	media	phone	6	Desktop composition shrunk to illegibility.
+dd8798	media	phone	8	Film card reframes well to portrait.
+502faa	media	phone	6	Large empty band above heading, inset clip dropped, image runs to the section edge with no bottom radius or breathing room.
+57c852	media	phone	8	Render crops well, holds impact.
+3b98ad	trust	desktop	8	Cutout portrait with illustrated overlay and floating status chips; lively, well composed list.
+925182	trust	desktop	8	Accordion beside a clean phone mock, soft arc background; restrained.
+42a9e1	trust	desktop	9	Tactile rendered metaphors (bar, fingerprint, toggles); excellent material depth.
+4dc2a7	trust	desktop	7	Clean photo/text split card with good promise list; photo reads staged/generated, chips sit on faces' edges of frame, right column bottom-heavy space.
+4fc834	trust	desktop	9	Proof as live product UI (rate comparison bars); bold, unambiguous.
+c9ad61	trust	desktop	8	Excellent dusk photography, diagonal split; copy block small.
+495d0e	trust	desktop	9	Same comparison card, tight and legible.
+0356ec	trust	desktop	6	Faded press logo strip; tidy but weightless.
+8f4066	trust	phone	9	Comparison UI reflows natively, numbers stay dominant.
+d91ea3	trust	phone	5	Two washed-out logos, no structure.
+9ce333	trust	phone	6	Phone mock dropped, leaving loose text with big gaps.
+92607e	trust	phone	7	Tidy card, strong heading; photo shrunk to a strip and both chips cover much of it.
+39c378	trust	phone	8	Renders survive reflow; long but handsome.
+806bee	reviews	desktop	7	Huge "29" numeral is a confident typographic anchor; review cards are legible but flat and same-grey, left column has a dead gap between subhead and source footer, no faces or texture.
+f6794d	reviews	desktop	7	Stats laid over warm lifestyle photo; photo reads staged, contrast of white type over it uneven.
+efabcd	reviews	desktop	7	Flag row bridging two fields is a nice detail; icon features generic.
+c68f46	reviews	desktop	6	Small accolade strip at low contrast, cramped and busy.
+cf4802	reviews	phone	7	Numeral and heading lock up neatly, horizontal card rail peeks correctly; cards tall with empty bottoms.
+a7ba53	reviews	phone	6	Marquee of accolades clipped at both edges, small type.
+7258fd	reviews	phone	7	Clean stack, flag row compacts well.
+d7ff42	reviews	phone	6	Stats over a cropped photo, cramped.
+02393f	business	desktop	7	Three spot illustrations with centered stacks; friendly, dated, ragged heading wraps.
+888dd0	business	desktop	7	Good photography in three cards; thick blue focus borders look dated.
+bfe0ff	business	desktop	8	Saturated brand panel, scoped-request UI overlapping a workshop photo, numbered steps; strong. Photo inset (24px) mismatches 56px text inset, large void between CTA and steps.
+45dc7f	business	desktop	7	Hand-and-tool photo trio is charming; inputs visually truncated on right, sparse.
+d64ae1	business	desktop	7	Serif headline over darkened photo card; muddy overlay, mid-transition.
+e1108a	business	desktop	8	Photo with illustrated overlay and earnings UI cards; lively depth (ignoring screen-share bar artifact).
+14e965	business	phone	7	Scattered photo collage around serif headline; energetic, a little busy.
+612248	business	phone	7	Reflows cleanly; inputs still edge-clipped.
+7161a4	business	phone	7	Panel and UI card reflow well, steps compact; photo inset only ~8px from panel edge vs 20px text gutter, very long.
+0b9b8c	business	phone	7	Carousel with pager, clean; dated border.
+0a96d7	business	phone	6	Illustration-left stacks with heavy, awkward heading wraps.
+6a31b3	faq	desktop	8	Clear two-column FAQ with open state, support card, good question size and dividers; slightly heavy top padding.
+79624a	faq	desktop	7	Clean long accordion with round plus buttons; monotonous.
+1bce47	faq	desktop	7	Subtle grid lines give structure; small type, sparse.
+110005	faq	desktop	7	Brand display heading over tidy accordion; long and uniform.
+a07d3e	faq	desktop	7	Minimal, precise accordion; nothing beyond basics.
+0660ab	faq	phone	7	Contained card list, consistent.
+995b4a	faq	phone	7	Minimal and precise.
+6d72f7	faq	phone	7	Bold heading, large tap targets; long.
+c59f9d	faq	phone	8	Open state, generous targets, support card closes it well.
+b95837	footer	desktop	7	Painted landscape header on frosted card; pleasant but template-generic.
+6dbb1a	footer	desktop	7	Dense, well-gridded link columns, signup row; utilitarian.
+6a946b	footer	desktop	8	Precise, restrained dark columns; immaculate rhythm.
+8e2c21	footer	desktop	7	Clear large-link grid; heavy and long.
+bedd97	footer	desktop	8	Atmospheric night-lake scene with closing CTA input, tidy columns; columns thin (2-link Businesses), scene lights a bit sparse/synthetic.
+96eefc	footer	desktop	7	Exhaustive link grid with hairline columns; orderly.
+77cbd3	footer	desktop	7	Compact dark columns with social row; neat, standard.
+875e3b	footer	phone	7	Scene and stacked CTA hold up; dead band under the scene, Company links split into an unlabeled second column.
+981bc9	footer	phone	6	One endless single-column list.
+ffa002	footer	phone	7	Two-column reflow, tidy.
+150203	footer	phone	7	Two-column reflow, large links; long.
+69899e	footer	phone	8	Clean two-column grid, even rhythm.

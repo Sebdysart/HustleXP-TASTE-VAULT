@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texture board, round L</title><style>
+@font-face { font-family: "Manrope"; src: url(fonts/manrope-latin-wght-normal.woff2) format("woff2"); font-weight: 200 800; }
+@font-face { font-family: "Archivo Condensed"; src: url(fonts/archivo-condensed-75.woff2) format("woff2"); font-weight: 700 800; }
+:root {
+  --canvas: #07060b; --inset: #0d0b14; --card: #1c1824; --raised: #26212f; --tile: #221d2b; --step: #110f16; --ui: #312a3d;
+  --line: rgba(255,255,255,0.08); --line-strong: rgba(255,255,255,0.14); --track: rgba(255,255,255,0.14);
+  --ink: #f5f4f2; --ink-muted: #d1ccd5; --ink-dim: #b5afbd; --ink-quiet: #8f899a;
+  --violet: #7b1afb; --on-violet-soft: #f1eaff; --lit: #b69cff; --lit-tint: rgba(182,156,255,0.14);
+  --lift: 0 24px 48px -12px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.35);
+  --display: "Archivo Condensed", "Manrope", system-ui, sans-serif;
+  --r-ctl: 10px; --r-card: 20px; --r-panel: 28px; --r-pill: 999px;
+  --ease: cubic-bezier(0.2,0,0,1);
+  /* round L, dashboard texture (textures.md) */
+  --hair-v: rgba(167,139,250,0.14);                 /* A2 */
+  --under: 0 20px 48px -38px rgba(0,0,0,0.95);      /* A3 */
+  --under-lg: 0 24px 60px -44px rgba(0,0,0,0.95);   /* A3 */
+}
+* { box-sizing: border-box; }
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+body { margin: 0; background: var(--canvas); color: var(--ink); font-family: "Manrope", system-ui, sans-serif; font-size: 16px; line-height: 1.55; font-weight: 500; -webkit-font-smoothing: antialiased; }
+code { font-family: inherit; font-weight: 600; color: var(--ink); }
+.wrap { width: min(1344px, calc(100% - 96px)); margin: 0 auto; }
+
+/* board chrome */
+.bh { padding: 56px 0 28px; border-bottom: 1px solid var(--line); }
+.bh h1 { font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
+.bh p { margin-top: 8px; max-width: 86ch; font-size: 15px; line-height: 1.55; color: var(--ink-dim); }
+.src { padding: 28px 0 36px; display: grid; grid-template-columns: 1.15fr 0.65fr 0.8fr 1.1fr; gap: 20px; align-items: start; border-bottom: 1px solid var(--line); }
+.src figure { display: grid; gap: 10px; }
+.src img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); }
+.src figcaption { font-size: 13px; line-height: 1.5; color: var(--ink-dim); }
+.src figcaption b { color: var(--ink); font-weight: 600; }
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.heads { padding: 32px 0 8px; }
+.heads h2 { font-size: 20px; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; }
+.heads ul { margin-top: 10px; display: grid; gap: 6px; font-size: 13px; line-height: 1.5; color: var(--ink-dim); }
+.heads li { padding-left: 14px; position: relative; }
+.heads li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 6px; height: 1px; background: var(--ink-quiet); }
+.row { padding: 28px 0 40px; border-top: 1px solid var(--line); margin-top: 24px; }
+.row > h3 { font-size: 15px; font-weight: 600; color: var(--ink-dim); margin-bottom: 18px; }
+.cell { min-width: 0; }
+.foot { padding: 24px 0 56px; font-size: 13px; line-height: 1.6; color: var(--ink-quiet); border-top: 1px solid var(--line); margin-top: 24px; }
+
+/* ===== shared K.1 primitives (work-full-k1/style.css) ===== */
+.title { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; }
+.label { font-size: 12px; line-height: 1.4; font-weight: 600; color: var(--ink-dim); }
+.ui-title { font-size: 16px; line-height: 1.35; font-weight: 600; letter-spacing: -0.005em; }
+.chip { flex: none; display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: var(--r-pill); font-size: 12px; font-weight: 600; line-height: 1; color: var(--ink-dim); white-space: nowrap; }
+.chip-lit { border-color: transparent; background: var(--lit-tint); color: var(--lit); }
+.check { position: relative; flex: none; width: 20px; height: 20px; display: grid; place-items: center; border-radius: var(--r-ctl); background: var(--lit-tint); color: var(--lit); }
+.check svg { width: 12px; height: 12px; }
+.card { border: 1px solid var(--line); border-radius: var(--r-card); background: var(--card); }
+.surface { border: 1px solid var(--line-strong); border-radius: var(--r-card); background: var(--raised); box-shadow: var(--lift); color: var(--ink); }
+.facts { display: grid; gap: 6px; font-size: 15px; line-height: 1.45; }
+.facts > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 10px; }
+.facts dt { color: var(--ink-dim); } .facts dd { color: var(--ink); }
+.q-act { margin-top: 18px; }
+.q-btn { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 48px; border: 1px solid var(--line-strong); border-radius: var(--r-pill); font-size: 15px; font-weight: 600; color: var(--ink); overflow: hidden; }
+.q-btn.is-ready { border-color: var(--lit); background: var(--lit-tint); }
+
+/* business request card (K.1 .req), on the violet field */
+.field { padding: 28px; border-radius: var(--r-panel); background: var(--violet); }
+.req { padding: 24px; }
+.req-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.req-when { font-size: 13px; font-weight: 600; color: var(--ink-dim); }
+.req .ui-title { margin-top: 14px; font-size: 20px; }
+.said { margin-top: 14px; padding: 12px 14px; border-radius: var(--r-ctl); background: var(--inset); }
+.said p:last-child { margin-top: 2px; font-size: 15px; line-height: 1.5; color: var(--ink); text-wrap: balance; }
+.req-scoped { margin-top: 16px; display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: 13px; }
+.req .facts { margin-top: 12px; }
+
+/* how it works, step 2 (K.1 .tile.t-quote) */
+.tile { position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 32px 32px 0; border-color: rgba(255,255,255,0.06); background: var(--step); }
+.t-num { font-family: var(--display); font-size: 64px; line-height: 1; font-weight: 800; color: var(--lit); font-variant-numeric: lining-nums; }
+.tile .title { margin-top: 20px; font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -0.015em; }
+.t-line { margin-top: 8px; color: var(--ink-dim); max-width: 40ch; text-wrap: balance; }
+.field-ui { position: relative; margin: 32px -32px 0; flex: 1; display: flex; justify-content: center; align-items: flex-end; padding: 0 32px; }
+.q-wrap { position: relative; width: 100%; margin: 0 0 56px; }
+.shot { width: 100%; border-color: rgba(255,255,255,0.16); background: var(--ui); box-shadow: var(--lift); }
+.quote-shot { padding: 26px 26px 44px; }
+.q-head { display: flex; align-items: center; gap: 12px; }
+.mono { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: var(--r-ctl); background: var(--lit-tint); color: var(--lit); font-size: 14px; font-weight: 600; letter-spacing: 0.02em; }
+.q-id { min-width: 0; }
+.q-name { font-size: 16px; line-height: 1.35; font-weight: 600; color: var(--ink); }
+.q-meta { font-size: 13px; line-height: 1.4; font-weight: 500; color: var(--ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.q-meta span + span::before { content: "\00B7"; margin: 0 6px; }
+.q-scope { margin-top: 14px; font-size: 15px; line-height: 1.45; color: var(--ink-muted); }
+.q-label { margin-top: 16px; font-size: 13px; }
+.q-amount { margin-top: 2px; font-family: var(--display); font-size: 56px; line-height: 1; font-weight: 800; letter-spacing: 0; font-variant-numeric: lining-nums proportional-nums; }
+.rows { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); display: grid; gap: 8px; font-size: 15px; line-height: 1.45; }
+.rows > div { display: flex; justify-content: space-between; gap: 12px; color: var(--ink-muted); }
+.rows dd { color: var(--ink); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.proof { position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 8px 18px 8px 8px; border: 1px solid var(--line-strong); border-radius: var(--r-pill); background: var(--raised); box-shadow: var(--lift); white-space: nowrap; }
+.proof .p-ic { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: var(--r-pill); background: var(--lit-tint); color: var(--lit); }
+.proof .p-ic svg { width: 18px; height: 18px; }
+.proof > span:last-child { display: grid; }
+.proof b { font-size: 14px; line-height: 1.3; font-weight: 600; color: var(--ink); }
+.proof small { font-size: 13px; line-height: 1.35; font-weight: 500; color: var(--ink-dim); }
+.proof.pq { left: 50%; bottom: -26px; transform: translateX(-50%); }
+
+/* services tile (K.1 .svc) */
+.svc { --fig: 270px; --fx: 120px; position: relative; display: flex; flex-direction: column; align-items: flex-start; height: 248px; overflow: hidden; padding: 28px 200px 28px 28px; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--tile); box-shadow: inset 0 1px 0 rgba(255,255,255,0.09); color: var(--ink); }
+.svc h3, .svc-d, .svc-foot { position: relative; z-index: 1; }
+.svc .title { font-size: 22px; line-height: 1.25; }
+.svc-d { margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--ink-dim); }
+.svc-foot { margin-top: auto; }
+.svc-cta { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: var(--r-pill); background: #ffffff; color: var(--canvas); font-size: 14px; font-weight: 600; }
+.svc img { position: absolute; z-index: 0; left: calc(100% - var(--fx)); bottom: calc(var(--fig) * -0.1475); width: var(--fig); height: var(--fig); max-width: none; transform: translateX(-50%); object-fit: contain;
+  filter: drop-shadow(0 -1px 0 rgba(255,255,255,0.42)) drop-shadow(0 10px 18px rgba(0,0,0,0.35)); }
+
+/* ===== treatment 2 and 3: dashboard texture (textures.md), K.1 colors kept ===== */
+/* D1 corner facet, flat fill (the source's clip-path, index.css:3848-3864, without its gradient) */
+:is(.t2,.t3) .req, :is(.t2,.t3) .tile, :is(.t2,.t3) .shot, :is(.t2,.t3) .svc { position: relative; isolation: isolate; }
+:is(.t2,.t3) .tile::after, :is(.t2,.t3) .shot::after, :is(.t2,.t3) .svc::after {
+  content: ""; position: absolute; z-index: -1; top: 0; right: 0; width: 9rem; height: 4.25rem; pointer-events: none;
+  clip-path: polygon(45% 0, 100% 0, 100% 100%, 0 100%); background: rgba(140, 70, 235, 0.07); border-top-right-radius: inherit; }
+:is(.t2,.t3) .svc::after { z-index: 0; }
+
+/* request card: B1 cap + body, A2 hairline, A3 under-shadow */
+:is(.t2,.t3) .req { padding: 0; overflow: hidden; border-color: var(--hair-v); background: var(--card); box-shadow: var(--under-lg); }
+:is(.t2,.t3) .req-cap { position: relative; padding: 20px 24px 18px; border-bottom: 1px solid rgba(255,255,255,0.065);
+  background: linear-gradient(125deg, #2e223e 0%, var(--raised) 55%, #221d2a 100%); }   /* A1/B1 tonal cap ⚠ gradient */
+:is(.t2,.t3) .req-cap::after { content: ""; position: absolute; right: 24px; bottom: -1px; width: 4rem; height: 2px; background: var(--lit); } /* B1 facet underline, flat */
+:is(.t2,.t3) .req-body { padding: 18px 24px 24px; }
+:is(.t2,.t3) .req .said { margin-top: 0; border: 1px solid rgba(255,255,255,0.055); }                      /* B2 edged well */
+:is(.t2,.t3) .chip-lit { border-color: rgba(182,156,255,0.22); }                                           /* F4 edge + fill pill */
+:is(.t2,.t3) .check { border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(196,181,253,0.16); }            /* B3 icon well */
+:is(.t2,.t3) .req .facts { gap: 0; margin-top: 12px; border-top: 1px solid rgba(255,255,255,0.07); }      /* C1 ruled rows */
+:is(.t2,.t3) .req .facts > div { padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+
+/* how it works step: A1 tonal tile, A2/A3, E1 stage bar, B1 cap inside the quote, C1 rows */
+:is(.t2,.t3) .tile { border-color: rgba(255,255,255,0.075); background: linear-gradient(155deg, #181222 0%, var(--step) 46%, #0c0b10 100%); box-shadow: var(--under-lg); } /* ⚠ */
+:is(.t2,.t3) .t-text { position: relative; }
+:is(.t2,.t3) .t-text::before { content: ""; position: absolute; left: -32px; top: 2px; width: 2px; height: 62px; background: var(--violet); }   /* E1, flat */
+:is(.t2,.t3) .shot { padding: 0 0 44px; overflow: visible; border-color: var(--hair-v); box-shadow: var(--under); background: linear-gradient(155deg, #392c4e 0%, var(--ui) 45%, #262130 100%); } /* ⚠ */
+:is(.t2,.t3) .q-cap { padding: 18px 22px 16px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+:is(.t2,.t3) .quote-shot > :not(.q-cap) { margin-left: 22px; margin-right: 22px; }
+:is(.t2,.t3) .mono { border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(196,181,253,0.16); }           /* B3 */
+:is(.t2,.t3) .q-amount { font-variant-numeric: tabular-nums lining-nums; }                                   /* F2 */
+:is(.t2,.t3) .rows { gap: 0; padding-top: 0; }
+:is(.t2,.t3) .rows > div { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }               /* C1 */
+:is(.t2,.t3) .proof { border-color: var(--hair-v); box-shadow: var(--under), 0 2px 6px rgba(0,0,0,0.35); }
+:is(.t2,.t3) .proof .p-ic { box-shadow: inset 0 0 0 1px rgba(196,181,253,0.16); }
+
+/* services tile: A1 tonal, A2, A3, C1 footer rule */
+:is(.t2,.t3) .svc { border-color: var(--hair-v); background: linear-gradient(145deg, #2a1f3a 0%, var(--tile) 46%, #1a1621 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), var(--under); } /* ⚠ */
+:is(.t2,.t3) .svc-foot { align-self: stretch; padding-top: 14px; border-top: 1px solid rgba(167,139,250,0.10); }
+
+/* ===== treatment 3: sign-in "smoked glass" buttons (index.css:9036-9330, values as computed on /sign-in) ===== */
+.t3 .q-btn, .t3 .svc-cta {
+  position: relative; isolation: isolate; overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.105); border-radius: 999px;
+  background: linear-gradient(-75deg, rgba(255,255,255,0.012) 0%, rgba(0,0,0,0.19) 42%, rgba(0,0,0,0.29) 56%, rgba(255,255,255,0.01) 100%), rgba(2,2,5,0.28);
+  -webkit-backdrop-filter: blur(13px) saturate(126%); backdrop-filter: blur(13px) saturate(126%);
+  box-shadow: inset 0 0.125em 0.125em rgba(255,255,255,0.048), inset 0 -0.125em 0.125em rgba(0,0,0,0.52),
+    0 0.25em 0.125em -0.125em rgba(255,255,255,0.095), inset 0 0 0.1em 0.22em rgba(0,0,0,0.18), 0 0.46em 1.25em -0.62em rgba(0,0,0,0.92);
+  color: rgba(255,255,255,0.92); font-size: 14px; font-weight: 700; line-height: 1;
+}
+.t3 .q-btn::before, .t3 .svc-cta::before {
+  content: ""; position: absolute; z-index: 1; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: conic-gradient(from -75deg at 50% 50%, rgba(255,255,255,0.46) 0deg, rgba(255,255,255,0.05) 17deg, transparent 28deg 144deg,
+    rgba(255,255,255,0.34) 180deg, rgba(255,255,255,0.04) 197deg, transparent 214deg 340deg, rgba(255,255,255,0.46) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+  box-shadow: inset 0 0 0 0.5px rgba(0,0,0,0.55); opacity: 0.7;
+}
+.t3 .q-btn::after, .t3 .svc-cta::after {
+  content: ""; position: absolute; z-index: 2; inset: 1px; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(-45deg, transparent 0%, transparent 37%, rgba(255,255,255,0.035) 42%, rgba(255,255,255,0.105) 48%, rgba(255,255,255,0.032) 53%, transparent 59%, transparent 100%);
+  background-size: 210% 210%; background-position: 0% 50%; mix-blend-mode: screen; opacity: 0.68;
+}
+.t3 .q-btn > span, .t3 .svc-cta > span { position: relative; z-index: 3; }
+.t3 .q-btn.is-ready { border-color: rgba(255,255,255,0.16); }
+.t3 .svc-cta { height: 40px; padding: 0 18px; }
+
+@media (max-width: 700px) {
+  .wrap { width: calc(100% - 32px); }
+  .bh h1 { font-size: 22px; }
+  .src { grid-template-columns: 1fr 1fr; }
+  .cols { grid-template-columns: 1fr; gap: 28px; }
+  .heads .cols { gap: 20px; }
+  .row .cols > .cell::before { content: attr(data-t); display: block; margin-bottom: 10px; font-size: 13px; font-weight: 600; color: var(--ink-dim); }
+  .field { padding: 16px; }
+}
+</style></head>
+<body><main class="wrap">
+<header class="bh"><h1>Texture board for round L: three landing objects, three treatments, same colors</h1>
+<p>Left: round K.1 as built. Middle: the business dashboard’s texture (codes refer to textures.md). Right: the same plus the sign-in page’s “Continue with” buttons (live.md). Fills, type, radii and copy stay as K.1 throughout; only edges, light, layering and button material change. ⚠ marks what the current landing rules ban (gradients, glass), for the founder to unlock or not. Every price, place and business is example data from the round K.1 page.</p></header>
+<section class="src" aria-label="Sources">
+  <figure><img src="live/signin-buttons-1440.png" alt="Live sign-in: Continue with Google and Apple, and the email field" width="1152" height="552"><figcaption><b>Sign-in, live.</b> Smoked-glass pills: a 1px rim that catches light at two corners, a dark band, a tight drop. Treatment 3 uses these.</figcaption></figure>
+  <figure><img src="dash/crop-dash-tile.png" alt="Business dashboard: Open quotes tile" width="652" height="370"><figcaption><b>Dashboard tile.</b> A tonal diagonal surface, 14% violet edge, icon well, tight under-shadow.</figcaption></figure>
+  <figure><img src="dash/crop-dossier.png" alt="Business proposal: What you're quoting dossier" width="784" height="742"><figcaption><b>Job dossier.</b> A cap and body in two tones split by a hairline, with an angled light sheet and a 2px facet on the cap.</figcaption></figure>
+  <figure><img src="dash/crop-task-exec.png" alt="Business task: Ready to begin workflow panel" width="1604" height="1182"><figcaption><b>Task panel.</b> The tracker sits in an edged well; a 1px stage bar runs beside the action; a ruled strip closes the panel. (The ring on “Start task” is the demo’s guide, not the product.)</figcaption></figure>
+</section>
+<section class="heads"><div class="cols"><div class="cell"><h2>1. Round K.1, as built</h2><ul><li>Flat fills: request card <code>#26212F</code>, step tile <code>#110F16</code>, quote card <code>#312A3D</code>, service tile <code>#221D2B</code></li><li>Edges at 14–16% white; step tile edge at 6%</li><li>Large all-round shadow <code>0 24px 48px -12px</code> (the <code>--lift</code> token)</li><li>Outlined pill buttons; a white pill on services</li></ul></div><div class="cell"><h2>2. Dashboard texture, same colors</h2><ul><li>A1 tonal diagonal surface in each card’s own hue ⚠ gradient</li><li>A2 violet hairline at 14% <code>#A78BFA</code>; A3 tight under-shadow <code>0 20px 48px -38px</code></li><li>B1 cap + body: the head strip uses <code>#26212F</code>, the body <code>#1C1824</code>, split by a 6.5% hairline</li><li>B2 edged well, B3 icon well, C1 ruled rows, D1 corner facet (flat), E1 2px stage bar (flat), F4 edge-plus-fill pill</li></ul></div><div class="cell"><h2>3. Dashboard texture + sign-in buttons</h2><ul><li>Everything in 2</li><li>Buttons use the sign-in “smoked glass”: 1px <code>rgba(255,255,255,.105)</code> edge, a −75° dark band over <code>rgba(2,2,5,.28)</code>, top and bottom insets, a conic rim and a tight drop ⚠ gradient</li><li><code>backdrop-filter</code> is kept as in the source; it has no visible effect over an opaque card ⚠ glass</li><li>The white “Get a quote” pill becomes smoked glass: the one color change, because the sign-in style has no light variant</li></ul></div></div></section>
+<section class="row"><h3>Business request card (on the violet field, as in “Run a service business on the Eastside?”)</h3><div class="cols"><div class="cell t1" data-t="1. Round K.1, as built"><div class="field"><section class="req surface" aria-label="Example: a new request, as the business sees it">
+  <div class="req-cap"><div class="req-top"><span class="chip chip-lit">New request</span><span class="req-when">Bellevue 98004</span></div>
+  <h3 class="ui-title">Assemble a 6 ft bookshelf</h3></div>
+  <div class="req-body">
+  <div class="said"><p class="label">The customer wrote</p><p>“I need a flat-pack bookshelf put together in my living room.”</p></div>
+  <p class="label req-scoped"><span class="check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Scoped by HustleXP</p>
+  <dl class="facts"><div><dt>Item</dt><dd>Flat-pack bookshelf, about 6 ft tall</dd></div><div><dt>Room</dt><dd>Living room</dd></div><div><dt>Materials</dt><dd>Wall strap (in the box)</dd></div><div><dt>Timing</dt><dd>Sat, Dec 5, morning</dd></div></dl>
+  <div class="q-act"><span class="q-btn"><span>Send a quote</span></span></div></div>
+</section></div></div><div class="cell t2" data-t="2. Dashboard texture, same colors"><div class="field"><section class="req surface" aria-label="Example: a new request, as the business sees it">
+  <div class="req-cap"><div class="req-top"><span class="chip chip-lit">New request</span><span class="req-when">Bellevue 98004</span></div>
+  <h3 class="ui-title">Assemble a 6 ft bookshelf</h3></div>
+  <div class="req-body">
+  <div class="said"><p class="label">The customer wrote</p><p>“I need a flat-pack bookshelf put together in my living room.”</p></div>
+  <p class="label req-scoped"><span class="check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Scoped by HustleXP</p>
+  <dl class="facts"><div><dt>Item</dt><dd>Flat-pack bookshelf, about 6 ft tall</dd></div><div><dt>Room</dt><dd>Living room</dd></div><div><dt>Materials</dt><dd>Wall strap (in the box)</dd></div><div><dt>Timing</dt><dd>Sat, Dec 5, morning</dd></div></dl>
+  <div class="q-act"><span class="q-btn"><span>Send a quote</span></span></div></div>
+</section></div></div><div class="cell t3" data-t="3. Dashboard texture + sign-in buttons"><div class="field"><section class="req surface" aria-label="Example: a new request, as the business sees it">
+  <div class="req-cap"><div class="req-top"><span class="chip chip-lit">New request</span><span class="req-when">Bellevue 98004</span></div>
+  <h3 class="ui-title">Assemble a 6 ft bookshelf</h3></div>
+  <div class="req-body">
+  <div class="said"><p class="label">The customer wrote</p><p>“I need a flat-pack bookshelf put together in my living room.”</p></div>
+  <p class="label req-scoped"><span class="check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Scoped by HustleXP</p>
+  <dl class="facts"><div><dt>Item</dt><dd>Flat-pack bookshelf, about 6 ft tall</dd></div><div><dt>Room</dt><dd>Living room</dd></div><div><dt>Materials</dt><dd>Wall strap (in the box)</dd></div><div><dt>Timing</dt><dd>Sat, Dec 5, morning</dd></div></dl>
+  <div class="q-act"><span class="q-btn"><span>Send a quote</span></span></div></div>
+</section></div></div></div></section>
+<section class="row"><h3>How it works, step 2 tile with its quote card</h3><div class="cols"><div class="cell t1" data-t="1. Round K.1, as built"><div class="tile card t-quote">
+  <div class="t-text"><p class="t-num">2</p><h3 class="title">Approve the quote</h3><p class="t-line">A local business sends its quote. You choose.</p></div>
+  <div class="field-ui"><div class="q-wrap">
+    <div class="shot surface quote-shot">
+      <div class="q-cap"><div class="q-head"><span class="mono">BA</span><div class="q-id"><p class="q-name">Bellevue assembly business</p><p class="q-meta"><span>Insured</span><span>Quote reviewed by HustleXP</span></p></div></div></div>
+      <p class="q-scope">Assemble and anchor with the included wall strap</p>
+      <p class="label q-label">Quote before tax</p><p class="q-amount">$96.75</p>
+      <dl class="rows"><div><dt>Service price</dt><dd>$90.00</dd></div><div><dt>HustleXP platform fee</dt><dd>$6.75</dd></div><div><dt>Timing</dt><dd>Sat, Dec 5, morning</dd></div></dl>
+      <div class="q-act"><span class="q-btn is-ready"><span>Choose this quote</span></span></div>
+    </div>
+    <p class="proof pq"><span class="p-ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Quote reviewed</b><small>By HustleXP, before you see it</small></span></p>
+  </div></div>
+</div></div><div class="cell t2" data-t="2. Dashboard texture, same colors"><div class="tile card t-quote">
+  <div class="t-text"><p class="t-num">2</p><h3 class="title">Approve the quote</h3><p class="t-line">A local business sends its quote. You choose.</p></div>
+  <div class="field-ui"><div class="q-wrap">
+    <div class="shot surface quote-shot">
+      <div class="q-cap"><div class="q-head"><span class="mono">BA</span><div class="q-id"><p class="q-name">Bellevue assembly business</p><p class="q-meta"><span>Insured</span><span>Quote reviewed by HustleXP</span></p></div></div></div>
+      <p class="q-scope">Assemble and anchor with the included wall strap</p>
+      <p class="label q-label">Quote before tax</p><p class="q-amount">$96.75</p>
+      <dl class="rows"><div><dt>Service price</dt><dd>$90.00</dd></div><div><dt>HustleXP platform fee</dt><dd>$6.75</dd></div><div><dt>Timing</dt><dd>Sat, Dec 5, morning</dd></div></dl>
+      <div class="q-act"><span class="q-btn is-ready"><span>Choose this quote</span></span></div>
+    </div>
+    <p class="proof pq"><span class="p-ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Quote reviewed</b><small>By HustleXP, before you see it</small></span></p>
+  </div></div>
+</div></div><div class="cell t3" data-t="3. Dashboard texture + sign-in buttons"><div class="tile card t-quote">
+  <div class="t-text"><p class="t-num">2</p><h3 class="title">Approve the quote</h3><p class="t-line">A local business sends its quote. You choose.</p></div>
+  <div class="field-ui"><div class="q-wrap">
+    <div class="shot surface quote-shot">
+      <div class="q-cap"><div class="q-head"><span class="mono">BA</span><div class="q-id"><p class="q-name">Bellevue assembly business</p><p class="q-meta"><span>Insured</span><span>Quote reviewed by HustleXP</span></p></div></div></div>
+      <p class="q-scope">Assemble and anchor with the included wall strap</p>
+      <p class="label q-label">Quote before tax</p><p class="q-amount">$96.75</p>
+      <dl class="rows"><div><dt>Service price</dt><dd>$90.00</dd></div><div><dt>HustleXP platform fee</dt><dd>$6.75</dd></div><div><dt>Timing</dt><dd>Sat, Dec 5, morning</dd></div></dl>
+      <div class="q-act"><span class="q-btn is-ready"><span>Choose this quote</span></span></div>
+    </div>
+    <p class="proof pq"><span class="p-ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Quote reviewed</b><small>By HustleXP, before you see it</small></span></p>
+  </div></div>
+</div></div></div></section>
+<section class="row"><h3>Services tile</h3><div class="cols"><div class="cell t1" data-t="1. Round K.1, as built"><div class="svc"><h3 class="title">Lawn care</h3><p class="svc-d">Mowing, edging and trimming</p><span class="svc-foot"><span class="svc-cta"><span>Get a quote</span></span></span><img src="img/04-landscaper.webp" alt="" width="320" height="320"></div></div><div class="cell t2" data-t="2. Dashboard texture, same colors"><div class="svc"><h3 class="title">Lawn care</h3><p class="svc-d">Mowing, edging and trimming</p><span class="svc-foot"><span class="svc-cta"><span>Get a quote</span></span></span><img src="img/04-landscaper.webp" alt="" width="320" height="320"></div></div><div class="cell t3" data-t="3. Dashboard texture + sign-in buttons"><div class="svc"><h3 class="title">Lawn care</h3><p class="svc-d">Mowing, edging and trimming</p><span class="svc-foot"><span class="svc-cta"><span>Get a quote</span></span></span><img src="img/04-landscaper.webp" alt="" width="320" height="320"></div></div></div></section>
+<p class="foot">Built from work-full-k1/style.css (treatment 1) and the product CSS cited in textures.md. Character image: assets/characters/04-landscaper.webp. The live hover on the smoked-glass buttons (1px lift, a light band sweeping once, the rim turning) can’t show in a still image; see live.md.</p>
+</main></body></html>

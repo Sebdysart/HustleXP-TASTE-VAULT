@@ -1,0 +1,109 @@
+id	section	score	reason
+ba9197	hero	8	Full-bleed warm interior photo, clean search card, stat row; polished, slightly generic layout.
+75227b	hero	6	Strong condensed headline and real product UI, but the right collage is crowded: chat panel, photo, quote card overlap; quote card runs off the bottom edge; heavy purple slab; left column ends with dead space.
+f60eb8	hero	7	Crisp form and photo mosaic with overlay card; restrained, but small type and cropped nav.
+8d3505	hero	6	Good input card and chips, legible; very long (hero runs 1600px), heavy purple frame, mockup stacks photo then UI tightly.
+4e4680	hero	5	Flat orange field, cramped headline, tiny fine print, empty lower half.
+f0fc6a	hero	7	Vivid brand colour and appetizing food photography framing a centered address field; headline type a little blunt.
+1e897f	hero	7	Custom illustrated lettering scales well to phone; clear two-CTA stack.
+587d3b	hero	8	Dark glass mega-menu with tidy icon grid and even rhythm; refined detail.
+a7bad1	hero	7	Photo overlay stays legible, search card well built; caption chip collides with scroll chevron.
+e6a7f6	hero	7	Minimal, crisp form; consistent radii; a little empty.
+afb676	hero	8	Tight pill nav, form and mosaic balanced, overlay card on photos; very clean.
+b5c01f	hero	7	Same DoorDash composition, strong colour and photography; type blunt.
+c7bf51	hero	8	Distinctive illustrated lettering, confident hierarchy, proof row and rating; memorable.
+3df8b9	services	5	Flat, consistent icon strip; no hierarchy beyond labels, minimal craft surface.
+8e9f32	services	8	Atmospheric dark bento with glowing surfaces and product snippets; good hierarchy, slightly generic agency look.
+b06c1b	services	5	Tidy 3x2 tiles, but characters are tiny and dark on dark, labels wrap unevenly, chip row truncates mid-word.
+a74edf	services	6	Clean dark tiles with 3D icons; plain, competent.
+6ea0fb	services	7	Localized headline, icon tabs, photo cards with legible overlays; good mobile scroller.
+2f8d54	services	6	Functional tabs and chips; visible scrollbar and outline chips feel utilitarian; nice warm photo.
+e97c43	services	7	Warm editorial photo with overlaid card; chip rows and stray corner graphics are plain.
+4a623f	services	4	Clipped icon row with no heading or affordance; minimal.
+10198f	services	8	Localized two-tone headline, tab rail, consistent photo cards with gradient labels; polished.
+8bd8fe	services	6	Confident headline and even grid, but tiles are big and mostly empty, characters small and pinned to bottom edges at uneven offsets, toy-like 3D figures; low tile contrast.
+50ae55	services	7	Consistent dark tiles, crisp 3D object icons, clear CTAs.
+e77f82	services	7	Same Uber tile system; clean and consistent.
+621258	services	8	Editorial type, strong architectural photography, refined bento; concept-shot, not a shipped page.
+70039e	howitworks	7	Clean split, bold display type, simple phone UI on brand slab; skeleton lines feel unfinished.
+2acd16	howitworks	9	Precise dark product drawing, roadmap and scatter chart with subtle depth; restrained type.
+5620ca	howitworks	9	Layered gradient bento, finely drawn checkout, card render and globe; consistent radii and rhythm.
+ec05ee	howitworks	9	Accordion beside real account table, superscript cents, soft spotlight depth; very refined.
+2d8ea6	howitworks	9	Dense, accurate dashboard and receipt UI over gradient line art; best-in-class product drawing.
+42f453	howitworks	8	Product flows simplified well for phone on warm grey panels; dotted grid and globe add depth.
+b74eb3	howitworks	9	Two-tone headline, workflow builder and dotted globe on warm panels; calm and exact.
+a05194	howitworks	9	Same Ramp layout; immaculate spacing and type.
+1fcf37	howitworks	8	Stripe bento stacked for phone; rich gradients and UI, some UI text very small and cropped.
+cb4d9a	howitworks	7	Dark product video frames shrink to near-illegible on phone; nice accordion type.
+f8bbb9	howitworks	6	Clear numbered steps with real product states, but card-in-card nesting, uniform dark surfaces with little depth, and 2000px of scroll.
+635dd5	howitworks	7	Simple phone mockup on blue slab, bold condensed type; clean, a little basic.
+6d60c1	howitworks	8	Faded Linear product art with tidy feature index; atmospheric, some content too faint.
+ab394d	howitworks	9	Device and checkout render with gradient light; exact UI typography.
+c362a7	howitworks	7	Credible chat, quote and proof-photo UI in a bento; but flat same-tone surfaces, tiny faint step numbers, dead space under card 2 and in card 3's right panel.
+164fd1	howitworks	9	Real accounts UI with cursor, soft vignette; elegant.
+65cedf	howitworks	7	Same Airtasker phone pattern; consistent and clear.
+b39f01	howitworks	7	Brand slab and phone mockup; competent, plain.
+26c4f9	howitworks	8	Roadmap art fades into copy on phone; atmospheric and precise.
+2f8f07	howitworks	7	Same Airtasker split; clean.
+9b5a8f	howitworks	7	Offer notification overlapping phone frame adds life; skeleton rows look unfinished.
+bea232	media	6	Crisp UI collage but cropped too tight on phone; elements tiny.
+f96536	media	6	Strong headline and a well-lit main clip, but the inset overhangs the main frame and section edge, margins differ left vs right, footage has a synthetic look.
+637b1d	media	8	Dramatic product render holds at phone size.
+91c4f2	media	7	Bold custom lettering on film still; poster-like, clear play control.
+cbbe9a	media	8	Brand lettering over film frame, contained rounded media, simple play pill.
+00831c	media	8	Multiplayer cursors and app screens composed with care; crisp, playful.
+1da656	media	9	Cinematic product render with controlled light; best-in-class.
+d11bd2	media	5	Inset photo collides with main clip and spills to the screen edge; status pill sits on the subject; cramped.
+ef1bf9	trust	7	Believable photo with status pills, strong display type, clean divided list; card fills phone well.
+18cfc4	trust	5	Washed-out press logo strip; tidy but low contrast and generic.
+17414f	trust	6	Plain text accordion with big gaps; readable, little craft.
+c0f6fe	trust	9	Soft tactile 3D illustrations explain each claim; quiet, exact type.
+0ff31b	trust	8	Same tactile cards stacked for phone; long but consistent.
+e23b94	trust	7	Clear accordion beside a phone UI with soft background shape; phone UI is sparse.
+e4f746	trust	7	Vivid editorial photo with angled split and loud display type; text column plain.
+6ddd3a	trust	8	Photo cutout with hand-drawn overlay and UI chips; distinctive, warm.
+f907eb	trust	9	Comparison UI as the proof itself: bold numerals, bar-length pills, clear win state.
+1de4b8	trust	4	Two faint logos, clipped; nearly nothing on screen.
+a1334d	trust	9	Heavy display headline into the live comparison card; confident and specific.
+a6563f	trust	8	Comparison card reflows well for phone; dense but legible.
+df8e91	trust	7	Good natural photo and large legible list, but pill text is tiny, the photo's 8px inset frame is inconsistent with the bare right column, and the panel is one flat tone.
+426cad	reviews	7	Flag row bridging the colour break, simple icon list; clean, generic.
+2a5408	reviews	5	Left column is a heading over 700px of void; three cards repeat the same four chips and an identical business footer; letter avatars; same reviewer twice reads thin.
+4c29a1	reviews	6	Stats over photo crop; small stars, legible enough.
+1ff082	reviews	7	Warm lifestyle photo carrying three stats; numbers fight a busy background a little.
+bb785b	reviews	6	Award strip in tiny type on gradient; credible but cramped, duplicated item.
+cb32e5	reviews	6	Award marquee clipped at both edges, tiny text; functional.
+09cef9	reviews	8	Flag chips bridging two fields with a toggle motif; clear three-up below.
+500444	reviews	5	Stacked cards legible but repetitive: same chips and same business footer three times, letter avatars, 1300px for three short quotes.
+6cc9a3	business	6	Illustrated spot icons with left-aligned copy; heavy headings crowd small phone.
+3aada7	business	7	Good candid photography in three-up; blue focus-style borders look accidental.
+1c436e	business	6	Friendly spot illustrations, centered; generic three-up with lots of empty space.
+f92dc2	business	7	Carousel card with pager controls; clean, good photo.
+314875	business	7	Violet field, photo with a well-structured request card overlapping it; heavy slab, photo slightly synthetic.
+e020c6	business	7	Serif headline over a scattered photo collage with doodles; lively, a bit busy.
+29a61d	business	7	Photo-illustration tool circles give personality; simple form below.
+cffc95	business	7	Same Thumbtack pro page; tidy centered form, playful tool circles.
+16185c	business	7	Cutout photo with drawn overlay and earning chips is well crafted; screen-share bar in capture, plain left column.
+2e9dfe	business	7	Elegant serif on darkened photo tile; minimal.
+6b24d1	business	7	Strong split: confident headline, workshop photo, request card overlapping it with real fields; lower-left quadrant empty, full-violet slab loud.
+282639	faq	7	Clean bordered accordion with brand-tinted chevrons; standard.
+ff27ae	faq	7	Heavy display title, generous rows, round plus buttons; confident.
+195049	faq	7	Minimal light accordion, precise hairlines; plain.
+c3001a	faq	7	Good split with first answer open, support card, readable rows; support card copy small and grey next to large questions.
+9e46d3	faq	7	Accordion on a dashed column grid; tidy, generic.
+971263	faq	7	Wise accordion reflows cleanly on phone; long but even.
+749cde	faq	7	Long even list; rhythm good, monotonous.
+1b8a8a	faq	7	Open first answer, crisp rows, support card at end; well sized for phone.
+679211	faq	7	Minimal accordion, crisp; plain.
+355c4c	footer	7	Gridded columns, newsletter capture, hairline frame; orderly, dense.
+dd9623	footer	7	Two-column dark link grid with clear group labels; tidy.
+e59549	footer	7	Six columns, muted labels, status dot; restrained and even.
+b7030c	footer	7	Painted landscape header in a glass frame over simple columns; charming concept, generic links.
+b7f4a5	footer	6	Single endless column of small links on phone; correct but exhausting.
+dfddfa	footer	7	Large legible two-column links with generous spacing.
+68379c	footer	8	Minimal five-column grid, exact spacing and muted tones; quiet polish.
+8fd132	footer	7	Night-lake scene with CTA card reads well on phone; link grid mixes column logic, scene lights look synthetic.
+520a6d	footer	8	Distinctive night-lake illustration with centered CTA, framed panel, aligned columns and legal row; most memorable footer in the pool, slightly stock-like scene.
+50d92f	footer	7	Even two-column link grid; clean, plain.
+b73b94	footer	7	Stripe link grid with vertical rules; dense but ordered.
+d0093d	footer	7	Four-column bright links on navy; legible, steady rhythm.

@@ -8,6 +8,9 @@ This vault is the brief for any HustleXP design work: what the UI should look an
 **The contract is [[DESIGN]]** (`DESIGN.md` v3, the same file as in the repo). Where a note disagrees with it, DESIGN wins. Martin leads the UI work and decides the page backgrounds.
 
 ## Before any design session
+## Full archive (GitHub)
+This page is the front door: notes, principles, tokens, the copy deck and the key references. The full archive lives in the private repo **[Sebdysart/HustleXP-TASTE-VAULT](https://github.com/Sebdysart/HustleXP-TASTE-VAULT)**. It holds every design round's build, the briefs, the critiques, the blind-judge verdicts, the latest landing source, the montage and footer videos, and the before/after screenshots. The repo has no file limit and keeps the history of every Keep Register change. When the page and the repo differ, the repo wins.
+
 Give the session this vault and have it read, in order:
 0. [[Round Protocol]] and [[Keep Register]]: how a round runs, and what is locked. Locked items beat every other note and every critic.
    The round workflow is also packaged as the **`ui-design-rounds` skill** in Claude. Invoke it ("run a design round on …") and it reads this vault first.

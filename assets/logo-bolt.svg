@@ -1,0 +1,10 @@
+<svg viewBox="0 0 24 32" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HustleXP">
+  <defs>
+    <linearGradient id="brandGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C084FC"/>
+      <stop offset="0.55" stop-color="#A855F7"/>
+      <stop offset="1" stop-color="#7E22CE"/>
+    </linearGradient>
+  </defs>
+  <path d="M14 0 L3 18 L11 18 L9 32 L21 13 L13 13 Z" fill="url(#brandGrad)"/>
+</svg>

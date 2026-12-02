@@ -56,6 +56,8 @@ Locked items. A builder, critic or judge may not change these. Only Sebastian un
 | Declined (O) | Gutter after-photo (P2), production port for now (P3) | O review |
 
 | Launch video (unlock) | **Video only:** sparkles and light sweeps allowed (founder, 2026-12-01). Violet field and 16:9 / 9:16 left to Claude ("whatever makes a more premium launch video"). The website keeps the rules below | 2026-12-01 |
+| Launch video v2 (baseline) | 21 s, 16:9, 1080p. Scenes: A open headline (dark), B real customer app intake on a phone (violet), C "A local business sends its quote. You choose." (dark), D real app quote screen + Accept (violet), E trust titles + HustleXP icons (dark), F end card. Synthesized music and sound design. Nothing locked yet: every scene is open for round V1's form | 2026-12-01 |
+| Launch video content rules | Real app UI only (site + `hustlexp-mobile`) with illustrative data; "Businesses and prices are illustrative." on any business/price shot; no App Store/Play claim until live; first-job offer out until the checkout waiver ships | 2026-12-01 |
 | Launch video bar | Founder references: fomo's "replay share cards" and "profile feeds" films (18–22 s, one feature, product UI as hero objects, 3D camera, motion blur, kinetic type, color field alternating with dark) | 2026-12-01 |
 
 ## Rules (always)

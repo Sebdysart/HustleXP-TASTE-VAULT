@@ -94,3 +94,7 @@ Related: [[Landing Page]] · [[Voice in UI]] · [[Product States]]
 - **AI orb:** the demo shows the product's animated orb (IntakeOrb) as HustleXP's identity in the chat.
 - 2026-11-24: gutter cleaning is a live service (founder)
 - 2026-11-24: founder confirmed the Nextdoor reviewers (Julie F., Dennis W.) have no connection to the team.
+
+## Launch video (v2, 2026-12-01)
+Approved lines reused as-is: the headline; "A local business sends its quote. You choose." (Step 2, locked); the three trust titles; "Businesses and prices are illustrative."; "Describe your task" + hustlexp.app; the service area line.
+**[proposed]** captions written for the video, waiting on Sebastian: "Describe it." · "Answer a question or two." · "Ready for a quote." · "Approve it."

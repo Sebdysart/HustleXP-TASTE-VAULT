@@ -25,6 +25,16 @@ How every design round runs from round L on. It exists for two reasons:
 10. **Hygiene gates.** Scanner 0, rendered contrast 0 fails, 44px targets, visible focus, reduced motion, no horizontal scroll, overlap 0, clean console, page weight.
 11. **Publish.** Publish the preview, with a before/after for each changed section and the next questionnaire. Back to step 2.
 
+## Video rounds (launch video, from 2026-12-01)
+The same loop, with scenes in place of sections. Started on Sebastian's ask: "can we use the same workflow we for refining/upgrading the UI on this launch video?"
+- **Sections = scenes.** The launch film is cut into named scenes (v2: A open, B app intake, C statement, D quote, E trust, F end card, plus Sound). Each gets a Keep / Tweak / Rework verdict on the form.
+- **Baseline.** Key frames per scene go to `09-Prototypes/launch-video/<version>/frames/`, plus a small preview file (under 3 MB) in the same folder. The full 1080p master stays out of the repo.
+- **Before/After.** The preview page plays the previous version and the new one, with scene markers, so Sebastian compares cuts while watching.
+- **References.** `05-References/video/` ([[Video References]]): the fomo films he set as the bar. The blind judge pools our scene frames with the reference frames, at the same size, under random IDs.
+- **Regression guard.** The film is rendered from `11-Source/launch-video/` on a virtual clock, so every frame is reproducible. A locked scene must render frame-identical (0% changed) at its sampled timestamps; any change the brief didn't ask for is reverted.
+- **Honest content in video.** Product UI comes from the real apps (the site and `hustlexp-mobile`) with illustrative sample data, never mockups. "Businesses and prices are illustrative." is on screen whenever a business or price shows. No captions or names on generated footage. No App Store or Play claims until the apps are live there. The first-job offer stays out until checkout waives the fee.
+- **Sound** is its own row on the form (keep / tweak / replace with Sebastian's track / none). Claude can't listen to audio, so Sebastian's ear is the only check on it.
+
 ## Scores
 - **Sebastian's score** (1–10) is the record. The target is 9.5.
 - **The judge's number** is the gap to the reference average: Uber, Thumbtack and Airtasker for marketplaces; Stripe, Ramp, Mercury and Wise for fintech. The page passes the bar when the gap is 0 or better against both groups. Both scores are reported every round.

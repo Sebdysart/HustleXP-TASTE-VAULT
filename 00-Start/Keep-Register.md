@@ -55,6 +55,9 @@ Locked items. A builder, critic or judge may not change these. Only Sebastian un
 | Proof photos | Product /demo photos (TV, faucet, cleaning) and the gutter clip crop approved for the Done stage | O review |
 | Declined (O) | Gutter after-photo (P2), production port for now (P3) | O review |
 
+| Launch video (unlock) | **Video only:** sparkles and light sweeps allowed (founder, 2026-12-01). Violet field and 16:9 / 9:16 left to Claude ("whatever makes a more premium launch video"). The website keeps the rules below | 2026-12-01 |
+| Launch video bar | Founder references: fomo's "replay share cards" and "profile feeds" films (18–22 s, one feature, product UI as hero objects, 3D camera, motion blur, kinetic type, color field alternating with dark) | 2026-12-01 |
+
 ## Rules (always)
 - No glows, glass blur, sparkles or eyebrows. Gradients only as unlocked above.
 - No invented numbers, ratings or reviews.

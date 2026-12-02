@@ -51,10 +51,11 @@ class Api:
             elif req.post_data: inp = json.loads(req.post_data)
         except Exception: pass
         self.seen.append((proc, inp))
+        known = proc in self.fixtures
         fx = self.fixtures.get(proc)
         if callable(fx): fx = fx(inp)
-        if self.log: print('API', proc, json.dumps(inp)[:200], '->', 'fixture' if fx is not None else 'MISSING', flush=True)
-        if fx is None:
+        if self.log: print('API', proc, json.dumps(inp)[:200], '->', 'fixture' if known else 'MISSING', flush=True)
+        if not known:
             return route.fulfill(status=404, body=json.dumps({'error': {'message': 'not in film fixtures', 'data': {'code': 'NOT_FOUND'}}}), headers={'content-type': 'application/json', 'access-control-allow-origin': '*'})
         route.fulfill(status=200, body=json.dumps({'result': {'data': fx}}), headers={'content-type': 'application/json', 'access-control-allow-origin': '*'})
 

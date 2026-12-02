@@ -1,6 +1,6 @@
 import mimetypes, os, re
 from urllib.parse import urlparse, unquote
-APP_ROOT = '/home/claude/mobile-web'
+APP_ROOT = os.environ.get('APP_ROOT', '/home/claude/mobile-web')
 APP = 'https://app.local'
 mimetypes.add_type('application/javascript', '.js'); mimetypes.add_type('font/ttf', '.ttf')
 
@@ -28,7 +28,7 @@ def _resolve(p):
 
 def serve_app(route):
     p = unquote(urlparse(route.request.url).path)
-    f = _resolve(p)
+    f = ('/home/claude/launch-video/film-assets/' + p[len('/film/'):]) if p.startswith('/film/') else _resolve(p)
     route.fulfill(status=200, body=open(f, 'rb').read(), headers={'content-type': mimetypes.guess_type(f)[0] or 'application/octet-stream'})
 
 def setup_app(ctx):

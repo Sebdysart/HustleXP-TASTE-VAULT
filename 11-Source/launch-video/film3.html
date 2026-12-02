@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>film3</title>
+<script type="importmap">{"imports":{"three":"/lv/node_modules/three/build/three.module.js","three/addons/":"/lv/node_modules/three/examples/jsm/"}}</script>
+<style>
+@font-face { font-family: "Geist"; src: url(/lv/geist.woff2) format("woff2"); font-weight: 480 640; }
+@font-face { font-family: "Manrope"; src: url(/lv/manrope-variable.ttf) format("truetype"); font-weight: 200 800; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #07060B; color: #fff; -webkit-font-smoothing: antialiased; font-family: Manrope, system-ui, sans-serif; }
+.layer { position: absolute; inset: 0; overflow: hidden; }
+#dark { background: radial-gradient(100% 85% at 50% 40%, #100c19 0%, #07060B 70%); }
+#violet { background: radial-gradient(125% 110% at 50% 22%, #8048ff 0%, #5c22ee 42%, #3f12c8 76%, #2c0b93 100%); }
+#violet i { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.05); }
+.kin { position: absolute; font-family: Geist, Manrope, system-ui, sans-serif; font-weight: 560; color: #fff; letter-spacing: -0.035em; line-height: 1.02; white-space: nowrap; }
+.kin span { display: inline-block; margin-right: 0.24em; will-change: transform, filter, opacity; }
+.hd { background-image: linear-gradient(116deg, #6a3aff 0%, #7242ff 37.7%, #9a37fb 38.3%, #a849fb 73.7%, #e4b2fa 74.3%, #efcbfc 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.06em; }
+/* phone */
+#phone { position: absolute; left: 0; top: 0; width: 425px; height: 884px; transform-origin: 50% 50%; }
+#phone .body { position: absolute; inset: 0; border-radius: 74px; background: linear-gradient(145deg, #3a3842 0%, #1c1b21 38%, #2a2930 62%, #121116 100%);
+  box-shadow: 0 60px 120px -30px rgba(10,4,40,0.55), 0 0 0 1px rgba(255,255,255,0.10) inset, 0 0 0 2px #0c0b10 inset; }
+#phone .bezel { position: absolute; left: 10px; top: 10px; right: 10px; bottom: 10px; border-radius: 64px; background: #000; }
+#phone .screen { position: absolute; left: 16px; top: 16px; width: 393px; height: 852px; border-radius: 58px; overflow: hidden; background: rgb(7,7,11); }
+#phone .screen img { position: absolute; left: 0; top: 59px; width: 393px; height: 759px; }
+#phone .sb { position: absolute; left: 0; right: 0; top: 0; height: 59px; }
+#phone .sb .time { position: absolute; left: 50px; top: 19px; font: 600 17px/22px Manrope, system-ui, sans-serif; color: #fff; letter-spacing: -0.2px; }
+#phone .sb svg { position: absolute; top: 22px; }
+#phone .island { position: absolute; left: 50%; top: 11px; width: 124px; height: 36px; margin-left: -62px; border-radius: 20px; background: #000; }
+#phone .homebar { position: absolute; left: 50%; bottom: 9px; width: 136px; height: 5px; margin-left: -68px; border-radius: 3px; background: rgba(255,255,255,0.55); }
+#phone .glare { position: absolute; inset: 16px; border-radius: 58px; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,0) 40%, rgba(255,255,255,0.10) 50%, rgba(255,255,255,0) 60%); opacity: 0; }
+#phone .btn { position: absolute; background: #2a2930; border-radius: 3px; }
+.spark { position: absolute; left: 0; top: 0; width: 40px; height: 40px; margin: -20px 0 0 -20px; opacity: 0; }
+#note { position: absolute; right: 64px; bottom: 44px; font: 600 27px/1.3 Manrope, system-ui, sans-serif; color: rgba(244,241,250,0.92); opacity: 0; white-space: nowrap; }
+/* trust row */
+#trust { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; justify-content: center; align-items: center; gap: 92px; }
+#trust .t { display: flex; flex-direction: column; align-items: center; gap: 30px; }
+#trust svg { width: 108px; height: 108px; --ic-plane: #7d22f7; --ic-line: #e6b6fb; }
+#trust p { font-family: Geist, Manrope, sans-serif; font-weight: 560; font-size: 56px; letter-spacing: -1.8px; }
+/* end */
+#lock { position: absolute; left: 0; right: 0; top: 226px; display: flex; justify-content: center; align-items: center; gap: 4px; }
+#lock img { width: 124px; height: 124px; }
+#lock span { font-weight: 800; font-size: 88px; letter-spacing: -4.8px; line-height: 1; color: rgb(247,245,249); }
+#end-h { position: absolute; left: 0; right: 0; top: 430px; text-align: center; font-family: Geist, Manrope, sans-serif; font-weight: 560; font-size: 92px; letter-spacing: -3.6px; line-height: 1.02; }
+#end-cta { position: absolute; left: 0; right: 0; top: 652px; display: flex; justify-content: center; align-items: center; gap: 32px; }
+.pill { height: 76px; padding: 0 40px; border-radius: 999px; background: rgb(123,26,251); box-shadow: rgba(255,255,255,0.14) 0 1px 0 0 inset; color: #fff; font-size: 27px; font-weight: 600; display: flex; align-items: center; }
+.url { font-size: 30px; font-weight: 600; letter-spacing: -0.3px; }
+#end-area { position: absolute; left: 0; right: 0; top: 950px; display: flex; justify-content: center; align-items: center; gap: 12px; font-size: 21px; color: rgb(209,204,213); }
+#end-area svg { width: 22px; height: 22px; }
+#black { background: #000; opacity: 0; }
+canvas.layer { width: 1920px; height: 1080px; }
+.eyebrow { position: absolute; font: 600 30px/1 Manrope, system-ui, sans-serif; letter-spacing: 0.01em; color: #cdb8ff; white-space: nowrap; }
+.eyebrow span { display: inline-block; margin-right: 0.3em; }
+#trust1 { position: absolute; inset: 0; }
+#trust1 p { position: absolute; left: 900px; top: 0; font-family: Geist, Manrope, sans-serif; font-weight: 560; font-size: 88px; letter-spacing: -2.6px; line-height: 1.04; white-space: nowrap; }
+#stores { position: absolute; left: 0; right: 0; top: 770px; display: flex; justify-content: center; align-items: center; gap: 22px; }
+#stores .slot { height: 60px; border-radius: 12px; border: 2px dashed rgba(255,255,255,0.38); display: flex; align-items: center; justify-content: center;
+  font: 600 16px/1 Manrope, system-ui, sans-serif; color: rgba(255,255,255,0.62); letter-spacing: 0.02em; }
+</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" class="hx-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <!-- Round O: lifted out of the Nextdoor section to the top of the page (the trust section uses the set now, and the
+       Merged variant hides the Nextdoor section; a mask inside display:none stops drawing). Round O adds the 20 px
+       reviewed and insured drawings for the trust chips.
+       HustleXP trust icons (round N2, icons/gen2.py): one drawing per size, 2 px line on whole pixels, the mark's
+       lavender line and one violet face cut on the bolt's 62-degree slant. Drawn for this page; no icon library. -->
+  <symbol id="hx-i-neighbors-32" viewBox="0 0 32 32"><path style="fill:var(--ic-plane,#7d22f7)" d="M21.04 9.04 27 15 27 24 13.08 24Z"/><path style="fill:none;stroke:var(--ic-line,#e6b6fb);stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:2;stroke-linecap:round" d="M16 4 27 15 27 24 11 24 5 30 5 15Z"/></symbol>
+  <symbol id="hx-i-price-24" viewBox="0 0 24 24"><defs><mask id="hx-i-price-24-k" maskUnits="userSpaceOnUse" x="-4" y="-4" width="64" height="64"><rect x="-4" y="-4" width="64" height="64" fill="#fff"/><path d="M6.25 9a2.75 2.75 0 1 0 5.5 0a2.75 2.75 0 1 0 -5.5 0Z" fill="#000"/></mask></defs><path style="fill:var(--ic-plane,#7d22f7)" mask="url(#hx-i-price-24-k)" d="M15.78 7.78 20 12 12 20 10.22 18.22Z"/><path style="fill:none;stroke:var(--ic-line,#e6b6fb);stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:2;stroke-linecap:round" d="M4 4 12 4 20 12 12 20 4 12Z"/><circle style="fill:var(--ic-line,#e6b6fb)" cx="9" cy="9" r="1.75"/></symbol>
+  <symbol id="hx-i-insured-24" viewBox="0 0 24 24"><defs><mask id="hx-i-insured-24-k" maskUnits="userSpaceOnUse" x="-4" y="-4" width="64" height="64"><rect x="-4" y="-4" width="64" height="64" fill="#fff"/><path d="M14.2 5.6 8.4 12.9 11.5 12.9 9.8 18.4 15.6 11.1 12.5 11.1Z" fill="#000"/></mask><clipPath id="hx-i-insured-24-c"><path d="M12 3 L19 6 V11.5 C19 16 16.2 19.4 12 21 C7.8 19.4 5 16 5 11.5 V6 Z"/></clipPath></defs><path style="fill:var(--ic-plane,#7d22f7)" mask="url(#hx-i-insured-24-k)" clip-path="url(#hx-i-insured-24-c)" d="M0 0H24V24H0Z"/><path style="fill:none;stroke:var(--ic-line,#e6b6fb);stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:2;stroke-linecap:round" d="M12 3 L19 6 V11.5 C19 16 16.2 19.4 12 21 C7.8 19.4 5 16 5 11.5 V6 Z"/></symbol>
+  <symbol id="hx-i-reviewed-24" viewBox="0 0 24 24"><defs><mask id="hx-i-reviewed-24-k" maskUnits="userSpaceOnUse" x="-4" y="-4" width="64" height="64"><rect x="-4" y="-4" width="64" height="64" fill="#fff"/><path d="M8 12 11 15 16 10" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path style="fill:var(--ic-plane,#7d22f7)" mask="url(#hx-i-reviewed-24-k)" d="M15.08 4.32 19 6 19 12 12 21 8.56 16.58Z"/><path style="fill:none;stroke:var(--ic-line,#e6b6fb);stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:2;stroke-linecap:round" d="M12 3 19 6 19 12 12 21 5 12 5 6Z"/><path style="fill:none;stroke:var(--ic-line,#e6b6fb);stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:2;stroke-linecap:round" d="M8 12 11 15 16 10"/></symbol>
+  <symbol id="hx-i-rec-20" viewBox="0 0 20 20"><defs><mask id="hx-i-rec-20-k" maskUnits="userSpaceOnUse" x="-4" y="-4" width="64" height="64"><rect x="-4" y="-4" width="64" height="64" fill="#fff"/><path d="M6 7H12M6 10H9" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path style="fill:var(--ic-plane,#7d22f7)" mask="url(#hx-i-rec-20-k)" d="M15.78 3 18 3 18 14 9.93 14Z"/><path style="fill:none;stroke:var(--ic-line,#e6b6fb);stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:2;stroke-linecap:round" d="M2 3 18 3 18 14 9 14 5 18 5 14 2 14Z"/><path style="fill:none;stroke:var(--ic-line,#e6b6fb);stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:2;stroke-linecap:round" d="M6 7H12M6 10H9"/></symbol>
+  <symbol id="hx-i-reviewed-20" viewBox="0 0 20 20"><defs><mask id="hx-i-reviewed-20-k" maskUnits="userSpaceOnUse" x="-4" y="-4" width="64" height="64"><rect x="-4" y="-4" width="64" height="64" fill="#fff"/><path d="M7 10 9 12 13 8" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path style="fill:var(--ic-plane,#7d22f7)" mask="url(#hx-i-reviewed-20-k)" d="M12.7 3.35 16 5 16 10 10 18 7.02 14.03Z"/><path style="fill:none;stroke:var(--ic-line,#e6b6fb);stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:2;stroke-linecap:round" d="M10 2 16 5 16 10 10 18 4 10 4 5Z"/><path style="fill:none;stroke:var(--ic-line,#e6b6fb);stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:2;stroke-linecap:round" d="M7 10 9 12 13 8"/></symbol>
+  <symbol id="hx-i-insured-20" viewBox="0 0 20 20"><defs><mask id="hx-i-insured-20-k" maskUnits="userSpaceOnUse" x="-4" y="-4" width="64" height="64"><rect x="-4" y="-4" width="64" height="64" fill="#fff"/><path d="M11.83 4.67 7 10.75 9.58 10.75 8.17 15.33 13 9.25 10.42 9.25Z" fill="#000"/></mask><clipPath id="hx-i-insured-20-c"><path d="M10 2 L16 5 V9.5 C16 13.3 13.5 16.3 10 18 C6.5 16.3 4 13.3 4 9.5 V5 Z"/></clipPath></defs><path style="fill:var(--ic-plane,#7d22f7)" mask="url(#hx-i-insured-20-k)" clip-path="url(#hx-i-insured-20-c)" d="M0 0H20V20H0Z"/><path style="fill:none;stroke:var(--ic-line,#e6b6fb);stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:2;stroke-linecap:round" d="M10 2 L16 5 V9.5 C16 13.3 13.5 16.3 10 18 C6.5 16.3 4 13.3 4 9.5 V5 Z"/></symbol>
+</svg>
+
+<div class="layer" id="dark"></div>
+<div class="layer" id="violet"></div>
+<div class="layer" id="stage">
+  <div class="kin" id="kA" style="left:0;right:0;top:390px;text-align:center;font-size:132px"><span>Your</span><span>to-&#8288;do</span><span>list,</span><br><span class="hd">handled.</span></div>
+  <div class="kin" id="kB1" style="left:170px;top:470px;font-size:104px"><span>Describe</span><span>it.</span></div>
+  <div class="kin" id="kB2" style="left:170px;top:420px;font-size:104px"><span>Answer</span><span>a</span><br><span>question.</span></div>
+  <div class="kin" id="kB3" style="left:170px;top:420px;font-size:104px"><span>Ready</span><span>for</span><br><span>quotes.</span></div>
+  <div class="kin eyebrow" id="kZ0" style="left:1130px;top:372px"><span>HustleXP</span><span>Business</span></div>
+  <div class="kin" id="kZ1" style="left:1130px;top:430px;font-size:104px"><span>Request</span><span>in.</span></div>
+  <div class="kin" id="kZ2" style="left:1130px;top:552px;font-size:104px"><span>Quote</span><span>out.</span></div>
+  <div class="kin" id="kDn" style="left:170px;top:420px;font-size:104px"><span>Proof,</span><br><span>then</span><span>done.</span></div>
+  <div class="kin" id="kC1" style="left:0;right:0;top:430px;text-align:center;font-size:104px"><span>A</span><span>local</span><span>business</span><br><span>sends</span><span>its</span><span>quote.</span></div>
+  <div class="kin" id="kC2" style="left:0;right:0;top:470px;text-align:center;font-size:150px"><span>You</span><span>choose.</span></div>
+  <div class="kin" id="kD1" style="left:1060px;top:470px;font-size:104px"><span>Approve</span><span>it.</span></div>
+  <div id="trust1"><p>See the price first</p><p>Insured businesses</p><p>Every quote reviewed</p></div>
+  <div id="trust">
+    <div class="t"><svg aria-hidden="true"><use href="#hx-i-price-24"/></svg><p>See the price first</p></div>
+    <div class="t"><svg aria-hidden="true"><use href="#hx-i-insured-24"/></svg><p>Insured businesses</p></div>
+    <div class="t"><svg aria-hidden="true"><use href="#hx-i-reviewed-24"/></svg><p>Every quote reviewed</p></div>
+  </div>
+  <div id="end">
+    <div id="lock"><img src="/assets/hustlexp-mark.png" alt=""><span>HustleXP</span></div>
+    <h2 id="end-h">Your to-&#8288;do list, <span class="hd">handled.</span></h2>
+    <div id="end-cta"><span class="pill">Describe your task</span><span class="url">hustlexp.app</span></div>
+    <div id="stores"><span class="slot" style="width:180px">App Store badge</span><span class="slot" style="width:203px">Google Play badge</span></div>
+    <p id="end-area"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s5-4.6 5-8.3A5 5 0 0 0 3 6.2c0 3.7 5 8.3 5 8.3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="6.3" r="1.7" fill="currentColor"/></svg><span>Serving the Eastside: Redmond, Bellevue, Kirkland, Sammamish and Issaquah.</span></p>
+  </div>
+  <p id="note">Businesses and prices are illustrative.</p>
+</div>
+<canvas class="layer" id="glb"></canvas>
+<canvas class="layer" id="glf"></canvas>
+<div class="layer" id="black"></div>
+<script type="module" src="/lv/film3.js"></script>
+</body></html>

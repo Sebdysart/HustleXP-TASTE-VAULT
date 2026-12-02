@@ -68,6 +68,8 @@ Locked items. A builder, critic or judge may not change these. Only Sebastian un
 | Video sound | Tweak: "the sound of you typing words into the AI intake is super annoying not clean and satisfying at all." | V1 review |
 | Video suggestions | Accepted: S2 done beat, S3 business-side beat, S4 9:16 cut, S5 bigger/fewer words, S6 6 s bumper. Declined: S1 tighten scene B | V1 review |
 | Launch video bar | Founder references: fomo's "replay share cards" and "profile feeds" films (18–22 s, one feature, product UI as hero objects, 3D camera, motion blur, kinetic type, color field alternating with dark) | 2026-12-01 |
+| Launch video v3 (round V2 baseline) | 27.7 s: A open (locked; 3D glints, A1/A2) · B intake on a real 3D phone (close-ups on the typed job, the AI question and the reply; ready card lifts off) · business beat (HustleXP Business: request in, $180, Send quote) · C (locked, pixel-identical to v2, +3.0 s) · D approve (quote card lifts, $193.50 close-up, Accept) · done beat (proof photo lifts, completion code) · E trust on violet (E1/E2) · F end card + badge row. Critic + blind judge pass, fix pass applied (round log `video-v3.md`) | 2026-12-02 |
+| Video store badges | Placeholder slots only, clearly marked, until Sebastian sends the official files or OKs downloading them (asked 2026-12-02) | 2026-12-02 |
 
 ## Rules (always)
 - No glows, glass blur, sparkles or eyebrows. Gradients only as unlocked above.

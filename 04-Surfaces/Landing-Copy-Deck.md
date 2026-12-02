@@ -98,3 +98,9 @@ Related: [[Landing Page]] · [[Voice in UI]] · [[Product States]]
 ## Launch video (v2, 2026-12-01)
 Approved lines reused as-is: the headline; "A local business sends its quote. You choose." (Step 2, locked); the three trust titles; "Businesses and prices are illustrative."; "Describe your task" + hustlexp.app; the service area line.
 **[proposed]** captions written for the video, waiting on Sebastian: "Describe it." · "Answer a question or two." · "Ready for a quote." · "Approve it." (V1 form: left unanswered; S5 asks for 1–3 words per beat, so these get shorter in V1)
+
+## Launch video (v3, round V1 build, 2026-12-02)
+**[proposed]** captions, 1–3 words per beat (S5), replacing the v2 proposals above: "Describe it." · "Answer a question." · "Ready for quotes." · "HustleXP Business" (eyebrow) + "Request in." "Quote out." · "Approve it." · "Proof, then done."
+- "Answer a question." rather than "Answer one question.": the intake may ask more than one.
+- "Proof, then done." matches the app: the customer reviews the proof, then shares the completion code that confirms completion.
+- Unchanged and approved: the headline, Step 2 line (scene C), the three trust titles, "Businesses and prices are illustrative.", "Describe your task" + hustlexp.app, the service area line.

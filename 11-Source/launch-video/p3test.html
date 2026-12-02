@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:radial-gradient(125% 110% at 50% 22%, #8048ff 0%, #5c22ee 42%, #3f12c8 76%, #2c0b93 100%)} canvas{position:absolute;inset:0;width:1920px;height:1080px}</style>
+<script type="importmap">{"imports":{"three":"/lv/node_modules/three/build/three.module.js","three/addons/":"/lv/node_modules/three/examples/jsm/"}}</script>
+</head><body><canvas id="gl"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { createStage, createPhone, createShadow, PH } from '/lv/phone3d.js';
+const st = createStage(document.getElementById('gl'), 1920, 1080, window.devicePixelRatio);
+const ph = createPhone(1572, 3408);
+st.scene.add(ph.group);
+const sh = createShadow(); sh.scale.set(150, 230, 1); sh.position.set(18, -22, -60); st.scene.add(sh);
+const img = new Image(); img.src = '/lv/appframes/intake/0045.jpg'; await img.decode();
+const ctx = ph.canvas.getContext('2d'); const k = 1572 / 393;
+ctx.fillStyle = 'rgb(7,7,11)'; ctx.fillRect(0, 0, 1572, 3408);
+ctx.drawImage(img, 0, 59 * k, 393 * k, 759 * k);
+ctx.fillStyle = '#fff'; ctx.font = `600 ${17 * k}px Manrope, sans-serif`; ctx.fillText('9:41', 50 * k, 37 * k);
+ctx.fillStyle = '#000'; ctx.beginPath(); ctx.roundRect((393 / 2 - 62) * k, 11 * k, 124 * k, 36 * k, 18 * k); ctx.fill();
+ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.roundRect((393 / 2 - 68) * k, (852 - 14) * k, 136 * k, 5 * k, 2.5 * k); ctx.fill();
+ph.tex.needsUpdate = true;
+window.pose = (ry, rx, z, x = 0, y = 0) => { ph.group.rotation.set(rx * Math.PI / 180, ry * Math.PI / 180, 0); ph.sheenTex.offset.set(-ry / 60 - 0.15, rx / 80); ph.sheen.material.opacity = 0.9; ph.group.position.set(x, y, 0); st.camera.position.set(0, 0, z); st.camera.lookAt(0, 0, 0); const t0 = performance.now(); st.renderer.render(st.scene, st.camera); return performance.now() - t0; };
+window.ready = true;
+</script></body></html>

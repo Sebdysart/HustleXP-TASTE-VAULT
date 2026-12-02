@@ -1,32 +1,32 @@
 import copy
 EV = lambda q: [{'source': 'customer', 'quote': q}]
-D1 = "Clean the gutters on my 2-story house. They're full of leaves."
-R1 = 'Two stories, about 140 feet of gutter around the house.'
+D1 = "Clean the gutters on my 2-story house."
+R1 = 'About 140 feet.'
 
 def work(full=False):
     return {'id': 'w1', 'parentId': None, 'action': 'clean', 'actionText': 'Clean', 'target': 'gutters', 'capabilityCode': 'gutter_cleaning',
             'evidence': EV('Clean the gutters'),
-            'amount': ({'kind': 'measurement', 'value': 140, 'unit': 'ft', 'approximate': True, 'evidence': EV('about 140 feet of gutter'), 'measures': 'gutter length', 'display': 'About 140 ft of gutter'} if full else None),
+            'amount': ({'kind': 'measurement', 'value': 140, 'unit': 'ft', 'approximate': True, 'evidence': EV('About 140 feet'), 'measures': 'gutter length', 'display': 'About 140 ft of gutter'} if full else None),
             'location': {'value': '2-story house', 'evidence': EV('my 2-story house'), 'display': '2-story home'},
             'materialHandling': None, 'transport': None, 'materials': None, 'equipment': None,
-            'conditions': [{'value': 'full of leaves', 'evidence': EV("They're full of leaves"), 'display': 'Full of leaves'}],
+            'conditions': [],
             'outcome': None, 'access': [], 'constraints': [], 'providerAssessment': [], 'supplies': [], 'context': [], 'title': 'Gutter cleaning'}
 
 def candidate(full=False):
-    return {'version': 1, 'title': 'Clean the gutters on a 2-story home', 'summary': 'Clear the gutters on a two-story house; they are full of leaves.',
+    return {'version': 1, 'title': 'Clean the gutters on a 2-story home', 'summary': 'Clear the gutters on a two-story house.',
             'workItems': [work(full)], 'exclusions': [], 'removedWork': [], 'unresolved': ([] if full else [{'workId': 'w1', 'need': 'gutter_length', 'note': 'How much gutter'}])}
 
 def card(full):
-    facts = [{'label': 'Home', 'value': '2 stories'}, {'label': 'Condition', 'value': 'Full of leaves'}]
+    facts = [{'label': 'Home', 'value': '2 stories'}]
     if full: facts.insert(1, {'label': 'Gutter length', 'value': 'About 140 ft'})
     return {'workId': 'w1', 'title': 'Gutter cleaning', 'facts': facts, 'materials': [], 'equipment': [], 'instructions': ['Haul the leaves away'] if full else [], 'assess': []}
 
 def block(full):
     return {'version': 4, 'conversationId': 'film-conv-1', 'category': 'home_services', 'state': {'version': 4, 'film': 2 if full else 1},
             'classificationReceipt': 'film-receipt', 'status': 'ready' if full else 'asking',
-            'assistant': {'message': ("Got it. Here’s your request." if full else 'How many stories is the house, and about how long are the gutters?'), 'questions': []},
+            'assistant': {'message': ("Got it. Here’s your request." if full else 'About how long are the gutters?'), 'questions': []},
             'candidate': candidate(full),
-            'workSummary': {'title': 'Clean the gutters on a 2-story home', 'summary': 'Clear the gutters on a two-story house; they are full of leaves.',
+            'workSummary': {'title': 'Clean the gutters on a 2-story home', 'summary': 'Clear the gutters on a two-story house.',
                             'items': [{'workId': 'w1', 'text': 'Gutter cleaning', 'card': card(full)}], 'description': D1, 'excluded': [], 'shared': []},
             'decision': None, 'unresolved': None, 'holds': [],
             'next': 'operational_details' if full else 'conversation', 'budget': {'modelTurns': 2 if full else 1, 'maxModelTurns': 8},
@@ -69,3 +69,11 @@ FIX.update({
   'upload.listTaskDraftMedia': [],
   'customerAddress.taxResolutionForDraft': {'status': 'RESOLVED', 'reason': None, 'retryable': False, 'correction': 'NONE', 'suggestedAddress': None},
 })
+
+TASK = {'id': 'film-task-1', 'title': 'Clean the gutters on a 2-story home', 'state': 'PROOF_SUBMITTED', 'progress_state': 'COMPLETED', 'category': 'home_services',
+        'created_at': '2026-12-02T17:05:00.000Z', 'scope_summary': 'Clear all 140 ft of gutter and haul the leaves away', 'raw_input': D1, 'viewer_role': 'poster',
+        'accepted_quote_total_cents': 19350, 'accepted_business_alias': 'Redmond gutter business', 'scheduled_service_date': '2026-12-05', 'scheduled_time_preference': 'MORNING',
+        'task_id': 'film-task-1', 'quote_id': 'film-quote-1', 'proof_min_photos': 1, 'worker_id': 'film-worker',
+        'action_capabilities': {'canStartWork': False, 'canSubmitProof': False, 'canVerifyCompletion': True, 'canRequestReschedule': False}, 'customer_finalization': None,
+        'proof_submitted_at': '2026-12-05T18:40:00.000Z', 'request_scope_summary': 'Clear about 140 feet of gutter on a 2-story home and haul the leaves away.'}
+TASKS_FIX = {'task.listByPoster': {'tasks': [TASK], 'nextCursor': None}, 'task.listDraftsByPoster': {'drafts': [], 'nextCursor': None}, 'task.getById': TASK}

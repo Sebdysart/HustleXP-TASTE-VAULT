@@ -58,6 +58,15 @@ Locked items. A builder, critic or judge may not change these. Only Sebastian un
 | Launch video (unlock) | **Video only:** sparkles and light sweeps allowed (founder, 2026-12-01). Violet field and 16:9 / 9:16 left to Claude ("whatever makes a more premium launch video"). The website keeps the rules below | 2026-12-01 |
 | Launch video v2 (baseline) | 21 s, 16:9, 1080p. Scenes: A open headline (dark), B real customer app intake on a phone (violet), C "A local business sends its quote. You choose." (dark), D real app quote screen + Accept (violet), E trust titles + HustleXP icons (dark), F end card. Synthesized music and sound design. Nothing locked yet: every scene is open for round V1's form | 2026-12-01 |
 | Launch video content rules | Real app UI only (site + `hustlexp-mobile`) with illustrative data; "Businesses and prices are illustrative." on any business/price shot; no App Store/Play claim until live; first-job offer out until the checkout waiver ships | 2026-12-01 |
+| Video round V1 review | Founder 7/10 (2026-12-01). Least premium: "the journeys on the phones, WE need to reach reference material." Pointer: mattypark/Motion-graphics-skill ("use this only if it will help") | 2026-12-01 |
+| Video scene A (open) | **Locked as Keep**, except the sparkle, unlocked by his note: "make the sparkle more 3d immersive around the text looks very 2d AI slop" | V1 review |
+| Video scene C (statement) | **Locked as Keep**: "A local business sends its quote. You choose." on dark | V1 review |
+| Video scene B (app intake) | Rework: "the phone looks very 2d and the screen should have that glossy look and Zoom in on the text being typed" | V1 review |
+| Video scene D (quote) | Tweak: "same as B phone is flat UI" | V1 review |
+| Video scene E (trust) | Tweak (no note) | V1 review |
+| Video scene F (end card) | Tweak: "show the app store and android store icons". Apps live on iOS and Android when the video posts (founder, 2026-12-01): official store badges allowed, unmodified | V1 review |
+| Video sound | Tweak: "the sound of you typing words into the AI intake is super annoying not clean and satisfying at all." | V1 review |
+| Video suggestions | Accepted: S2 done beat, S3 business-side beat, S4 9:16 cut, S5 bigger/fewer words, S6 6 s bumper. Declined: S1 tighten scene B | V1 review |
 | Launch video bar | Founder references: fomo's "replay share cards" and "profile feeds" films (18–22 s, one feature, product UI as hero objects, 3D camera, motion blur, kinetic type, color field alternating with dark) | 2026-12-01 |
 
 ## Rules (always)

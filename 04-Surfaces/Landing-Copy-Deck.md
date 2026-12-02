@@ -97,4 +97,4 @@ Related: [[Landing Page]] · [[Voice in UI]] · [[Product States]]
 
 ## Launch video (v2, 2026-12-01)
 Approved lines reused as-is: the headline; "A local business sends its quote. You choose." (Step 2, locked); the three trust titles; "Businesses and prices are illustrative."; "Describe your task" + hustlexp.app; the service area line.
-**[proposed]** captions written for the video, waiting on Sebastian: "Describe it." · "Answer a question or two." · "Ready for a quote." · "Approve it."
+**[proposed]** captions written for the video, waiting on Sebastian: "Describe it." · "Answer a question or two." · "Ready for a quote." · "Approve it." (V1 form: left unanswered; S5 asks for 1–3 words per beat, so these get shorter in V1)

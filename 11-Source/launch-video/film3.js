@@ -3,6 +3,7 @@
    Variants: ?a=1 (depth field of glints) | ?a=2 (one hero glint); ?e=1 (one promise at a time) | ?e=2 (row of three). */
 import * as THREE from 'three';
 import { createStage, createPhone, createShadow, roundedRect, PH } from '/lv/phone3d.js';
+import { statusBar, homeIndicator, keyboard, typingState } from '/lv/ioskb.js';
 
 const Q = new URLSearchParams(location.search), VA = Q.get('a') || '1', VE = Q.get('e') || '1';
 const $ = s => document.querySelector(s);
@@ -18,7 +19,9 @@ const DEG = Math.PI / 180;
 const SC = 3.0;     // C and D: v2 time + 3.0
 const SE2 = 7.0;    // E2 (the v2 row): v2 time + 7.0
 const SF = 7.2;     // F: v2 time + 7.2
-export const END = 27.7;
+export const END = 28.0;
+// scene C holds its line 0.3 s longer (founder, round V2): the film's clock pauses at 13.5 s for 0.3 s
+const holdC = T => T < 13.5 ? T : T < 13.8 ? 13.5 : T - 0.3;
 
 /* ---------- backgrounds (v2 B window unchanged; D window shifted) ---------- */
 const RINGS = [[-16, 110, 1500], [-16, 110, 1150], [-16, 110, 820], [116, -12, 1300], [116, -12, 940], [116, -12, 600]];
@@ -85,21 +88,6 @@ const phA = makePhone(), phB = makePhone();
 const [SWmm, SHmm] = phA.ph.screenMM;
 const local = (sx, sy, dz = 0) => new THREE.Vector3((sx / 393 - 0.5) * SWmm, (0.5 - sy / 852) * SHmm, PH.d / 2 + 0.06 + dz);
 
-// status bar: the same drawing as the v2 phone, at 4x
-const SIG = new Path2D('M0 8h3v4H0zM5 5.5h3V12H5zM10 3h3v9h-3zM15 0h3v12h-3z');
-const WIFI = new Path2D('M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0L8 11.5ZM3.4 6.8a6.5 6.5 0 0 1 9.2 0l-1.3 1.3a4.6 4.6 0 0 0-6.6 0L3.4 6.8ZM1.1 4.5a9.7 9.7 0 0 1 13.8 0l-1.3 1.3a7.9 7.9 0 0 0-11.2 0L1.1 4.5Z');
-function drawStatus(c) {
-  c.save(); c.scale(KX, KX);
-  c.fillStyle = '#fff'; c.font = '600 17px Manrope, system-ui, sans-serif'; c.textBaseline = 'alphabetic'; c.fillText('9:41', 50, 36.5);
-  c.save(); c.translate(283, 22); c.fill(SIG); c.restore();
-  c.save(); c.translate(307, 22); c.fill(WIFI); c.restore();
-  c.save(); c.translate(330, 21.5); c.strokeStyle = 'rgba(255,255,255,0.45)'; c.lineWidth = 1; c.beginPath(); c.roundRect(0.5, 0.5, 23, 12, 3.5); c.stroke();
-  c.fillStyle = '#fff'; c.beginPath(); c.roundRect(2, 2, 20, 9, 2); c.fill(); c.fillStyle = 'rgba(255,255,255,0.45)'; c.beginPath(); c.moveTo(25, 4.5); c.lineTo(25, 8.5); c.arc(25, 6.5, 2, Math.PI / 2, -Math.PI / 2, true); c.fill(); c.restore();
-  c.fillStyle = '#000'; c.beginPath(); c.roundRect(393 / 2 - 62, 11, 124, 36, 18); c.fill();
-  c.fillStyle = 'rgba(255,255,255,0.55)'; c.beginPath(); c.roundRect(393 / 2 - 68, 852 - 14, 136, 5, 2.5); c.fill();
-  c.restore();
-}
-
 /* recorded app frames (the real app on a virtual clock), 30 fps, 4x */
 const COUNT = { intake: 288, proposal: 126, bizhome: 72, bizquote: 132, done: 132 };
 const imgCache = new Map();
@@ -151,17 +139,40 @@ function makeCard(P, key) {
 }
 makeCard(phA, 'ready'); makeCard(phA, 'quote'); makeCard(phB, 'photo');
 
-function drawScreen(P, img, lift) {
-  const key = img.src + (lift ? `|${lift.key}` : '');
+function drawScreen(P, img, lift, kb) {
+  const key = img.src + (lift ? `|${lift.key}` : '') + (kb ? `|${kb.slide.toFixed(3)}|${kb.type}|${kb.pressed}|${kb.shift}|${kb.raise.toFixed(1)}|${kb.suggestions}` : '');
   if (P.key === key) return; P.key = key;
   const c = P.ctx;
   c.fillStyle = 'rgb(7,7,11)'; c.fillRect(0, 0, SW, SH);
   c.drawImage(img, 0, 59 * KX, 393 * KX, 759 * KX);
+  if (kb && kb.raise > 0.5) {   // the chat's input bar rides up on the keyboard, as it does on iOS
+    const y0 = 598, hh = 759 - y0;
+    c.fillStyle = 'rgb(7,7,11)'; c.fillRect(0, (59 + y0 - kb.raise) * KX, SW, (hh + kb.raise) * KX);
+    c.drawImage(img, 0, y0 * 4, 393 * 4, hh * 4, 0, (59 + y0 - kb.raise) * KX, 393 * KX, hh * KX);
+  }
   if (lift) {           // the card has left its place: the page shows through underneath
     const r = lift.card.c; c.fillStyle = 'rgb(7,7,11)'; c.beginPath(); c.roundRect(r.x * KX, (59 + r.y) * KX, r.w * KX, r.h * KX, r.r * KX); c.fill();
   }
-  drawStatus(c);
+  c.save(); c.scale(KX, KX);
+  if (kb) keyboard(c, kb);
+  statusBar(c); homeIndicator(c);
+  c.restore();
   P.ph.tex.needsUpdate = true;
+}
+// the iOS keyboard for each typing moment (slides in film time; keys follow the recorded typing exactly)
+const kbEase = cb(0.38, 0.7, 0.125, 1);
+const D1 = 'Clean the gutters on my 2-story house.', R1 = 'About 140 feet.';
+function keyboardFor(scene, t, tau) {
+  if (scene === 'B') {
+    const k1 = kbEase(lin(t, 2.42, 0.34)) * (1 - kbEase(lin(t, 4.6, 0.3))), k2 = kbEase(lin(t, 6.0, 0.32)) * (1 - kbEase(lin(t, 7.27, 0.3)));
+    if (k1 > 0.001) return { ...typingState(D1, 0.45, 0.04, tau), slide: k1, raise: 0 };
+    if (k2 > 0.001) return { ...typingState(R1, 5.1, 0.06, tau), slide: k2, raise: 276 * k2 };
+  }
+  if (scene === 'Z' && t >= 10.62) {
+    const k = 1 - kbEase(lin(t, 11.1, 0.3));
+    if (k > 0.001) return { type: 'decimal', pressed: typingState('180', 0.45, 0.17, tau).pressed, shift: false, suggestions: null, slide: k, raise: 0 };
+  }
+  return null;
 }
 function updateCard(P, key, img, amt, t) {
   const C = P.cards[key];
@@ -208,7 +219,7 @@ const KEYS = {
   B: [[2.40, P_(1.02, 196, 426, 1300, 540, 8, -18)], [2.75, P_(1.1, 196, 426, 1300, 540, 7, -16)], [3.2, P_(2.45, 180, 356, 1300, 520, 5, -21)],
       [4.45, P_(2.6, 196, 358, 1300, 520, 4, -18)], [4.62, P_(2.55, 196, 360, 1300, 520, 4, -18)],
       [4.95, P_(2.9, 140, 147, 1320, 470, 4, -20)], [5.95, P_(2.95, 150, 147, 1320, 470, 3, -18)],      // the AI's question, held
-      [6.2, P_(2.3, 190, 756, 1300, 640, 9, -14)], [7.0, P_(2.35, 200, 756, 1300, 640, 8, -12)],        // the reply, typed
+      [6.2, P_(2.3, 190, 482, 1300, 560, 7, -14)], [7.0, P_(2.35, 200, 482, 1300, 560, 6, -12)],        // the reply, typed
       [7.45, P_(1.18, 196, 400, 1300, 540, 6, -10)], [8.0, P_(1.25, 196, 330, 1300, 540, 5, -13)], [9.45, P_(1.3, 196, 330, 1300, 540, 4, -16)]],
   Z: [[9.45, P_(1.05, 196, 426, 700, 540, 6, 18)], [9.95, P_(1.08, 196, 426, 700, 540, 6, 16)], [10.35, P_(1.75, 196, 424, 680, 520, 5, 20)],
       [10.5, P_(1.8, 196, 424, 680, 520, 5, 20)], [10.72, P_(2.3, 196, 459, 640, 520, 4, 16)], [11.25, P_(2.35, 196, 470, 640, 520, 4, 14)],
@@ -227,13 +238,13 @@ function scenePhones(t) {
     p.ty += (1 - e) * 900; p.rx += (1 - e) * 34; p.ry += (1 - e) * -10;
     p.tx -= x * 1700; p.ry += x * 30;
     const [name, tau] = appAt('B', t), lift = ease(lin(t, 7.95, 0.5));
-    list.push({ P: phA, p, name, tau, card: tau >= 7.6 ? ['ready', lift] : null });
+    list.push({ P: phA, p, name, tau, card: tau >= 7.6 ? ['ready', lift] : null, kb: keyboardFor('B', t, tau) });
   }
   if (t >= 9.45 && t < 12.95) {         // business beat: request in, quote out
     const p = keyed(KEYS.Z, t), xi = whip(lin(t, 9.48, 0.42)), xo = whip(lin(t, 12.5, 0.4)), sw = Math.sin(Math.PI * lin(t, 10.5, 0.24));
     p.tx += (1 - xi) * 1500; p.ry += (1 - xi) * -35; p.tx -= xo * 1500; p.ry += xo * 35; p.ry += sw * 38; p.tx += sw * 60;
     const [name, tau] = appAt('Z', t);
-    list.push({ P: phB, p, name, tau, card: null });
+    list.push({ P: phB, p, name, tau, card: null, kb: keyboardFor('Z', t, tau), glow: 1 - xo });
   }
   if (t >= 11.2 + SC && t < 17.95) {   // D: choose and approve, on violet
     const p = keyed(KEYS.D, t), e = ease(lin(t, 11.24 + SC, 0.8)), x = whip(lin(t, 17.55, 0.4));
@@ -249,7 +260,7 @@ function scenePhones(t) {
     p.tx += (1 - xi) * 1500; p.ry += (1 - xi) * -30; p.ty -= xo * 1300; p.rx -= xo * 30;
     const [name, tau] = appAt('N', t);
     const lift = ease(lin(t, 19.3, 0.3)) * (1 - ease(lin(t, 19.85, 0.15)));
-    list.push({ P: phB, p, name, tau, card: tau >= 1.3 && tau <= 1.95 ? ['photo', lift] : null });
+    list.push({ P: phB, p, name, tau, card: tau >= 1.3 && tau <= 1.95 ? ['photo', lift] : null, glow: 1 - xo });
   }
   return list;
 }
@@ -270,6 +281,9 @@ const STREAK = spriteTex((x, w, h) => { const g = x.createLinearGradient(0, 0, w
 const BOKEH = spriteTex((x, w, h) => { const g = x.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
   g.addColorStop(0, 'rgba(196,170,255,0.30)'); g.addColorStop(0.7, 'rgba(184,156,255,0.34)'); g.addColorStop(0.86, 'rgba(214,196,255,0.40)'); g.addColorStop(1, 'rgba(214,196,255,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); });
 const SGEO = starGeo();
+// a soft violet backlight behind the phone on the dark scenes (glows allowed in video, founder round V2)
+const BACKLIGHT = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: 0x6c3dff, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, toneMapped: false, opacity: 0 }));
+BACKLIGHT.renderOrder = -1; back.scene.add(BACKLIGHT);
 function makeGlint(scene) {
   const mesh = new THREE.Mesh(SGEO, new THREE.MeshPhysicalMaterial({ color: 0xffffff, emissive: 0xd8c8ff, emissiveIntensity: 0.55, metalness: 0.15, roughness: 0.1,
     clearcoat: 1, clearcoatRoughness: 0.02, iridescence: 0.9, iridescenceIOR: 1.7, envMapIntensity: 3, transparent: true }));
@@ -442,26 +456,29 @@ function endCard(t) {
   r($('#lock span'), ease(lin(tv, 16.98, 0.6)), 18);
   r($('#end-h'), ease(lin(tv, 17.35, 0.6)), 26);
   r($('#end-cta'), ease(lin(tv, 17.8, 0.55)), 16);
-  r($('#stores'), ease(lin(tv, 18.05, 0.55)), 14);
+  $('#stores').style.opacity = f4(ease(lin(tv, 18.05, 0.55)));
   r($('#end-area'), ease(lin(tv, 18.3, 0.55)), 10);
 }
 
 /* ---------- render ---------- */
-window.renderAt = async t => {
+window.renderAt = async T => {
+  const t = holdC(T);
   violet(t);
   K.forEach(k => k(t));
   phA.ph.group.visible = phB.ph.group.visible = false;
   for (const C of [...Object.values(phA.cards), ...Object.values(phB.cards)]) { C.g.visible = false; C.sh.material.opacity = 0; }
   const shots = scenePhones(t), waits = [];
+  BACKLIGHT.material.opacity = 0;
   for (const s of shots) {
     s.p.t = t; placePhone(s.P, s.p);
+    if (s.glow) { BACKLIGHT.position.copy(s.P.ph.group.position).add(new THREE.Vector3(0, 0, -420)); BACKLIGHT.scale.setScalar(1500 * Math.max(1, s.p.zoom * 0.8)); BACKLIGHT.material.opacity = 0.26 * s.glow; }
     const img = frameImg(s.name, s.tau); waits.push(img.ready.then(() => s.img = img));
   }
   await Promise.all(waits);
   for (const s of shots) {
     s.P.ph.group.updateMatrixWorld(true);
     const lift = s.card && s.card[1] > 0.001 ? updateCard(s.P, s.card[0], s.img, s.card[1], t) : null;
-    drawScreen(s.P, s.img, lift);
+    drawScreen(s.P, s.img, lift, s.kb || null);
   }
   trustE(t);
   endCard(t);

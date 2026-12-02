@@ -6,7 +6,8 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 from lib import setup, BASE
 A = [0.2, 0.5, 0.8, 1.0]                     # before the sparkle starts (A1 glints begin at 1.02 s, A2 at 1.08 s)
-C = [9.9, 10.1, 10.3, 10.5, 10.7, 10.9, 11.1]  # v2 times; v3 = +3.0
+C = [9.9, 10.1, 10.3, 10.5, 10.7, 10.9, 11.1]  # v2 times; v3 = +3.0, and +0.3 more after the hold at 13.5 s
+def c3(t): c = t + 3.0; return c if c < 13.5 else c + 0.3
 def run():
     """both films in one browser, fonts loaded before the first frame (separate cold browsers can race the web font)"""
     out = {}
@@ -17,7 +18,7 @@ def run():
             pg = ctx.new_page(); pg.goto(BASE + '/lv/' + url); pg.wait_for_function('window.filmReady'); pg.evaluate('filmReady')
             pg.evaluate("() => Promise.all([document.fonts.load('560 132px Geist'), document.fonts.load('600 17px Manrope')])"); return pg
         # same render history for every page (raster scale of animating type depends on what was drawn before)
-        jobs = [('v2', page('film2.html'), A + C), ('?a=1', page('film3.html?a=1'), A + [t + 3.0 for t in C]), ('?a=2', page('film3.html?a=2'), A + [t + 3.0 for t in C])]
+        jobs = [('v2', page('film2.html'), A + C), ('?a=1', page('film3.html?a=1'), A + [c3(t) for t in C]), ('?a=2', page('film3.html?a=2'), A + [c3(t) for t in C])]
         for key, _, _ in jobs: out[key] = []
         for i in range(len(A + C)):
             for key, pg, ts in jobs:

@@ -69,7 +69,15 @@ Locked items. A builder, critic or judge may not change these. Only Sebastian un
 | Video suggestions | Accepted: S2 done beat, S3 business-side beat, S4 9:16 cut, S5 bigger/fewer words, S6 6 s bumper. Declined: S1 tighten scene B | V1 review |
 | Launch video bar | Founder references: fomo's "replay share cards" and "profile feeds" films (18–22 s, one feature, product UI as hero objects, 3D camera, motion blur, kinetic type, color field alternating with dark) | 2026-12-01 |
 | Launch video v3 (round V2 baseline) | 27.7 s: A open (locked; 3D glints, A1/A2) · B intake on a real 3D phone (close-ups on the typed job, the AI question and the reply; ready card lifts off) · business beat (HustleXP Business: request in, $180, Send quote) · C (locked, pixel-identical to v2, +3.0 s) · D approve (quote card lifts, $193.50 close-up, Accept) · done beat (proof photo lifts, completion code) · E trust on violet (E1/E2) · F end card + badge row. Critic + blind judge pass, fix pass applied (round log `video-v3.md`) | 2026-12-02 |
-| Video store badges | Placeholder slots only, clearly marked, until Sebastian sends the official files or OKs downloading them (asked 2026-12-02) | 2026-12-02 |
+| Video store badges | Official, unmodified: Apple "Download on the App Store" (black SVG, developer.apple.com) and Google "Get it on Google Play" (PNG, play.google.com), downloaded with Sebastian's OK (2026-12-02). Shown at equal visual height, faded in only (no blur, scale or slide) | V2 review |
+| Video round V2 review | Founder **8/10** (2026-12-02). Least premium: "the iPhones dont look realistic, it should feel like actual IOS simulator" | 2026-12-02 |
+| Video trust (E) | **E1 locked**: one promise at a time on one turning 3D tile, on the violet field. E2 (row) retired | V2 review |
+| Video scene C (unlock) | C may hold its line **0.3 s longer** (founder, V2 review); otherwise still locked | V2 review |
+| Video glows (unlock) | **Soft glows and bokeh allowed in video** (founder, V2 review), on top of sparkles and light sweeps. The website keeps its rules | V2 review |
+| Video fee label | The app's own wording ("HustleXP customer fee") is shown as-is in app footage | V2 review |
+| Video phones | B, business and done rated Tweak with no note; read with the least-premium note: phones must read as a real iPhone running iOS. The iOS Simulator itself is not possible now (no Xcode on Sebastian's Mac); Sebastian can install Xcode if he wants literal Simulator footage | V2 review |
+| Video suggestions (V2) | Accepted: S5 typing-sound A/B (soft clicks vs silence with only the Send). Declined: S1 separate caption beats, S2 depth of field, S3 sweeps instead of in-app glints, S4 tighter ending | V2 review |
+| Video unrated (V2) | Sparkle pick, D, E verdict, F and sound unrated; lock question unanswered, so nothing else locks. Sparkle goes to A1 (critic's pick) | V2 review |
 
 ## Rules (always)
 - No glows, glass blur, sparkles or eyebrows. Gradients only as unlocked above.

@@ -6,13 +6,15 @@ import numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
 from scipy.io import wavfile
 
-SR = 48000; T = 27.7; N = int(T * SR)
+SR = 48000; T = 28.0; N = int(T * SR)
 EV = sys.argv[2] if len(sys.argv) > 2 else "1"
+TYPING = (sys.argv[3] if len(sys.argv) > 3 else "1") == "1"   # S5 A/B: soft clicks while typing, or silence with only the Send
 BEAT = 0.6; BAR = 2.4
 M = np.zeros((2, N)); S = np.zeros((2, N))      # music bus, effects bus
 rng = np.random.default_rng(11)
 hz = lambda m: 440.0 * 2 ** ((m - 69) / 12)
 def put(bus, sig, t0, gl=1.0, gr=1.0):
+    if t0 >= 13.5: t0 += 0.3                     # scene C holds 0.3 s longer: every cue after it moves with the picture
     a = int(t0 * SR); b = min(N, a + len(sig))
     if b > a: bus[0, a:b] += sig[:b - a] * gl; bus[1, a:b] += sig[:b - a] * gr
 lp = lambda x, f, o=2: sosfilt(butter(o, f, 'low', fs=SR, output='sos'), x)
@@ -162,7 +164,7 @@ def rms(x): return np.sqrt(np.mean(x ** 2) + 1e-12)
 a, b = int(2.6 * SR), int(4.08 * SR); win = int(0.05 * SR)
 kr = max(rms(K[:, i:i + win]) for i in range(a, b - win, win // 2)); mr = rms(M[:, a:b])
 K *= 10 ** (-6 / 20) * mr / kr
-S += K
+if TYPING: S += K
 
 # reverb on music, lighter on effects; mix; master
 n = int(2.2 * SR); t = np.arange(n) / SR

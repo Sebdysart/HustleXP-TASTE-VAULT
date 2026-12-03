@@ -86,6 +86,12 @@ Locked items. A builder, critic or judge may not change these. Only Sebastian un
 | Video pacing (v6) | Phone scenes slowed: intake 7.2 → 9.6 s, business 3.0 → 4.8 s, approve → 4.6 s, done → 3.8 s; film 28 → 34.3 s. A, C (with its hold), E1 and F run at 1x and stay frame-identical | V3 review |
 | Video suggestions (V3) | Accepted: S1 smoother drifts, S2 whole keyboard in frame, S3 tighter AI question, S4 iOS push transitions. Declined: S5 hide the demo name, S6 "New request" banner | V3 review |
 | Video unrated (V3) | All scenes rated Tweak (notes only on phones and speed); transitions, camera feel, 16:9 approval and the lock question unanswered: nothing new locks, the 9:16 cut waits | V3 review |
+| Video round V4 review | Founder **8/10** (2026-12-03, on v6). Phones: "Closer, not there": "the AI generated glimmer/ light reflection on the screen looks sloppy, and can we enhance the overall quality of the UI on the phone". Least premium: "quality of the UI compared to the video I'm about to send you" (a light-mode fintech UI motion piece, 1080 × 1350, 60 fps: flat phone, big type, morphing sheets, tap circles) | 2026-12-03 |
+| Video phone finish | **Silver** (founder, V4 review) | V4 review |
+| Video screen glass | No glimmer, streak or glint on the phone screen (founder, V4 review). A1, E1 and the end-card sparkles are off the phone and stay | V4 review |
+| Video UI direction | Founder picked "both, in order": first upgrade the real-app footage (v7: re-filmed at 60 fps, a film at 60 fps, the phone square to camera while reading, tap circles, no glimmer); then design one hero UI moment for the film in a later round | V4 review |
+| Video suggestions (V4) | Accepted: S2 fuller AI question, S3 livelier drift. Declined: S1 reframe the typing shots | V4 review |
+| Video unrated (V4) | Pacing, scene verdicts, 16:9 approval and the lock question unanswered: nothing new locks, the 9:16 cut waits | V4 review |
 
 ## Rules (always)
 - No glows, glass blur, sparkles or eyebrows. Gradients only as unlocked above.

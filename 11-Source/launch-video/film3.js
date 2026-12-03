@@ -105,11 +105,12 @@ const [SWmm, SHmm] = phA.ph.screenMM;
 const local = (sx, sy, dz = 0) => new THREE.Vector3((sx / 393 - 0.5) * SWmm, (0.5 - sy / 852) * SHmm, PH.d / 2 + 0.06 + dz);
 
 /* recorded app frames (the real app on a virtual clock), 30 fps, 4x */
-const COUNT = { intake: 288, proposal: 126, bizhome: 72, bizquote: 132, done: 132 };
+// v7: the app re-recorded at 60 fps (JPEG q97) for the 60 fps film
+const AFPS = 60, COUNT = { intake: 600, proposal: 252, bizhome: 144, bizquote: 264, done: 264 };
 const imgCache = new Map();
 function frameImg(name, tau) {
-  const i = Math.max(1, Math.min(COUNT[name], Math.round(tau * 30) + 1));
-  const src = `/lv/appframes4/${name}/${String(i).padStart(4, '0')}.jpg`;
+  const i = Math.max(1, Math.min(COUNT[name], Math.round(tau * AFPS) + 1));
+  const src = `/lv/appframes60/${name}/${String(i).padStart(4, '0')}.jpg`;
   let im = imgCache.get(src);
   if (!im) { im = new Image(); im.src = src; im.ready = im.decode().then(() => im).catch(() => im); imgCache.set(src, im);
     if (imgCache.size > 6) imgCache.delete(imgCache.keys().next().value); }
@@ -157,9 +158,9 @@ function makeCard(P, key) {
 }
 makeCard(phA, 'ready'); makeCard(phA, 'quote'); makeCard(phB, 'photo');
 
-function drawScreen(P, img, lift, kb, push) {
+function drawScreen(P, img, lift, kb, push, taps = []) {
   const key = img.src + (lift ? `|${lift.key}` : '') + (kb ? `|${kb.slide.toFixed(3)}|${kb.type}|${kb.pressed}|${kb.shift}|${kb.raise.toFixed(1)}|${kb.suggestions}` : '')
-    + (push ? `|push${push.p.toFixed(4)}` : '');
+    + (push ? `|push${push.p.toFixed(4)}` : '') + taps.map(q => `|tap${q.x},${q.a.toFixed(3)},${q.r.toFixed(2)}`).join('');
   if (P.key === key) return; P.key = key;
   const c = P.ctx;
   c.fillStyle = 'rgb(7,7,11)'; c.fillRect(0, 0, SW, SH);
@@ -183,6 +184,11 @@ function drawScreen(P, img, lift, kb, push) {
   }
   c.save(); c.scale(KX, KX);
   if (kb) keyboard(c, kb);
+  for (const q of taps) {          // touch circles: soft, light, no glow; they ride the old screen when a push starts
+    const y = q.bar && kb ? q.y - kb.raise : q.y, x = q.x - (push ? 0.3 * 393 * push.p : 0);
+    c.globalAlpha = q.a; c.fillStyle = 'rgba(235,235,245,0.4)'; c.strokeStyle = 'rgba(255,255,255,0.55)'; c.lineWidth = 1;
+    c.beginPath(); c.arc(x, y, q.r, 0, Math.PI * 2); c.fill(); c.stroke(); c.globalAlpha = 1;
+  }
   statusBar(c); homeIndicator(c);
   c.restore();
   P.ph.tex.needsUpdate = true;
@@ -229,7 +235,7 @@ function placePhone(P, p) {
   P.ph.group.position.copy(target.sub(L));
   P.ph.group.quaternion.copy(_q);
   P.ph.sheenTex.offset.set(-p.ry / 45 - 0.15 + (p.tx - 960) / 3600 + (p.zoom - 1) * 0.09 + 0.06 * Math.sin(p.t * 0.7), p.rx / 70 + (p.ty - 540) / 5000);
-  P.ph.sheen.material.opacity = p.zoom > 1.7 ? 0.55 : 0.9;
+  P.ph.sheen.visible = false;          // v7: no glimmer or light streak on the screen (founder, round V4)
   P.ph.group.visible = true;
 }
 const phoneWorld = (P, sx, sy, dz = 0) => local(sx, sy, dz).applyMatrix4(P.ph.group.matrixWorld);
@@ -249,30 +255,30 @@ const P_ = (zoom, fx, fy, tx, ty, rx, ry) => ({ zoom, fx, fy, tx, ty, rx, ry });
 // and from 20.55 (into E1) are v4's, untouched.
 const KEYS = {
   B: [[2.40, P_(1.02, 196, 426, 1300, 540, 8, -18)], [2.62, P_(1.08, 196, 426, 1300, 540, 7, -16)],
-      [3.45, P_(1.8, 196, 570, 1300, 545, 5, -19), MV], [4.75, P_(1.8, 196, 570, 1300, 545, 5, -19)],       // the text and the whole keyboard; Send, the push
-      [5.45, P_(3.3, 175, 150, 1400, 520, 4, -20), MV], [5.9, P_(3.3, 175, 150, 1400, 520, 4, -20)],        // tight on the AI's question
-      [6.55, P_(1.85, 196, 590, 1300, 545, 6, -14), MV], [7.05, P_(1.85, 196, 590, 1300, 545, 6, -14)],     // the reply bar and the keyboard
-      [7.95, P_(1.25, 196, 330, 1300, 540, 5, -13), MV], [9.6, P_(1.25, 196, 330, 1300, 540, 5, -13)]],     // out to the ready request
-  Z: [[9.45, P_(1.05, 196, 426, 700, 540, 6, 18)], [9.7, P_(1.06, 196, 426, 700, 540, 6, 17)],
-      [10.4, P_(1.75, 196, 424, 680, 520, 5, 20), MV], [10.45, P_(1.75, 196, 424, 680, 520, 5, 20)],       // in on the request
-      [11.05, P_(2.15, 196, 640, 640, 540, 4, 15), MV], [11.4, P_(2.15, 196, 640, 640, 540, 4, 15)],       // the price and the whole number pad
-      [11.9, P_(2.25, 196, 615, 640, 540, 5, 14), MV],                                                     // $180 → $193.50
+      [3.45, P_(1.8, 196, 570, 1300, 545, 3, -7), MV], [4.75, P_(1.8, 196, 570, 1300, 545, 3, -7)],         // the text and the whole keyboard; Send, the push
+      [5.45, P_(1.6, 196, 385, 1300, 540, 2.5, -6), MV], [5.9, P_(1.6, 196, 385, 1300, 540, 2.5, -6)],     // the AI's question with the request card and reply bar below (S2: fuller)
+      [6.55, P_(1.85, 196, 590, 1300, 545, 3, -7), MV], [7.05, P_(1.85, 196, 590, 1300, 545, 3, -7)],      // the reply bar and the keyboard
+      [7.95, P_(1.25, 196, 330, 1300, 540, 4, -10), MV], [9.6, P_(1.25, 196, 330, 1300, 540, 4, -10)]],   // out to the ready request
+  Z: [[9.45, P_(1.05, 196, 426, 700, 540, 6, 18)], [9.7, P_(1.06, 196, 426, 700, 540, 5, 12)],
+      [10.35, P_(1.75, 196, 424, 680, 520, 3, 7), MV], [10.45, P_(1.75, 196, 424, 680, 520, 3, 7)],        // in on the request
+      [11.05, P_(2.15, 196, 640, 640, 540, 3, 6), MV], [11.4, P_(2.15, 196, 640, 640, 540, 3, 6)],         // the price and the whole number pad
+      [11.9, P_(2.25, 196, 615, 640, 540, 3, 7), MV],                                                     // $180 → $193.50
       [12.25, P_(1.45, 196, 542, 700, 540, 6, 14), MV], [12.6, P_(1.5, 196, 542, 700, 540, 5, 16)]],
   D: [[14.2, P_(1.1, 196, 426, 660, 540, 6, 13)], [14.65, P_(1.3, 196, 492, 660, 540, 6, 15)], [15.3, P_(1.32, 196, 492, 660, 540, 5, 14)],
-      [16.1, P_(2.5, 120, 294, 620, 520, 4, 16), MV], [16.4, P_(2.5, 120, 294, 620, 520, 4, 16)],         // straight in to $193.50, held
-      [17.05, P_(1.3, 196, 624, 660, 540, 4.2, 10), MV], [18.0, P_(1.3, 196, 624, 660, 540, 4.2, 10)]],   // out to Approve
-  N: [[17.7, P_(1.08, 196, 426, 1320, 540, 6, -14)], [18.25, P_(1.08, 196, 426, 1320, 540, 6, -14)],
-      [19.05, P_(1.55, 196, 347, 1350, 520, 5, -18), MV], [19.85, P_(1.55, 196, 347, 1350, 520, 5, -18)],  // in on the proof
+      [16.1, P_(2.5, 120, 294, 620, 520, 3, 6), MV], [16.4, P_(2.5, 120, 294, 620, 520, 3, 6)],           // straight in to $193.50, held
+      [17.05, P_(1.3, 196, 624, 660, 540, 3, 6), MV], [18.0, P_(1.3, 196, 624, 660, 540, 3, 6)]],         // out to Approve
+  N: [[17.7, P_(1.08, 196, 426, 1320, 540, 4, -8)], [18.25, P_(1.08, 196, 426, 1320, 540, 4, -8)],
+      [19.05, P_(1.55, 196, 347, 1350, 520, 3, -7), MV], [19.85, P_(1.55, 196, 347, 1350, 520, 3, -7)],    // in on the proof
       [20.55, P_(2.6, 140, 459, 1340, 520, 5, -15), MV], [21.3, P_(2.65, 145, 459, 1340, 520, 5, -16)]],   // the code, held
 };
 // slow continuous drift (S1). Holds: the camera keeps pushing in at 2% a second (internal), and the next move starts from where
 // the drift left it, so nothing accumulates across a scene. Plus a gentle turn. Both stay out of the locked hand-overs.
-const HOLD_PUSH = 0.02;
+const HOLD_PUSH = 0.035, HOLD_RISE = 14;   // v7 (S3): 3.5% a second and 14 px a second of travel (internal time)
 function driftKeys(keys, protectFrom = Infinity) {
   const out = [[keys[0][0], { ...keys[0][1] }]];
   for (let i = 1; i < keys.length; i++) {
     const [t, p, curve] = keys[i], a = out[i - 1], hold = !curve && p.zoom === keys[i - 1][1].zoom && p.fx === keys[i - 1][1].fx && p.fy === keys[i - 1][1].fy;
-    if (hold && t <= protectFrom) out.push([t, { ...p, zoom: a[1].zoom * (1 + HOLD_PUSH * (t - a[0])) }, x => x]);
+    if (hold && t <= protectFrom) out.push([t, { ...p, zoom: a[1].zoom * (1 + HOLD_PUSH * (t - a[0])), ty: a[1].ty - HOLD_RISE * (t - a[0]) }, x => x]);
     else out.push([t, { ...p }, curve]);
   }
   return out;
@@ -281,6 +287,19 @@ for (const [k, from] of [['B', Infinity], ['Z', 12.25], ['D', Infinity], ['N', 2
 function drift(p, t, t0, dir, fade = 1) {
   const d = Math.max(0, t - t0) * fade;
   p.ry += dir * 0.4 * d;
+}
+// taps (v7): [time, x, y in screen points, rides the raised reply bar]
+const TAPS = { B: [[4.52, 332, 431], [7.28, 344.5, 757.2, true]], Z: [[10.33, 206.5, 634.3], [12.45, 196.5, 544.3]],
+  D: [[15.3, 95.3, 581.3], [17.05, 196.5, 721.3]], N: [[18.38, 196.5, 502.3]] };
+function tapsFor(scene, t) {
+  const out = [];
+  for (const [t0, x, y, bar] of TAPS[scene] || []) {
+    const u = t - t0 + 0.06;                       // the circle lands a hair before the press registers
+    if (u < 0 || u > 0.5) continue;
+    const a = u < 0.07 ? u / 0.07 : u < 0.2 ? 1 : 1 - (u - 0.2) / 0.3, r = 21 * (u < 0.07 ? 0.75 + 0.25 * u / 0.07 : 1 + 0.12 * Math.max(0, u - 0.2) / 0.3);
+    out.push({ x, y, bar, a: Math.max(0, a), r });
+  }
+  return out;
 }
 // iOS push transitions (S4): [start, old screen, old frame time, new screen's first usable frame time]
 const PUSH = { B: [4.6, 'intake', 2.57, 2.6], Z: [10.45, 'bizhome', 0.95, 0.38], D: [15.45, 'proposal', 0.55, 1.4], N: [18.5, 'done', 0.7, 0.95] };
@@ -298,14 +317,14 @@ function scenePhones(t) {
     p.tx -= x * 1700; p.ry += x * 30;
     drift(p, t, 2.4, -1);
     const [name, tau0] = appAt('B', t), lift = ease(lin(t, 7.95, 0.5)), { tau, push } = pushFor('B', t, tau0);
-    list.push({ P: phA, p, name, tau, push, card: tau >= 7.6 ? ['ready', lift] : null, kb: keyboardFor('B', t, tau) });
+    list.push({ P: phA, p, name, tau, push, taps: tapsFor('B', t), card: tau >= 7.6 ? ['ready', lift] : null, kb: keyboardFor('B', t, tau) });
   }
   if (t >= (CUT ? TC1 : 9.45) && t < 12.95) {         // business beat: request in, quote out
     const p = keyed(KEYS.Z, t), xi = CUT ? 1 : whip(lin(t, 9.48, 0.42)), xo = whip(lin(t, 12.5, 0.4));
     p.tx += (1 - xi) * 1500; p.ry += (1 - xi) * -35; p.tx -= xo * 1500; p.ry += xo * 35;
     drift(p, t, 9.6, 1, 1 - MV(lin(t, 11.9, 0.35)));     // gone by 12.25, C's lead-in
     const [name, tau0] = appAt('Z', t), { tau, push } = pushFor('Z', t, tau0);
-    list.push({ P: phB, p, name, tau, push, card: null, kb: keyboardFor('Z', t, tau), glow: 1 - xo });
+    list.push({ P: phB, p, name, tau, push, taps: tapsFor('Z', t), card: null, kb: keyboardFor('Z', t, tau), glow: 1 - xo });
   }
   if (t >= 11.2 + SC && t < (CUT ? TC2 : 17.95)) {   // D: choose and approve, on violet
     const p = keyed(KEYS.D, t), e = ease(lin(t, 11.24 + SC, 0.8)), x = CUT ? 0 : whip(lin(t, 17.55, 0.4));
@@ -315,7 +334,7 @@ function scenePhones(t) {
     drift(p, t, 14.65, 1);
     const [name, tau0] = appAt('D', t), { tau, push } = pushFor('D', t, tau0);
     const lift = tau < 0.6 ? ease(lin(t, 14.55, 0.38)) * (1 - ease(lin(t, 15.3, 0.12))) : 0;
-    list.push({ P: phA, p, name, tau, push, card: tau < 0.6 ? ['quote', lift] : null });
+    list.push({ P: phA, p, name, tau, push, taps: tapsFor('D', t), card: tau < 0.6 ? ['quote', lift] : null });
   }
   if (t >= (CUT ? TC2 : 17.55) && t < 21.65) {       // done: proof, then the completion code
     const p = keyed(KEYS.N, t), xi = CUT ? 1 : whip(lin(t, 17.62, 0.42)), xo = whip(lin(t, 21.2, 0.4));
@@ -323,7 +342,7 @@ function scenePhones(t) {
     drift(p, t, 18.0, -1, 1 - MV(lin(t, 19.85, 0.7)));   // gone by 20.55, before the hand-over to E1
     const [name, tau0] = appAt('N', t), { tau, push } = pushFor('N', t, tau0);
     const lift = ease(lin(t, 19.3, 0.3)) * (1 - ease(lin(t, 19.85, 0.15)));
-    list.push({ P: phB, p, name, tau, push, card: tau >= 1.3 && tau <= 1.95 ? ['photo', lift] : null, glow: 1 - xo });
+    list.push({ P: phB, p, name, tau, push, taps: tapsFor('N', t), card: tau >= 1.3 && tau <= 1.95 ? ['photo', lift] : null, glow: 1 - xo });
   }
   return list;
 }
@@ -542,7 +561,7 @@ window.renderAt = async T => {
   for (const s of shots) {
     s.P.ph.group.updateMatrixWorld(true);
     const lift = s.card && s.card[1] > 0.001 ? updateCard(s.P, s.card[0], s.img, s.card[1], t) : null;
-    drawScreen(s.P, s.img, lift, s.kb || null, s.push || null);
+    drawScreen(s.P, s.img, lift, s.kb || null, s.push || null, s.taps || []);
   }
   trustE(t);
   endCard(t);
@@ -559,12 +578,6 @@ window.renderAt = async T => {
   const G = [];
   sparkA(G, t);
   const on = (P, sx, sy) => () => phoneWorld(P, sx, sy, 3);
-  if (t > 4.5 && t < 5.3) burst(G, t, 4.62, on(phA, 331, 432), [[14, -20, 0.75, 0]], { layer: 'back' });
-  if (t > 8.2 && t < 9.2) burst(G, t, 8.42, () => { const C = phA.cards.ready; return new THREE.Vector3(-C.wmm / 2 + 5, C.hmm / 2 - 5, 0.5).applyMatrix4(C.g.matrixWorld); },
-    [[0, 0, 0.85, 0]], { layer: 'back' });
-  if (t > 12.35 && t < 13.1) burst(G, t, 12.47, on(phB, 300, 542), [[24, -22, 0.8, 0]], { layer: 'back' });
-  if (t > 16.95 && t < 17.75) burst(G, t, 17.08, on(phA, 300, 721), [[30, -30, 0.9, 0], [-120, -20, 0.45, 0.1]], { layer: 'back' });
-  if (t > 20.5 && t < 21.3) burst(G, t, 20.62, on(phB, 236, 440), [[0, 0, 0.7, 0]], { layer: 'back' });
   if (t > 25.1 && t < 26.0) burst(G, t, 18.0 + SF, textAnchor($('#end-h .hd'), 1, 0, 80), [[-6, 20, 1.0, 0], [34, -14, 0.5, 0.08, -160]], { layer: 'front' });
   if (VE === '1' && t > 21.45 && t < 22.2) burst(G, t, 21.55, () => TILES[0].g.position.clone().add(new THREE.Vector3(112, 112, 40)), [[0, 0, 0.75, 0]], { layer: 'back' });
   const used = drawGlints(G);

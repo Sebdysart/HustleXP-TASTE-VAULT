@@ -8,7 +8,7 @@ import importlib
 fixtures = importlib.import_module(os.environ.get("FIXTURES", "fixtures"))
 DPR = float(os.environ.get("DPR", "2"))
 
-FPS = 30
+FPS = int(os.environ.get("FPS", "30"))   # v7: 60 for the 60 fps film
 SCENE, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True)
 VIEW = {'width': 393, 'height': 759}       # the screen inside the safe area (status bar and home indicator are drawn by the film)
@@ -145,7 +145,7 @@ def main():
                         window.__scrollEl = e; window.__scroll0 = e ? e.scrollTop : 0; } if (e) e.scrollTop = window.__scroll0 + y; }''', [dy * u])
             release()
             pg.wait_for_timeout(15)          # let fetch completions and React commits land
-            pg.screenshot(path=f'{OUT}/{i + 1:04d}.jpg', type='jpeg', quality=93)
+            pg.screenshot(path=f'{OUT}/{i + 1:04d}.jpg', type='jpeg', quality=int(os.environ.get('JQ', '93')))
             if i % 60 == 0: print(f'frame {i} ({time.time() - t0:.0f}s)', flush=True)
         print('frames', n)
         b.close()

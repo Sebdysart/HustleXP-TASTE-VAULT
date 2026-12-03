@@ -1,0 +1,332 @@
+{
+ "v5-whip": {
+  "all": {
+   "secs": 28,
+   "cuts": 2,
+   "cutTimes": [
+    21.7,
+    24.3
+   ],
+   "share": {
+    "fast": 26,
+    "move": 26,
+    "drift": 40,
+    "still": 5,
+    "untracked": 2,
+    "cut": 0
+   },
+   "movesPer10s": 10.4,
+   "movePeakMedian": 83,
+   "movePeakP90": 269,
+   "moveDurMedian": 0.43,
+   "riseMedian": 0.1,
+   "fallMedian": 0.27,
+   "holdMedian": 0.47,
+   "holdP90": 1.13,
+   "holdMax": 3.07,
+   "holds": 19,
+   "driftZoomMedian": 1.1,
+   "driftSpeedMedian": 0.6,
+   "inPlaceChangeShareOfHolds": 18
+  },
+  "phones": {
+   "secs": 10.2,
+   "cuts": 0,
+   "cutTimes": [],
+   "share": {
+    "fast": 35,
+    "move": 30,
+    "drift": 33,
+    "still": 2,
+    "untracked": 0,
+    "cut": 0
+   },
+   "movesPer10s": 11.8,
+   "movePeakMedian": 64,
+   "movePeakP90": 270,
+   "moveDurMedian": 0.57,
+   "riseMedian": 0.17,
+   "fallMedian": 0.37,
+   "holdMedian": 0.47,
+   "holdP90": 1.13,
+   "holdMax": 1.13,
+   "holds": 6,
+   "driftZoomMedian": 0.8,
+   "driftSpeedMedian": 1,
+   "inPlaceChangeShareOfHolds": 37
+  },
+  "B": {
+   "secs": 7.2,
+   "cuts": 0,
+   "cutTimes": [],
+   "share": {
+    "fast": 28,
+    "move": 30,
+    "drift": 38,
+    "still": 3,
+    "untracked": 0,
+    "cut": 0
+   },
+   "movesPer10s": 11.1,
+   "movePeakMedian": 64,
+   "movePeakP90": 302,
+   "moveDurMedian": 0.67,
+   "riseMedian": 0.2,
+   "fallMedian": 0.27,
+   "holdMedian": 0.47,
+   "holdP90": 1.13,
+   "holdMax": 1.13,
+   "holds": 5,
+   "driftZoomMedian": 0.7,
+   "driftSpeedMedian": 1,
+   "inPlaceChangeShareOfHolds": 34
+  },
+  "Z": {
+   "secs": 3,
+   "cuts": 0,
+   "cutTimes": [],
+   "share": {
+    "fast": 52,
+    "move": 29,
+    "drift": 19,
+    "still": 0,
+    "untracked": 0,
+    "cut": 0
+   },
+   "movesPer10s": 16.7,
+   "movePeakMedian": 82,
+   "movePeakP90": 270,
+   "moveDurMedian": 0.5,
+   "riseMedian": 0.1,
+   "fallMedian": 0.37,
+   "holdMedian": 0.23,
+   "holdP90": 0.23,
+   "holdMax": 0.23,
+   "holds": 1,
+   "driftZoomMedian": 1.9,
+   "driftSpeedMedian": 1.7,
+   "inPlaceChangeShareOfHolds": 53
+  },
+  "D": {
+   "secs": 3.4,
+   "cuts": 0,
+   "cutTimes": [],
+   "share": {
+    "fast": 39,
+    "move": 28,
+    "drift": 23,
+    "still": 10,
+    "untracked": 0,
+    "cut": 0
+   },
+   "movesPer10s": 8.8,
+   "movePeakMedian": 117,
+   "movePeakP90": 148,
+   "moveDurMedian": 0.7,
+   "riseMedian": 0.23,
+   "fallMedian": 0.47,
+   "holdMedian": 0.47,
+   "holdP90": 0.47,
+   "holdMax": 0.47,
+   "holds": 2,
+   "driftZoomMedian": 1.1,
+   "driftSpeedMedian": 0.8,
+   "inPlaceChangeShareOfHolds": 9
+  },
+  "N": {
+   "secs": 3.6,
+   "cuts": 0,
+   "cutTimes": [],
+   "share": {
+    "fast": 32,
+    "move": 28,
+    "drift": 39,
+    "still": 1,
+    "untracked": 0,
+    "cut": 0
+   },
+   "movesPer10s": 11.1,
+   "movePeakMedian": 120,
+   "movePeakP90": 188,
+   "moveDurMedian": 0.67,
+   "riseMedian": 0.17,
+   "fallMedian": 0.43,
+   "holdMedian": 0.43,
+   "holdP90": 0.57,
+   "holdMax": 0.57,
+   "holds": 4,
+   "driftZoomMedian": 1.4,
+   "driftSpeedMedian": 0.6,
+   "inPlaceChangeShareOfHolds": 5
+  }
+ },
+ "v5-cut": {
+  "all": {
+   "secs": 28,
+   "cuts": 4,
+   "cutTimes": [
+    9.6,
+    18.3,
+    21.7,
+    24.3
+   ],
+   "share": {
+    "fast": 23,
+    "move": 28,
+    "drift": 41,
+    "still": 6,
+    "untracked": 2,
+    "cut": 0
+   },
+   "movesPer10s": 10.4,
+   "movePeakMedian": 83,
+   "movePeakP90": 183,
+   "moveDurMedian": 0.4,
+   "riseMedian": 0.1,
+   "fallMedian": 0.27,
+   "holdMedian": 0.57,
+   "holdP90": 1.03,
+   "holdMax": 3.07,
+   "holds": 18,
+   "driftZoomMedian": 1.1,
+   "driftSpeedMedian": 0.6,
+   "inPlaceChangeShareOfHolds": 18
+  },
+  "phones": {
+   "secs": 10.2,
+   "cuts": 1,
+   "cutTimes": [
+    9.6
+   ],
+   "share": {
+    "fast": 32,
+    "move": 33,
+    "drift": 31,
+    "still": 3,
+    "untracked": 0,
+    "cut": 0
+   },
+   "movesPer10s": 12.7,
+   "movePeakMedian": 63,
+   "movePeakP90": 183,
+   "moveDurMedian": 0.5,
+   "riseMedian": 0.17,
+   "fallMedian": 0.3,
+   "holdMedian": 0.47,
+   "holdP90": 1.03,
+   "holdMax": 1.03,
+   "holds": 6,
+   "driftZoomMedian": 0.8,
+   "driftSpeedMedian": 1,
+   "inPlaceChangeShareOfHolds": 38
+  },
+  "B": {
+   "secs": 7.2,
+   "cuts": 0,
+   "cutTimes": [],
+   "share": {
+    "fast": 27,
+    "move": 33,
+    "drift": 37,
+    "still": 4,
+    "untracked": 0,
+    "cut": 0
+   },
+   "movesPer10s": 11.1,
+   "movePeakMedian": 63,
+   "movePeakP90": 302,
+   "moveDurMedian": 0.67,
+   "riseMedian": 0.2,
+   "fallMedian": 0.27,
+   "holdMedian": 0.47,
+   "holdP90": 1.03,
+   "holdMax": 1.03,
+   "holds": 5,
+   "driftZoomMedian": 0.7,
+   "driftSpeedMedian": 1,
+   "inPlaceChangeShareOfHolds": 36
+  },
+  "Z": {
+   "secs": 3,
+   "cuts": 1,
+   "cutTimes": [
+    9.6
+   ],
+   "share": {
+    "fast": 46,
+    "move": 34,
+    "drift": 19,
+    "still": 0,
+    "untracked": 0,
+    "cut": 1
+   },
+   "movesPer10s": 16.7,
+   "movePeakMedian": 88,
+   "movePeakP90": 183,
+   "moveDurMedian": 0.5,
+   "riseMedian": 0.1,
+   "fallMedian": 0.37,
+   "holdMedian": 0.23,
+   "holdP90": 0.23,
+   "holdMax": 0.23,
+   "holds": 1,
+   "driftZoomMedian": 1.9,
+   "driftSpeedMedian": 1.7,
+   "inPlaceChangeShareOfHolds": 53
+  },
+  "D": {
+   "secs": 3.4,
+   "cuts": 0,
+   "cutTimes": [],
+   "share": {
+    "fast": 39,
+    "move": 27,
+    "drift": 24,
+    "still": 10,
+    "untracked": 0,
+    "cut": 0
+   },
+   "movesPer10s": 8.8,
+   "movePeakMedian": 117,
+   "movePeakP90": 148,
+   "moveDurMedian": 0.7,
+   "riseMedian": 0.23,
+   "fallMedian": 0.47,
+   "holdMedian": 0.5,
+   "holdP90": 0.5,
+   "holdMax": 0.5,
+   "holds": 2,
+   "driftZoomMedian": 1.1,
+   "driftSpeedMedian": 0.6,
+   "inPlaceChangeShareOfHolds": 9
+  },
+  "N": {
+   "secs": 3.6,
+   "cuts": 1,
+   "cutTimes": [
+    18.3
+   ],
+   "share": {
+    "fast": 20,
+    "move": 29,
+    "drift": 48,
+    "still": 2,
+    "untracked": 0,
+    "cut": 1
+   },
+   "movesPer10s": 8.3,
+   "movePeakMedian": 29,
+   "movePeakP90": 120,
+   "moveDurMedian": 0.67,
+   "riseMedian": 0.23,
+   "fallMedian": 0.4,
+   "holdMedian": 0.47,
+   "holdP90": 0.57,
+   "holdMax": 0.57,
+   "holds": 4,
+   "driftZoomMedian": 1.1,
+   "driftSpeedMedian": 0.8,
+   "inPlaceChangeShareOfHolds": 4
+  }
+ }
+}

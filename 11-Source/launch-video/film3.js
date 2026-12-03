@@ -1,15 +1,19 @@
 /* Launch film v3: every style is a function of t (seconds); renderAt(t) resolves once both WebGL layers are drawn.
    A and C reuse the v2 timing and styles exactly (C shifted by +3.0 s). The phones, cards, sparkles and trust tiles are real 3D.
-   Variants: ?a=1 (depth field of glints) | ?a=2 (one hero glint); ?e=1 (one promise at a time) | ?e=2 (row of three). */
+   Variants: ?a=1 (depth field of glints) | ?a=2 (one hero glint); ?e=1 (one promise at a time) | ?e=2 (row of three);
+   ?t=cut: hard cuts customer → business (9.6 s) and approve → done (18.0 s internal, 18.3 s film) instead of whips (v5, round V3). */
 import * as THREE from 'three';
 import { createStage, createPhone, createShadow, roundedRect, PH } from '/lv/phone3d.js';
 import { statusBar, homeIndicator, keyboard, typingState } from '/lv/ioskb.js';
 
-const Q = new URLSearchParams(location.search), VA = Q.get('a') || '1', VE = Q.get('e') || '1';
+const Q = new URLSearchParams(location.search), VA = Q.get('a') || '1', VE = Q.get('e') || '1', CUT = Q.get('t') === 'cut';
+const TC1 = 9.6, TC2 = 18.0;   // cut points (internal clock), on the music's bar line and beat
 const $ = s => document.querySelector(s);
 const cb = (x1, y1, x2, y2) => { const B = (a, b, u) => 3 * (1 - u) * (1 - u) * u * a + 3 * (1 - u) * u * u * b + u * u * u;
   return x => { if (x <= 0) return 0; if (x >= 1) return 1; let lo = 0, hi = 1; for (let k = 0; k < 28; k++) { const m = (lo + hi) / 2; if (B(x1, x2, m) < x) lo = m; else hi = m; } return B(y1, y2, (lo + hi) / 2); }; };
 const ease = cb(0.2, 0, 0, 1), whip = cb(0.7, 0, 0.16, 1), inout = cb(0.45, 0, 0.55, 1), out = cb(0.3, 0, 0.8, 0.15);
+// camera move (v5, measured against the fomo films): speed peaks at 23% of the move, then a long glide to rest
+const MV = cb(0.35, 0, 0.1, 1);
 const lin = (t, a, d) => Math.max(0, Math.min(1, (t - a) / d));
 const mix = (a, b, p) => a + (b - a) * p;
 const f2 = v => v.toFixed(2), f4 = v => v.toFixed(4);
@@ -30,10 +34,10 @@ const rings = [...document.querySelectorAll('#violet i')];
 function violet(t) {
   let clip = 'inset(0 0 100% 0)';
   if (t >= 2.2 && t < 9.9) {
-    const a = whip(lin(t, 2.22, 0.4)), b = whip(lin(t, 9.45, 0.38));
+    const a = whip(lin(t, 2.22, 0.4)), b = CUT ? +(t >= TC1) : whip(lin(t, 9.45, 0.38));
     clip = `inset(${f2((1 - a) * 100)}% ${f2(b * 100)}% 0 0)`;
-  } else if (t >= 11.2 + SC && t < 17.95) {
-    const a = whip(lin(t, 11.22 + SC, 0.38)), b = whip(lin(t, 17.55, 0.38));
+  } else if (t >= 11.2 + SC && t < (CUT ? TC2 : 17.95)) {
+    const a = whip(lin(t, 11.22 + SC, 0.38)), b = CUT ? +(t >= TC2) : whip(lin(t, 17.55, 0.38));
     clip = `inset(0 0 ${f2(b * 100)}% ${f2((1 - a) * 100)}%)`;
   } else if (t >= 21.2 && t < 24.25) {      // E on the color field (the last third was all dark)
     const a = whip(lin(t, 21.22, 0.4)), b = whip(lin(t, 23.82, 0.38));
@@ -60,10 +64,10 @@ function kin(id, tin, tout, { stagger = 0.075, rise = 34, outRise = 70, blur = 1
     });
   };
 }
-const K = [kin('kA', 0.15, 2.2, { stagger: 0.11 }), kin('kB1', 2.85, 4.6), kin('kB2', 4.95, 7.05), kin('kB3', 7.75, 9.4),
-  kin('kZ0', 9.85, 12.45, { blur: 10, rise: 20 }), kin('kZ1', 9.95, 12.45), kin('kZ2', 10.62, 12.45),
+const K = [kin('kA', 0.15, 2.2, { stagger: 0.11 }), kin('kB1', 2.85, 4.6), kin('kB2', 4.95, 7.05), kin('kB3', 7.75, CUT ? 9.2 : 9.4),
+  kin('kZ0', CUT ? 9.68 : 9.85, 12.45, { blur: 10, rise: 20 }), kin('kZ1', CUT ? 9.78 : 9.95, 12.45), kin('kZ2', 10.62, 12.45),
   kin('kC1', 9.75 + SC, 10.5 + SC, { stagger: 0.06 }), kin('kC2', 10.62 + SC, 11.2 + SC, { stagger: 0.1, scale0: 1.08 }),
-  kin('kD1', 16.68, 17.5), kin('kDn', 18.15, 21.0)];
+  kin('kD1', 16.68, 17.5), kin('kDn', CUT ? 18.1 : 18.15, 21.0)];
 
 /* ---------- WebGL layers ---------- */
 const W = 1920, H = 1080, DPR = window.devicePixelRatio || 1;
@@ -209,45 +213,49 @@ const phoneWorld = (P, sx, sy, dz = 0) => local(sx, sy, dz).applyMatrix4(P.ph.gr
 function keyed(keys, t) {
   if (t <= keys[0][0]) return { ...keys[0][1] };
   for (let i = 1; i < keys.length; i++) if (t < keys[i][0]) {
-    const p = inout((t - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0])), a = keys[i - 1][1], b = keys[i][1], o = {};
+    const p = (keys[i][2] || inout)((t - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0])), a = keys[i - 1][1], b = keys[i][1], o = {};
     for (const k in a) o[k] = mix(a[k], b[k], p); return o;
   }
   return { ...keys[keys.length - 1][1] };
 }
 const P_ = (zoom, fx, fy, tx, ty, rx, ry) => ({ zoom, fx, fy, tx, ty, rx, ry });
+// v5: one camera move per beat, each 0.65–0.9 s on MV (a key's third item is the curve of the segment that ends there);
+// keys before 2.62 (A's segment), at or after 12.25 (C's lead-in), up to 14.65 (C's exit) and from 20.55 (into E) are v4's, untouched
 const KEYS = {
-  B: [[2.40, P_(1.02, 196, 426, 1300, 540, 8, -18)], [2.75, P_(1.1, 196, 426, 1300, 540, 7, -16)], [3.2, P_(2.45, 180, 356, 1300, 520, 5, -21)],
-      [4.45, P_(2.6, 196, 358, 1300, 520, 4, -18)], [4.62, P_(2.55, 196, 360, 1300, 520, 4, -18)],
-      [4.95, P_(2.9, 140, 147, 1320, 470, 4, -20)], [5.95, P_(2.95, 150, 147, 1320, 470, 3, -18)],      // the AI's question, held
-      [6.2, P_(2.3, 190, 482, 1300, 560, 7, -14)], [7.0, P_(2.35, 200, 482, 1300, 560, 6, -12)],        // the reply, typed
-      [7.45, P_(1.18, 196, 400, 1300, 540, 6, -10)], [8.0, P_(1.25, 196, 330, 1300, 540, 5, -13)], [9.45, P_(1.3, 196, 330, 1300, 540, 4, -16)]],
-  Z: [[9.45, P_(1.05, 196, 426, 700, 540, 6, 18)], [9.95, P_(1.08, 196, 426, 700, 540, 6, 16)], [10.35, P_(1.75, 196, 424, 680, 520, 5, 20)],
-      [10.5, P_(1.8, 196, 424, 680, 520, 5, 20)], [10.72, P_(2.3, 196, 459, 640, 520, 4, 16)], [11.25, P_(2.35, 196, 470, 640, 520, 4, 14)],
-      [11.5, P_(2.25, 196, 612, 640, 540, 5, 14)], [11.95, P_(2.3, 196, 615, 640, 540, 5, 13)],          // $180 → $193.50, held
-      [12.25, P_(1.45, 196, 542, 700, 540, 6, 14)], [12.6, P_(1.5, 196, 542, 700, 540, 5, 16)]],
+  B: [[2.40, P_(1.02, 196, 426, 1300, 540, 8, -18)], [2.62, P_(1.08, 196, 426, 1300, 540, 7, -16)],
+      [3.5, P_(2.45, 180, 356, 1300, 520, 5, -21), MV], [4.45, P_(2.6, 196, 358, 1300, 520, 4, -18)],     // in on the typing, then follow it
+      [5.25, P_(2.9, 140, 147, 1320, 470, 4, -20), MV], [5.7, P_(2.95, 150, 147, 1320, 470, 3, -18)],      // across to the AI's question, held
+      [6.45, P_(2.3, 192, 482, 1300, 560, 7, -14), MV], [7.05, P_(2.35, 200, 482, 1300, 560, 6, -12)],     // down to the reply, typed
+      [7.95, P_(1.25, 196, 330, 1300, 540, 5, -13), MV], [9.45, P_(1.3, 196, 330, 1300, 540, 4, -16)]],    // out to the ready request
+  Z: [[9.45, P_(1.05, 196, 426, 700, 540, 6, 18)], [9.7, P_(1.06, 196, 426, 700, 540, 6, 17)],
+      [10.4, P_(1.75, 196, 424, 680, 520, 5, 20), MV], [10.5, P_(1.8, 196, 424, 680, 520, 5, 20)],        // in on the request
+      [10.72, P_(2.3, 196, 459, 640, 520, 4, 16)], [11.15, P_(2.35, 196, 470, 640, 520, 4, 14)],          // the price, typed
+      [11.8, P_(2.25, 196, 612, 640, 540, 5, 14), MV],                                                   // down to $180 → $193.50
+      [12.25, P_(1.45, 196, 542, 700, 540, 6, 14), MV], [12.6, P_(1.5, 196, 542, 700, 540, 5, 16)]],
   D: [[14.2, P_(1.1, 196, 426, 660, 540, 6, 13)], [14.65, P_(1.3, 196, 492, 660, 540, 6, 15)], [15.3, P_(1.32, 196, 492, 660, 540, 5, 14)],
-      [15.5, P_(1.15, 196, 426, 660, 540, 5.6, 12.4)], [15.8, P_(2.5, 120, 294, 620, 520, 4, 16)], [16.45, P_(2.55, 125, 294, 620, 520, 4, 15)],   // $193.50, held
-      [16.8, P_(1.3, 196, 624, 660, 540, 4.2, 10)], [17.95, P_(1.3, 196, 624, 660, 540, 4, 9)]],
-  N: [[17.7, P_(1.08, 196, 426, 1320, 540, 6, -14)], [18.35, P_(1.1, 196, 426, 1320, 540, 6, -14)], [18.85, P_(1.55, 196, 347, 1350, 520, 5, -18)],
-      [19.95, P_(1.6, 196, 347, 1350, 520, 4, -15)], [20.55, P_(2.6, 140, 459, 1340, 520, 5, -15)], [21.3, P_(2.65, 145, 459, 1340, 520, 5, -16)]],   // the code, held
+      [16.1, P_(2.5, 120, 294, 620, 520, 4, 16), MV], [16.4, P_(2.55, 125, 294, 620, 520, 4, 15)],        // straight in to $193.50, held
+      [17.05, P_(1.3, 196, 624, 660, 540, 4.2, 10), MV], [17.95, P_(1.3, 196, 624, 660, 540, 4, 9)]],     // out to Approve
+  N: [[17.7, P_(1.08, 196, 426, 1320, 540, 6, -14)], [18.25, P_(1.09, 196, 426, 1320, 540, 6, -14)],
+      [19.05, P_(1.55, 196, 347, 1350, 520, 5, -18), MV], [19.85, P_(1.6, 196, 347, 1350, 520, 4, -15)],  // in on the proof
+      [20.55, P_(2.6, 140, 459, 1340, 520, 5, -15), MV], [21.3, P_(2.65, 145, 459, 1340, 520, 5, -16)]],  // the code, held
 };
 function scenePhones(t) {
   const list = [];
-  if (t >= 2.3 && t < 9.95) {          // B: the customer's intake on violet
-    const p = keyed(KEYS.B, t), e = ease(lin(t, 2.32, 0.85)), x = whip(lin(t, 9.45, 0.4));
+  if (t >= 2.3 && t < (CUT ? TC1 : 9.95)) {          // B: the customer's intake on violet
+    const p = keyed(KEYS.B, t), e = ease(lin(t, 2.32, 0.85)), x = CUT ? 0 : whip(lin(t, 9.45, 0.4));
     p.ty += (1 - e) * 900; p.rx += (1 - e) * 34; p.ry += (1 - e) * -10;
     p.tx -= x * 1700; p.ry += x * 30;
     const [name, tau] = appAt('B', t), lift = ease(lin(t, 7.95, 0.5));
     list.push({ P: phA, p, name, tau, card: tau >= 7.6 ? ['ready', lift] : null, kb: keyboardFor('B', t, tau) });
   }
-  if (t >= 9.45 && t < 12.95) {         // business beat: request in, quote out
-    const p = keyed(KEYS.Z, t), xi = whip(lin(t, 9.48, 0.42)), xo = whip(lin(t, 12.5, 0.4)), sw = Math.sin(Math.PI * lin(t, 10.5, 0.24));
+  if (t >= (CUT ? TC1 : 9.45) && t < 12.95) {         // business beat: request in, quote out
+    const p = keyed(KEYS.Z, t), xi = CUT ? 1 : whip(lin(t, 9.48, 0.42)), xo = whip(lin(t, 12.5, 0.4)), sw = Math.sin(Math.PI * lin(t, 10.5, 0.24));
     p.tx += (1 - xi) * 1500; p.ry += (1 - xi) * -35; p.tx -= xo * 1500; p.ry += xo * 35; p.ry += sw * 38; p.tx += sw * 60;
     const [name, tau] = appAt('Z', t);
     list.push({ P: phB, p, name, tau, card: null, kb: keyboardFor('Z', t, tau), glow: 1 - xo });
   }
-  if (t >= 11.2 + SC && t < 17.95) {   // D: choose and approve, on violet
-    const p = keyed(KEYS.D, t), e = ease(lin(t, 11.24 + SC, 0.8)), x = whip(lin(t, 17.55, 0.4));
+  if (t >= 11.2 + SC && t < (CUT ? TC2 : 17.95)) {   // D: choose and approve, on violet
+    const p = keyed(KEYS.D, t), e = ease(lin(t, 11.24 + SC, 0.8)), x = CUT ? 0 : whip(lin(t, 17.55, 0.4));
     p.tx += (1 - e) * 1400; p.rx += (1 - e) * 4; p.ry += (1 - e) * 21;
     p.zoom *= 1 - Math.sin(Math.PI * lin(t, 17.05, 0.22)) * 0.012;
     p.ty += x * 1300; p.rx += x * 30;
@@ -255,8 +263,8 @@ function scenePhones(t) {
     const lift = tau < 0.6 ? ease(lin(t, 14.55, 0.38)) * (1 - ease(lin(t, 15.3, 0.12))) : 0;
     list.push({ P: phA, p, name, tau, card: tau < 0.6 ? ['quote', lift] : null });
   }
-  if (t >= 17.55 && t < 21.65) {       // done: proof, then the completion code
-    const p = keyed(KEYS.N, t), xi = whip(lin(t, 17.62, 0.42)), xo = whip(lin(t, 21.2, 0.4));
+  if (t >= (CUT ? TC2 : 17.55) && t < 21.65) {       // done: proof, then the completion code
+    const p = keyed(KEYS.N, t), xi = CUT ? 1 : whip(lin(t, 17.62, 0.42)), xo = whip(lin(t, 21.2, 0.4));
     p.tx += (1 - xi) * 1500; p.ry += (1 - xi) * -30; p.ty -= xo * 1300; p.rx -= xo * 30;
     const [name, tau] = appAt('N', t);
     const lift = ease(lin(t, 19.3, 0.3)) * (1 - ease(lin(t, 19.85, 0.15)));
@@ -482,12 +490,14 @@ window.renderAt = async T => {
   }
   trustE(t);
   endCard(t);
-  const note = Math.max(ease(lin(t, 9.75, 0.4)) * (1 - ease(lin(t, 12.5, 0.3))), ease(lin(t, 14.6, 0.5)) * (1 - ease(lin(t, 17.5, 0.3))),
-    ease(lin(t, 17.95, 0.4)) * (1 - ease(lin(t, 21.15, 0.3))));
+  const note = CUT
+    ? Math.max(t >= TC1 ? 1 - ease(lin(t, 12.5, 0.3)) : 0, ease(lin(t, 14.6, 0.5)) * (1 - ease(lin(t, 21.15, 0.3))))   // on from the cut, through D and done
+    : Math.max(ease(lin(t, 9.75, 0.4)) * (1 - ease(lin(t, 12.5, 0.3))), ease(lin(t, 14.6, 0.5)) * (1 - ease(lin(t, 17.5, 0.3))),
+      ease(lin(t, 17.95, 0.4)) * (1 - ease(lin(t, 21.15, 0.3))));
   $('#note').style.opacity = f4(note);
-  $('#note').style.right = t > 17.7 && t < 21.6 ? '1353px' : '64px';
+  $('#note').style.right = (CUT ? t >= TC2 : t > 17.7) && t < 21.6 ? '1353px' : '64px';
   // a lavender edge light on the dark scenes, so the phone's silhouette holds against the canvas
-  back.kicker.intensity = 3.2 * Math.max(lin(t, 9.4, 0.3) * (1 - lin(t, 12.8, 0.2)), lin(t, 17.55, 0.3) * (1 - lin(t, 21.5, 0.2)));
+  back.kicker.intensity = 3.2 * Math.max((CUT ? +(t >= TC1) : lin(t, 9.4, 0.3)) * (1 - lin(t, 12.8, 0.2)), (CUT ? +(t >= TC2) : lin(t, 17.55, 0.3)) * (1 - lin(t, 21.5, 0.2)));
 
   // glints: anchored to text (front/back of the text plane) or to a phone's screen (in front of the glass)
   const G = [];

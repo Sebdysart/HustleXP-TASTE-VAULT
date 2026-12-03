@@ -78,6 +78,7 @@ Locked items. A builder, critic or judge may not change these. Only Sebastian un
 | Video phones | B, business and done rated Tweak with no note; read with the least-premium note: phones must read as a real iPhone running iOS. The iOS Simulator itself is not possible now (no Xcode on Sebastian's Mac); Sebastian can install Xcode if he wants literal Simulator footage | V2 review |
 | Video suggestions (V2) | Accepted: S5 typing-sound A/B (soft clicks vs silence with only the Send). Declined: S1 separate caption beats, S2 depth of field, S3 sweeps instead of in-app glints, S4 tighter ending | V2 review |
 | Video unrated (V2) | Sparkle pick, D, E verdict, F and sound unrated; lock question unanswered, so nothing else locks. Sparkle goes to A1 (critic's pick) | V2 review |
+| Video motion targets | Approved by Sebastian ("YES", 2026-12-02), from the fomo measurements in `05-References/video/Motion-Measurements.md`: phone camera moves about 0.6–1.2 s with an ease-in of 0.2–0.3 s and a long glide to rest (0.35–0.9 s); one move per beat in the typing and business scenes; hard cuts between beats where a whip isn't earning its place. Transitions into or out of A, C and E1 stay as they are unless unlocked | 2026-12-02 |
 
 ## Rules (always)
 - No glows, glass blur, sparkles or eyebrows. Gradients only as unlocked above.

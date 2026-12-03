@@ -9,6 +9,7 @@ from scipy.io import wavfile
 SR = 48000; T = 28.0; N = int(T * SR)
 EV = sys.argv[2] if len(sys.argv) > 2 else "1"
 TYPING = (sys.argv[3] if len(sys.argv) > 3 else "1") == "1"   # S5 A/B: soft clicks while typing, or silence with only the Send
+CUT = (sys.argv[4] if len(sys.argv) > 4 else "0") == "1"      # v5 A/B: hard cuts (9.6, 18.0) in place of the two whips
 BEAT = 0.6; BAR = 2.4
 M = np.zeros((2, N)); S = np.zeros((2, N))      # music bus, effects bus
 rng = np.random.default_rng(11)
@@ -120,7 +121,8 @@ put(S, chime([88], 0.05, 3.0), 4.97)                             # the AI's ques
 typing(6.15, 7.0, 0.25, 5)                                       # the reply
 put(S, pop(0.10), 7.29); put(S, chime([84, 89], 0.04, 3.2), 7.31)
 put(S, chime([84, 88, 91], 0.06), 7.64); put(S, lift(0.45, 0.05), 7.92)
-put(S, whoosh(0.5, 0.17), 9.2)
+if CUT: put(M, boom(0.2), 9.6)                                     # the cut lands on the bar line
+else: put(S, whoosh(0.5, 0.17), 9.2)
 # --- business beat (9.6 - 12.6): request in, quote out
 groove(9.6, 12.5, 0, light=True)
 put(S, ding(0.06), 9.96)
@@ -138,7 +140,8 @@ put(S, whoosh(0.5, 0.16), 14.0)
 put(M, kick(0.3), 14.4); groove(14.4, 17.95, 2)
 put(S, lift(0.38, 0.045), 14.55); put(S, tap(0.06, 0.9), 15.32, 1.2, 0.8)
 put(S, tap(0.07), 17.03, 1.2, 0.8); put(S, pop(0.12), 17.05); put(S, chime([88, 95], 0.07, 2.6), 17.08)
-put(S, whoosh(0.5, 0.16), 17.42)
+if CUT: put(M, boom(0.2), 18.0)
+else: put(S, whoosh(0.5, 0.16), 17.42)
 # --- done (17.95 - 21.3): proof, then the code
 groove(17.95, 21.3, 0, light=True)
 put(S, tap(0.06), 18.38, 0.8, 1.2)

@@ -7,7 +7,8 @@ from playwright.sync_api import sync_playwright
 from lib import setup, BASE
 A = [0.2, 0.5, 0.8, 1.0]                     # before the sparkle starts (A1 glints begin at 1.02 s, A2 at 1.08 s)
 C = [9.9, 10.1, 10.3, 10.5, 10.7, 10.9, 11.1]  # v2 times; v3 = +3.0, and +0.3 more after the hold at 13.5 s
-def c3(t): c = t + 3.0; return c if c < 13.5 else c + 0.3
+from warp import film
+def c3(t): return film(t + 3.0)   # v2 → internal (+3.0) → v6 film clock (includes C's 0.3 s hold)
 def run():
     """both films in one browser, fonts loaded before the first frame (separate cold browsers can race the web font)"""
     out = {}

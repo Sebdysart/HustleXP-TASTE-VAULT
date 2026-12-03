@@ -6,16 +6,17 @@ import numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
 from scipy.io import wavfile
 
-SR = 48000; T = 28.0; N = int(T * SR)
+from warp import film as FT, END
+SR = 48000; T = END; N = int(T * SR)   # v6: cue times below are internal (scene) time, mapped to the film clock
 EV = sys.argv[2] if len(sys.argv) > 2 else "1"
-TYPING = (sys.argv[3] if len(sys.argv) > 3 else "1") == "1"   # S5 A/B: soft clicks while typing, or silence with only the Send
-CUT = (sys.argv[4] if len(sys.argv) > 4 else "0") == "1"      # v5 A/B: hard cuts (9.6, 18.0) in place of the two whips
+TYPING = (sys.argv[3] if len(sys.argv) > 3 else "0") == "1"   # S5 A/B: soft clicks while typing, or silence with only the Send
+CUT = (sys.argv[4] if len(sys.argv) > 4 else "1") == "1"      # v5 A/B: hard cuts (9.6, 18.0) in place of the two whips
 BEAT = 0.6; BAR = 2.4
 M = np.zeros((2, N)); S = np.zeros((2, N))      # music bus, effects bus
 rng = np.random.default_rng(11)
 hz = lambda m: 440.0 * 2 ** ((m - 69) / 12)
-def put(bus, sig, t0, gl=1.0, gr=1.0):
-    if t0 >= 13.5: t0 += 0.3                     # scene C holds 0.3 s longer: every cue after it moves with the picture
+def put(bus, sig, t0, gl=1.0, gr=1.0, film=False):
+    if not film: t0 = FT(t0)                     # a cue lands where its picture moment lands on the v6 clock (C's hold included)
     a = int(t0 * SR); b = min(N, a + len(sig))
     if b > a: bus[0, a:b] += sig[:b - a] * gl; bus[1, a:b] += sig[:b - a] * gr
 lp = lambda x, f, o=2: sosfilt(butter(o, f, 'low', fs=SR, output='sos'), x)
@@ -91,20 +92,21 @@ def ding(amp):
     return chime([84, 91], amp, 3.4) + np.concatenate([np.zeros(int(0.09 * SR)), chime([88, 95], amp * 0.8, 3.6)])[:int(2.0 * SR)]
 # --- groove helper (chord index given)
 def groove(t0, t1, ci0=0, light=False, kick_on=True):
+    t0, t1 = FT(t0), FT(t1)                      # sections are named in internal time; tempo stays 100 BPM in film time
     b = t0; ci = ci0
     while b < t1 - 1e-6:
         ch = CH[ci % 4]; d = min(BAR, t1 - b)
-        l, r = pad(ch, d, 0.026 if not light else 0.022); put(M, l, b, 1, 0); put(M, r, b, 0, 1)
-        if kick_on: put(M, sub(ROOT[ci % 4], BAR * 0.48, 0.13), b); put(M, sub(ROOT[ci % 4], BAR * 0.48, 0.09), b + BAR / 2)
+        l, r = pad(ch, d, 0.026 if not light else 0.022); put(M, l, b, 1, 0, True); put(M, r, b, 0, 1, True)
+        if kick_on: put(M, sub(ROOT[ci % 4], BAR * 0.48, 0.13), b, film=True); put(M, sub(ROOT[ci % 4], BAR * 0.48, 0.09), b + BAR / 2, film=True)
         for k in range(4):
             tb = b + k * BEAT
             if tb >= t1 - 1e-6: break
-            if kick_on and not light: put(M, kick(0.30 if k % 2 == 0 else 0.18), tb)
-            put(M, hat(0.022), tb + BEAT / 2)
+            if kick_on and not light: put(M, kick(0.30 if k % 2 == 0 else 0.18), tb, film=True)
+            put(M, hat(0.022), tb + BEAT / 2, film=True)
         pat = [0, 2, 4, 2, 3, 2, 4, 1]
         for k in range(8):
             tb = b + k * BEAT / 2
-            if tb < t1 - 1e-6: put(M, pluck(ch[pat[k]] + 12, 0.034 if not light else 0.028), tb, 0.75 + 0.2 * (k % 2), 0.95 - 0.2 * (k % 2))
+            if tb < t1 - 1e-6: put(M, pluck(ch[pat[k]] + 12, 0.034 if not light else 0.028), tb, 0.75 + 0.2 * (k % 2), 0.95 - 0.2 * (k % 2), True)
         b += BAR; ci += 1
 
 # --- A: dark open (0 - 2.4), as v2, with a little air for the glints
@@ -126,9 +128,8 @@ else: put(S, whoosh(0.5, 0.17), 9.2)
 # --- business beat (9.6 - 12.6): request in, quote out
 groove(9.6, 12.5, 0, light=True)
 put(S, ding(0.06), 9.96)
-put(S, whoosh(0.3, 0.12, peak=0.5), 10.47)
-for t0 in (10.68, 10.83, 10.98): put(K, click(1.0), t0, 1.2, 0.8)
-put(S, pop(0.06), 11.35)
+for t0 in (10.91, 11.08, 11.25): put(K, click(1.0), t0, 1.2, 0.8)
+put(S, pop(0.06), 11.46)
 put(S, tap(0.07), 12.43, 1.2, 0.8); put(S, pop(0.10), 12.45); put(S, chime([88, 95], 0.06, 2.6), 12.47)
 put(S, whoosh(0.5, 0.16), 12.45)
 # --- C: dark statement (12.6 - 14.2), v2 + 3.0
@@ -137,13 +138,13 @@ put(M, sub(ROOT[1], 0.9, 0.12), 12.6)
 put(M, boom(0.30), 13.62); put(M, pluck(72, 0.06, 3), 13.62); put(M, pluck(77, 0.05, 3), 13.68)
 put(S, whoosh(0.5, 0.16), 14.0)
 # --- D: the quote (14.2 - 17.95)
-put(M, kick(0.3), 14.4); groove(14.4, 17.95, 2)
+put(M, kick(0.3), 14.4); groove(14.4, 18.0, 2)
 put(S, lift(0.38, 0.045), 14.55); put(S, tap(0.06, 0.9), 15.32, 1.2, 0.8)
 put(S, tap(0.07), 17.03, 1.2, 0.8); put(S, pop(0.12), 17.05); put(S, chime([88, 95], 0.07, 2.6), 17.08)
 if CUT: put(M, boom(0.2), 18.0)
 else: put(S, whoosh(0.5, 0.16), 17.42)
 # --- done (17.95 - 21.3): proof, then the code
-groove(17.95, 21.3, 0, light=True)
+groove(18.0, 21.3, 0, light=True)
 put(S, tap(0.06), 18.38, 0.8, 1.2)
 put(S, lift(0.32, 0.045), 19.3)
 put(S, chime([84, 88, 91, 96], 0.055, 2.4), 20.6)
@@ -164,7 +165,7 @@ put(M, sub(41, 2.8, 0.16), 24.05); put(S, chime([96, 100], 0.05, 3.0), 25.2)
 
 # level the typing texture about 6 dB under the music in the typing runs (50 ms window peak against the music's RMS)
 def rms(x): return np.sqrt(np.mean(x ** 2) + 1e-12)
-a, b = int(2.6 * SR), int(4.08 * SR); win = int(0.05 * SR)
+a, b = int(FT(2.6) * SR), int(FT(4.08) * SR); win = int(0.05 * SR)
 kr = max(rms(K[:, i:i + win]) for i in range(a, b - win, win // 2)); mr = rms(M[:, a:b])
 K *= 10 ** (-6 / 20) * mr / kr
 if TYPING: S += K

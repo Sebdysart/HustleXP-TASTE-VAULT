@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>phone test</title>
+<script type="importmap">{"imports":{"three":"/lv/node_modules/three/build/three.module.js","three/addons/":"/lv/node_modules/three/examples/jsm/"}}</script>
+<style>@font-face { font-family: "Inter"; src: url(/lv/film-assets/inter.woff2) format("woff2"); } html,body{margin:0;width:1000px;height:1000px;overflow:hidden} canvas{display:block}</style>
+</head><body><canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+const Q = new URLSearchParams(location.search);
+const mod = await import(Q.get('m') || '/lv/phone3d.js');
+const { statusBar, homeIndicator } = await import('/lv/ioskb.js');
+const W = 1000, H = 1000, DEG = Math.PI / 180;
+const st = mod.createStage(document.getElementById('c'), W, H, 1, true);
+st.scene.background = new THREE.Color(Q.get('bg') || '#f5f5f7');
+const DIST = (H / 2) / Math.tan(15 * DEG); st.camera.position.set(0, 0, DIST); st.camera.lookAt(0, 0, 0); st.camera.near = 100; st.camera.far = 8000; st.camera.updateProjectionMatrix();
+const SW = 1572, SH = 3408, KX = 4;
+const ph = mod.createPhone(SW, SH, Q.get('finish') || undefined, st.phoneEnv);
+const S = +(Q.get('s') || 5.6); ph.group.scale.setScalar(S);
+ph.group.rotation.set(+(Q.get('rx') || 0) * DEG, +(Q.get('ry') || -22) * DEG, +(Q.get('rz') || 0) * DEG);
+st.scene.add(ph.group);
+const c = ph.canvas.getContext('2d');
+const img = new Image(); img.src = Q.get('img') || '/lv/appframes4/proposal/0060.jpg'; await img.decode();
+c.fillStyle = 'rgb(7,7,11)'; c.fillRect(0, 0, SW, SH); c.drawImage(img, 0, 59 * KX, 393 * KX, 759 * KX);
+c.save(); c.scale(KX, KX); statusBar(c); homeIndicator(c); c.restore(); ph.tex.needsUpdate = true;
+if (ph.sheenTex) ph.sheenTex.offset.set(-(+(Q.get('ry') || -22)) / 45 - 0.15, 0);
+await document.fonts.ready;
+st.renderer.render(st.scene, st.camera);
+window.done = true;
+</script></body></html>

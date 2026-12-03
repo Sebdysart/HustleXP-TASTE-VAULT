@@ -79,6 +79,13 @@ Locked items. A builder, critic or judge may not change these. Only Sebastian un
 | Video suggestions (V2) | Accepted: S5 typing-sound A/B (soft clicks vs silence with only the Send). Declined: S1 separate caption beats, S2 depth of field, S3 sweeps instead of in-app glints, S4 tighter ending | V2 review |
 | Video unrated (V2) | Sparkle pick, D, E verdict, F and sound unrated; lock question unanswered, so nothing else locks. Sparkle goes to A1 (critic's pick) | V2 review |
 | Video motion targets | Approved by Sebastian ("YES", 2026-12-02), from the fomo measurements in `05-References/video/Motion-Measurements.md`: phone camera moves about 0.6–1.2 s with an ease-in of 0.2–0.3 s and a long glide to rest (0.35–0.9 s); one move per beat in the typing and business scenes; hard cuts between beats where a whip isn't earning its place. Transitions into or out of A, C and E1 stay as they are unless unlocked | 2026-12-02 |
+| Video round V3 review | Founder **8/10** (2026-12-02, on v5). Phones: "No": "just looks like a ai generated object not a real phone could you find a google image of a real iphone apple image and use it as a reference . like you could code the image best you can then use it?" Least premium: "the speed is too fast and not quite at reference caliber" | 2026-12-02 |
+| Video typing sound | **Silent, with only the Send** (founder pick from the S5 A/B, V3 review). Soft clicks retired | V3 review |
+| Video transitions | **Hard cuts** customer → business and approve → done, on the beat (not picked in the form; the hard-cut version is the one sent to Sebastian to download and share on 2026-12-02). Whips retired | V3 review |
+| Video phones (v6) | Rebuilt against Apple's own iPhone 18 Pro images and specs (apple.com, viewed 2026-12-02), as a coded 3D model: 71.9 × 150.0 × 8.75 mm, satin aluminum band with contoured edges, ~2 mm black border, 2.5D glass edge, raised buttons, soft studio light. No Apple imagery in the film. Finish: Silver (Black, Glacier, Burgundy available) | V3 review |
+| Video pacing (v6) | Phone scenes slowed: intake 7.2 → 9.6 s, business 3.0 → 4.8 s, approve → 4.6 s, done → 3.8 s; film 28 → 34.3 s. A, C (with its hold), E1 and F run at 1x and stay frame-identical | V3 review |
+| Video suggestions (V3) | Accepted: S1 smoother drifts, S2 whole keyboard in frame, S3 tighter AI question, S4 iOS push transitions. Declined: S5 hide the demo name, S6 "New request" banner | V3 review |
+| Video unrated (V3) | All scenes rated Tweak (notes only on phones and speed); transitions, camera feel, 16:9 approval and the lock question unanswered: nothing new locks, the 9:16 cut waits | V3 review |
 
 ## Rules (always)
 - No glows, glass blur, sparkles or eyebrows. Gradients only as unlocked above.

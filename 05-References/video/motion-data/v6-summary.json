@@ -1,0 +1,60 @@
+{
+ "phones": {
+  "secs": 14.4,
+  "cuts": 1,
+  "cutTimes": [
+   12
+  ],
+  "share": {
+   "fast": 30,
+   "move": 26,
+   "drift": 29,
+   "still": 14,
+   "untracked": 0,
+   "cut": 0
+  },
+  "movesPer10s": 7.6,
+  "movePeakMedian": 58,
+  "movePeakP90": 141,
+  "moveDurMedian": 0.8,
+  "riseMedian": 0.23,
+  "fallMedian": 0.5,
+  "holdMedian": 0.77,
+  "holdP90": 1.77,
+  "holdMax": 1.77,
+  "holds": 6,
+  "driftZoomMedian": 0.4,
+  "driftSpeedMedian": 0.3,
+  "inPlaceChangeShareOfHolds": 18
+ },
+ "all": {
+  "secs": 34.3,
+  "cuts": 3,
+  "cutTimes": [
+   12,
+   23.7,
+   30.6
+  ],
+  "share": {
+   "fast": 24,
+   "move": 24,
+   "drift": 39,
+   "still": 11,
+   "untracked": 2,
+   "cut": 0
+  },
+  "movesPer10s": 7.9,
+  "movePeakMedian": 71,
+  "movePeakP90": 148,
+  "moveDurMedian": 0.53,
+  "riseMedian": 0.2,
+  "fallMedian": 0.33,
+  "holdMedian": 0.67,
+  "holdP90": 1.77,
+  "holdMax": 3.07,
+  "holds": 20,
+  "driftZoomMedian": 0.8,
+  "driftSpeedMedian": 0.4,
+  "inPlaceChangeShareOfHolds": 13
+ }
+}

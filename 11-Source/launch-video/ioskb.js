@@ -59,13 +59,15 @@ function micGlyph(c, cx, cy) {
 }
 function popup(c, x, y, w, h, ch) {
   // the key grows a bubble above it while it is held
-  const bw = w + 20, bx = x - 10, by = y - 54, bh = 52;
+  // edge keys (q, p, 1, 0) grow their bubble inward, as iOS does, so it never leaves the screen
+  const bw = w + 20, by = y - 54, bh = 52; let bx = x - 10;
+  if (bx < 3) bx = x; else if (bx + bw > 390) bx = x + w - bw;
   c.save(); c.shadowColor = 'rgba(0,0,0,0.45)'; c.shadowBlur = 6; c.shadowOffsetY = 1;
   c.fillStyle = KEY; c.beginPath(); c.roundRect(bx, by, bw, bh, 9); c.fill();
   c.beginPath(); c.moveTo(bx, by + bh - 9); c.quadraticCurveTo(bx + 1, by + bh + 4, x, y + 8); c.lineTo(x, y + h - 5.5); c.quadraticCurveTo(x, y + h, x + 5.5, y + h);
   c.lineTo(x + w - 5.5, y + h); c.quadraticCurveTo(x + w, y + h, x + w, y + h - 5.5); c.lineTo(x + w, y + 8); c.quadraticCurveTo(bx + bw - 1, by + bh + 4, bx + bw, by + bh - 9); c.closePath(); c.fill();
   c.restore();
-  label(c, ch, x + w / 2, by + 26, 34);
+  label(c, ch, bx + bw / 2, by + 26, 34);
 }
 
 /* st: { type: 'letters' | 'numbers' | 'decimal', slide: 0..1 (eased), pressed: character or null, shift: bool, suggestions: [a, b, c] } */

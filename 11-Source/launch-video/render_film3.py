@@ -7,8 +7,9 @@ from playwright.sync_api import sync_playwright
 from lib import setup, BASE
 FPS = 30; SHUTTER = 0.5 / FPS
 name, t0s, t1s = sys.argv[1], float(sys.argv[2]), float(sys.argv[3]); q = sys.argv[4] if len(sys.argv) > 4 else ''
-WIN = [(2.2, 2.66), (9.42, 9.95), (10.48, 10.76), (12.48, 12.95), (14.5, 15.1), (17.82, 18.32), (21.48, 21.95)]   # film time (C holds 0.3 s at 13.5)
-if 't=cut' in q: WIN = [w for w in WIN if w not in ((9.42, 9.95), (17.82, 18.32))]   # hard cuts: no blur across the cut
+from warp import film as _film
+# motion-blur windows: the whips that remain (A→B, Z→C, C→D, N→E), in internal time, mapped to the v6 film clock
+WIN = [(_film(a), _film(b)) for a, b in [(2.2, 2.66), (12.48, 12.95), (14.2, 14.8), (21.18, 21.65)]]
 def K(t): return 24 if any(a <= t < b for a, b in WIN) else 1
 rng = np.random.default_rng(int(t0s * 1000))
 os.makedirs('scenes', exist_ok=True)

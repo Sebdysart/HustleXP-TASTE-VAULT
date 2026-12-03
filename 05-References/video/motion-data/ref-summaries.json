@@ -1,0 +1,4 @@
+{
+ "fomo-replay-cards": {"secs":22.2,"cuts":5,"cutTimes":[4.87,8.07,11.03,13.7,18.47],"share":{"fast":44,"move":33,"drift":20,"still":1,"untracked":1,"cut":1},"movesPer10s":5,"moveDurMedian":1.3,"riseMedian":0.27,"fallMedian":0.93,"holdMedian":1.03,"holdP90":1.27,"driftZoomMedian":1.6,"driftSpeedMedian":0.6,"inPlaceChangeShareOfHolds":17},
+ "fomo-profile-feeds": {"secs":18.5,"cuts":8,"cutTimes":[5.7,9.23,10.57,12.37,12.4,12.43,15.83,18.43],"share":{"fast":39,"move":35,"drift":22,"still":2,"untracked":1,"cut":1},"movesPer10s":11.4,"moveDurMedian":0.57,"riseMedian":0.17,"fallMedian":0.33,"holdMedian":0.37,"holdP90":0.77,"driftZoomMedian":1.2,"driftSpeedMedian":1,"inPlaceChangeShareOfHolds":27}
+}

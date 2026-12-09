@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>HustleXP · Lift to pay (design preview, v6)</title>
+<style>
+@font-face { font-family: Manrope; src: url(/lv/manrope-variable.ttf) format('truetype'); font-weight: 200 800; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1080px; overflow: hidden; font-family: Manrope, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+body { background: radial-gradient(120% 90% at 50% 38%, #F4F3F6 0%, #ECEBEF 55%, #E2E1E6 100%); }
+.abs { position: absolute; }
+/* the device: a dark slab with a thin lit edge, soft studio shadow */
+#phone { position: absolute; left: 216px; top: -352px; width: 648px; height: 1334px; border-radius: 108px;
+  background: linear-gradient(100deg, #8E8E94 0%, #E9E9EC 9%, #B9B9BE 22%, #F4F4F6 48%, #A7A7AC 74%, #E6E6E9 90%, #8A8A90 100%);
+  box-shadow: inset 0 0 0 0.75px rgba(255,255,255,0.6), 0 40px 70px -20px rgba(20,18,30,0.35), 0 12px 24px -8px rgba(20,18,30,0.25); }
+#screen { position: absolute; left: 4px; top: 4px; width: 640px; height: 1326px; border-radius: 104px; border: 11px solid #050506; background: #000; overflow: hidden; }
+/* UI in points (393 × 829 here), scaled into the screen */
+#ui { position: absolute; left: 0; top: 0; width: 393px; height: 829px; transform-origin: 0 0; transform: scale(1.5725); }
+#stage { position: absolute; left: 0; top: 0; width: 393px; height: 829px; background: #000; overflow: hidden; }
+#fx { position: absolute; left: 0; top: 0; width: 393px; height: 829px; filter: blur(16px); }
+.row6 { position: absolute; left: 26px; right: 26px; height: 42px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.row6 span:first-child { color: #77727E; font-weight: 500; } .row6 span:last-child { color: #F5F4F2; font-weight: 500; }
+#knob { left: 22px; width: 349px; height: 50px; border-radius: 25px; display: flex; align-items: center; justify-content: center; }
+#slot { left: 18px; width: 357px; border-radius: 29px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.16); }
+.c { position: absolute; left: 0; width: 393px; text-align: center; }
+#over { position: absolute; inset: 0; pointer-events: none; color: #6E6A75; font-size: 19px; font-weight: 600; }
+</style></head>
+<body>
+<div id="phone"><div id="screen"><div id="ui">
+  <div id="stage">
+    <canvas id="fx" width="393" height="829"></canvas>
+    <div id="pre">
+      <div class="c" style="top:246px;font-size:13px;font-weight:500;color:#8D8894">Confirm payment</div>
+      <div id="stack">
+        <div class="abs" style="left:168.5px;top:336px;width:56px;height:56px;border-radius:28px;background:linear-gradient(160deg,#2E2A36,#1C1A22);box-shadow:inset 0 0 0 0.6px rgba(255,255,255,0.10);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;color:#E4E0EA">RG</div>
+        <div class="c" style="top:404px;font-size:14px;font-weight:500;color:#8D8894">To <span style="color:#F5F4F2">Redmond gutter business</span></div>
+        <div class="c" style="top:424px;font-size:68px;font-weight:500;letter-spacing:-0.04em;line-height:84px;color:#F5F4F2">$193<span style="color:#6F6A76">.50</span></div>
+        <div class="c" style="top:510px;font-size:14px;font-weight:500;color:#77727E">Gutter cleaning · Dec 5, morning</div>
+      </div>
+      <div id="rows">
+        <div class="row6" style="top:612px"><span>Service quote</span><span>$180.00</span></div>
+        <div class="row6" style="top:654px"><span>HustleXP platform fee</span><span>$13.50</span></div>
+        <div class="row6" style="top:696px"><span>Card</span><span>···· 4242</span></div>
+      </div>
+    </div>
+    <div id="slot" class="abs"></div>
+    <div id="cap1" class="c" style="font-size:12.5px;font-weight:500;color:#8D8894">Keep going</div>
+    <div id="cap2" class="c" style="font-size:12.5px;font-weight:600;color:#FFFFFF;text-shadow:0 1px 8px rgba(40,20,120,0.6)">Release to pay</div>
+    <div id="knob" class="abs"><span id="icon" style="position:relative;width:20px;height:20px;display:inline-block">
+      <svg id="arrow" class="abs" style="left:0;top:0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15121B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      <svg id="bolt" class="abs" style="left:0;top:0" width="20" height="20" viewBox="0 0 24 24"><path d="M13.5 2.5L5.5 13.5h5.2l-1.6 8 8.4-11.2h-5.3l1.3-7.8z" fill="#7C3AED"/></svg></span>
+      <span style="font-size:16px;font-weight:600;color:#15121B;margin-left:10px">Lift to pay</span></div>
+    <canvas id="gl" width="618" height="1304" style="position:absolute;left:0;top:0;width:393px;height:829px"></canvas>
+    <div id="done" class="abs" style="left:148.5px;top:752px;width:96px;height:36px;border-radius:18px;background:#F5F4F2;color:#15121B;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">Done</div>
+  </div>
+</div></div></div>
+<div id="over">
+  <div class="abs" style="left:44px;top:1022px;display:flex;align-items:center;gap:10px"><img src="/assets/hustlexp-mark-240.png" width="24" height="24" alt="">Design preview</div>
+  <div class="abs" style="right:44px;top:1022px;line-height:24px">Businesses and prices are illustrative.</div>
+</div>
+<script>
+function cb(x1, y1, x2, y2) {
+  const bx = t => 3 * (1 - t) * (1 - t) * t * x1 + 3 * (1 - t) * t * t * x2 + t * t * t, by = t => 3 * (1 - t) * (1 - t) * t * y1 + 3 * (1 - t) * t * t * y2 + t * t * t;
+  return x => { if (x <= 0) return 0; if (x >= 1) return 1; let a = 0, b = 1; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (bx(m) < x) a = m; else b = m; } return by((a + b) / 2); };
+}
+const UI = cb(0.2, 0, 0, 1), OUT = cb(0.32, 0.72, 0, 1), INOUT = cb(0.45, 0, 0.2, 1), DROP = cb(0.4, 0, 0.6, 1);
+const lin = (t, a, d) => Math.min(1, Math.max(0, (t - a) / d)), mix = (a, b, k) => a + (b - a) * k, $ = id => document.getElementById(id);
+const S = (el, css) => Object.assign(el.style, css);
+const LIFTOFF = new URLSearchParams(location.search).get('lift') !== '0';
+// beats, measured from the reference (seconds)
+const B = { press1: 2.05, lift1: 2.55, top1: 3.0, drop1: 3.38, press2: 4.65, lift2: 5.15, top2: 5.75, release: 6.05, text: 6.7,
+  ripA: 6.75, ripB: 7.45, success: 8.15, done: 9.6, end: 11.6 };
+window.BEATS = B;
+const OX = 9, OY = 300;                   // the v5 sheet's origin in screen points: post-release content keeps its coordinates
+const PILL_Y = 752, TRAVEL = 60, REL_Y = PILL_Y + 25 - TRAVEL - OY;   // release point (pill icon at full lift), sheet points
+const KX = 187.5;
+function liftAt(t) {                      // points the knob has travelled
+  if (t < B.drop1) return 30 * INOUT(lin(t, B.lift1, B.top1 - B.lift1));
+  if (t < B.press2) return 30 * (1 - DROP(lin(t, B.drop1, 0.26)));
+  return TRAVEL * INOUT(lin(t, B.lift2, B.top2 - B.lift2));
+}
+function glowAt(t) {                      // foot light: breathes at rest, swells with the lift
+  const rest = 0.2 + 0.04 * Math.sin(t * 1.6), lift = liftAt(t) / TRAVEL;
+  if (t < B.release) return rest + (0.82 - rest) * lift;
+  return 0.82 * (1 - UI(lin(t, B.release, 0.32)));
+}
+function glowAtOld(t) {
+  if (t < B.press2) return t < B.drop1 ? 0.34 * INOUT(lin(t, B.lift1, B.top1 - B.lift1)) : 0.34 * (1 - UI(lin(t, B.drop1, 0.16)));
+  return INOUT(lin(t, B.lift2, B.top2 - B.lift2)) * (1 - UI(lin(t, B.release, 0.32)));
+}
+const fx = $('fx').getContext('2d');
+const PAL = [[88, 80, 236], [124, 58, 237], [99, 102, 241], [139, 92, 246], [167, 139, 250], [70, 110, 240]];
+const hash = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+function aurora(t, g, py, armed) {          // light rising from under the button, hugging the screen's foot and edges
+  fx.clearRect(0, 0, 393, 829); if (g <= 0.002) return;
+  fx.globalCompositeOperation = 'lighter';
+  const foot = fx.createRadialGradient(196, 880, 20, 196, 880, 200 + 260 * g);
+  foot.addColorStop(0, `rgba(110,90,245,${0.75 * g})`); foot.addColorStop(0.45, `rgba(84,64,220,${0.32 * g})`); foot.addColorStop(1, 'rgba(84,64,220,0)');
+  fx.fillStyle = foot; fx.fillRect(0, 0, 393, 829);
+  for (const [x, c, k] of [[0, '96,120,255', 1], [393, '168,120,255', 0.9]]) {      // the two lower corners, then up the sides
+    const cg = fx.createRadialGradient(x, 829, 0, x, 829, 220 + 120 * g); cg.addColorStop(0, `rgba(${c},${0.85 * g * k})`); cg.addColorStop(1, `rgba(${c},0)`);
+    fx.fillStyle = cg; fx.fillRect(0, 0, 393, 829);
+    const sg = fx.createLinearGradient(x, 0, x === 0 ? 34 : 359, 0); const yTop = 829 - (180 + 260 * g);
+    sg.addColorStop(0, `rgba(${c},${0.55 * g * k})`); sg.addColorStop(1, `rgba(${c},0)`);
+    fx.save(); const vg = fx.createLinearGradient(0, yTop, 0, 829); fx.fillStyle = sg; fx.beginPath(); fx.rect(x === 0 ? 0 : 359, yTop, 34, 829 - yTop); fx.clip();
+    fx.globalAlpha = 1; fx.fillRect(0, yTop, 393, 829 - yTop); fx.restore();
+  }
+  for (let i = 0; i < 7; i++) {             // slow fog in the foot
+    const u = ((t * (0.12 + 0.08 * hash(i + 300)) + hash(i + 330)) % 1);
+    const x = 393 * (0.06 + 0.88 * hash(i + 360)) + 24 * Math.sin(t * 0.4 + i), y = 860 - u * 260 * (0.4 + 0.6 * g);
+    const rw = 70 + 70 * hash(i + 390), a = 0.26 * g * Math.sin(Math.PI * u), [r, gg, b] = PAL[Math.floor(hash(i + 450) * PAL.length)];
+    const rg = fx.createRadialGradient(x, y, 0, x, y, rw); rg.addColorStop(0, `rgba(${r},${gg},${b},${a})`); rg.addColorStop(1, `rgba(${r},${gg},${b},0)`);
+    fx.fillStyle = rg; fx.fillRect(0, 0, 393, 829);
+  }
+  if (armed > 0) {                          // at full lift the light gathers round the pill
+    const pg = fx.createRadialGradient(196, py + 25, 10, 196, py + 25, 170); pg.addColorStop(0, `rgba(150,190,255,${0.5 * armed})`); pg.addColorStop(0.5, `rgba(110,90,245,${0.2 * armed})`); pg.addColorStop(1, 'rgba(124,58,237,0)');
+    fx.fillStyle = pg; fx.fillRect(0, 0, 393, 829);
+  }
+  fx.globalCompositeOperation = 'source-over';
+}
+// ---- after the full lift: liquid distortion (WebGL), after Jakub Antalik's payment cards ----
+const K = 1.5725, TW = 618, TH = 1304;                      // the whole screen in device pixels
+const tex = document.createElement('canvas'); tex.width = TW; tex.height = TH; const tc = tex.getContext('2d');
+const gl = $('gl').getContext('webgl', { premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: false });
+const VS = 'attribute vec2 p; varying vec2 v; void main(){ v = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }';
+const FS = `precision highp float;
+varying vec2 v; uniform sampler2D T; uniform vec2 R;
+uniform vec4 W[3];      // wave: centre x, centre y, radius, width (px)
+uniform vec4 P[3];      // wave: amplitude (px), blur (px), rim strength, unused
+uniform float G, E, H, M;  // global blur (px), edge rim strength, hue drift
+vec3 irid(float h) {    // purple -> blue -> amber -> pink, cyclic
+  h = fract(h);
+  vec3 a = vec3(0.56, 0.36, 0.98), b = vec3(0.26, 0.55, 1.0), c = vec3(1.0, 0.68, 0.24), d = vec3(0.95, 0.38, 0.72);
+  if (h < 0.25) return mix(a, b, h * 4.0); if (h < 0.5) return mix(b, c, (h - 0.25) * 4.0);
+  if (h < 0.75) return mix(c, d, (h - 0.5) * 4.0); return mix(d, a, (h - 0.75) * 4.0);
+}
+vec3 cool(float h) {   // the mark's indigo -> violet -> lavender, with a touch of blue
+  h = fract(h);
+  vec3 a = vec3(0.33, 0.27, 0.98), b = vec3(0.49, 0.23, 0.93), c = vec3(0.71, 0.61, 1.0), d = vec3(0.36, 0.52, 1.0);
+  if (h < 0.25) return mix(a, b, h * 4.0); if (h < 0.5) return mix(b, c, (h - 0.25) * 4.0);
+  if (h < 0.75) return mix(c, d, (h - 0.5) * 4.0); return mix(d, a, (h - 0.75) * 4.0);
+}
+float sdRound(vec2 q, vec2 b, float r) { vec2 d = abs(q) - b + r; return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) - r; }
+void main() {
+  vec2 px = vec2(v.x, 1.0 - v.y) * R;
+  vec2 off = vec2(0.0); float blur = G; vec3 add = vec3(0.0); float addA = 0.0;
+  for (int i = 0; i < 3; i++) {
+    if (W[i].w <= 0.0) continue;
+    vec2 dv = px - W[i].xy; float L = length(dv); float d = L - W[i].z; float w = W[i].w;
+    float m = exp(-(d * d) / (w * w * 0.5));
+    vec2 n = dv / max(L, 1.0);
+    off += n * P[i].x * sin(d / w * 3.14159) * m + vec2(0.0, P[i].x * 0.6 * sin(px.x / 37.0 + d / w * 2.0) * m);
+    blur += P[i].y * m;
+    float rimBand = exp(-pow((d - w * 0.55) / (w * 0.22), 2.0)) + 0.6 * exp(-pow((d + w * 0.6) / (w * 0.3), 2.0));
+    float r = rimBand * P[i].z;
+    add += irid(atan(n.y, n.x) / 6.2832 + d / (w * 6.0) + H) * r; addA = max(addA, r * 0.9);
+  }
+  vec2 uv = (px + off) / R;
+  vec4 c = vec4(0.0); float tot = 0.0;
+  for (int i = 0; i < 16; i++) {                       // two rings of taps, golden-angle spiral
+    float k = float(i); float a = k * 2.39996; float rr = sqrt((k + 0.5) / 16.0);
+    vec2 o = vec2(cos(a), sin(a)) * rr * blur / R;
+    float wt = 1.0 - rr * 0.5; c += texture2D(T, uv + o) * wt; tot += wt;
+  }
+  c /= tot;
+  // iridescent rim along the sheet's edge (the success glow, and a faint one while processing)
+  float sd = sdRound(px - R * 0.5, R * 0.5, 60.0 * ${K});
+  float e = exp(sd / 11.0) * E + exp(sd / 34.0) * E * 0.3;
+  float ang = atan(px.y - R.y * 0.5, px.x - R.x * 0.5) / 6.2832;
+  vec3 ec = mix(irid(ang + H * 0.5 + 0.15), cool(ang + H * 1.6 + 0.1 * sin(px.y / 90.0 + H * 9.0)), M) * e;
+  vec3 col = c.rgb + add * (1.0 - c.a * 0.35) + ec;
+  float al = clamp(max(c.a, max(addA, e * 0.9)), 0.0, 1.0);
+  gl_FragColor = vec4(col, al);
+}`;
+function sh(type, src) { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; }
+const prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); gl.useProgram(prog);
+const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+const gtex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, gtex);
+gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+[gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(p => gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE));
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+const U = n => gl.getUniformLocation(prog, n);
+gl.uniform2f(U('R'), TW, TH); gl.uniform1i(U('T'), 0);
+gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+const POP = t => t < 0.5 ? mix(0.6, 1.1, UI(t / 0.5)) : mix(1.1, 1.0, UI((t - 0.5) / 0.5));   // 0.6 → 1.1 → 1
+const fmt = v => { const [i, c] = v.toFixed(2).split('.'); return ['$' + Number(i).toLocaleString('en-US'), '.' + c]; };
+function txt(str, x, y, size, weight, color, align = 'center') { tc.font = `${weight} ${size}px Manrope`; tc.fillStyle = color; tc.textAlign = align; tc.fillText(str, x, y); }
+function runs(parts, cx, y, size) {           // centred line of [text, weight, colour] runs
+  let w = 0; parts.forEach(([s, wt]) => { tc.font = `${wt} ${size}px Manrope`; w += tc.measureText(s).width; });
+  let x = cx - w / 2; tc.textAlign = 'left';
+  parts.forEach(([s, wt, col]) => { tc.font = `${wt} ${size}px Manrope`; tc.fillStyle = col; tc.fillText(s, x, y); x += tc.measureText(s).width; });
+}
+function amount(v, cx, y, size) {
+  const [a, b] = fmt(v); tc.font = `500 ${size}px Manrope`; tc.letterSpacing = `${-0.04 * size}px`;
+  const wa = tc.measureText(a).width, wb = tc.measureText(b).width, x = cx - (wa + wb) / 2; tc.textAlign = 'left';
+  tc.fillStyle = '#F5F4F2'; tc.fillText(a, x, y); tc.fillStyle = '#77727E'; tc.fillText(b, x + wa, y); tc.letterSpacing = '0px';
+}
+const BOLT = new Path2D('M13.5 2.5L5.5 13.5h5.2l-1.6 8 8.4-11.2h-5.3l1.3-7.8z');
+const RISE = cb(0.55, 0, 0.18, 1);
+function liftoff(t) {
+  const t0 = B.release + 0.02, u = lin(t, t0, 0.72); if (u <= 0 || t > B.release + 0.9) return;
+  const y0 = REL_Y, y = mix(y0, 66, RISE(u)), fade = 1 - UI(lin(t, B.release + 0.64, 0.2));
+  const sc = (u < 0.35 ? mix(1, 1.45, UI(u / 0.35)) : mix(1.45, 0.45, UI((u - 0.35) / 0.65))) * 1.55;
+  tc.save(); tc.globalCompositeOperation = 'lighter';
+  const bloom = (1 - UI(lin(t, t0, 0.35))) * 0.8;                       // a soft bloom where it leaves the knob
+  if (bloom > 0) { const g = tc.createRadialGradient(187.5, y0, 0, 187.5, y0, 90); g.addColorStop(0, `rgba(200,185,255,${0.55 * bloom})`); g.addColorStop(1, 'rgba(124,58,237,0)'); tc.fillStyle = g; tc.fillRect(0, 0, 375, 520); }
+  const tail = mix(y0 + 30, y + 14, UI(lin(t, t0 + 0.32, 0.5)));          // the trail: falls away below the bolt, then follows it in
+  if (tail > y + 14) {
+    for (const [w, a, c] of [[70, 0.3, '124,58,237'], [34, 0.5, '160,140,255'], [12, 0.85, '236,230,255']]) {
+      const g = tc.createLinearGradient(0, y + 10, 0, tail); g.addColorStop(0, `rgba(${c},${a * fade})`); g.addColorStop(1, `rgba(${c},0)`);
+      tc.fillStyle = g; tc.filter = `blur(${w / 3}px)`; tc.beginPath(); tc.moveTo(187.5 - w / 2, y + 10); tc.lineTo(187.5 + w / 2, y + 10); tc.lineTo(187.5 + w / 6, tail); tc.lineTo(187.5 - w / 6, tail); tc.fill();
+    }
+    tc.filter = 'none';
+  }
+  const halo = tc.createRadialGradient(187.5, y, 0, 187.5, y, 44 * sc / 1.55); halo.addColorStop(0, `rgba(190,170,255,${0.6 * fade})`); halo.addColorStop(1, 'rgba(124,58,237,0)');
+  tc.fillStyle = halo; tc.beginPath(); tc.arc(187.5, y, 44 * sc / 1.55, 0, 7); tc.fill();
+  tc.globalCompositeOperation = 'source-over';
+  tc.translate(187.5, y); tc.scale(sc, sc); tc.translate(-11.5, -12);                        // the bolt itself, made of light
+  tc.shadowColor = `rgba(182,156,255,${fade})`; tc.shadowBlur = 18;
+  const bg = tc.createLinearGradient(0, 2, 0, 22); bg.addColorStop(0, `rgba(255,255,255,${fade})`); bg.addColorStop(1, `rgba(206,192,255,${fade})`);
+  tc.fillStyle = bg; tc.fill(BOLT); tc.restore();
+}
+function drawPost(t) {                       // the sheet's content after release, in points
+  tc.setTransform(1, 0, 0, 1, 0, 0); tc.clearRect(0, 0, TW, TH); tc.setTransform(K, 0, 0, K, OX * K, OY * K);
+  const lift = 64, rise = OUT(lin(t, B.release + 0.08, 0.6)), py = LIFTOFF ? 66 : mix(REL_Y, 66, rise);
+  if (LIFTOFF) liftoff(t);
+  // the light point: crisp white core, tight lavender halo (S3)
+  const pOn = (LIFTOFF ? UI(lin(t, B.release + 0.66, 0.14)) : UI(lin(t, B.release + 0.1, 0.12))) * (1 - UI(lin(t, B.success + 0.2, 0.15)));
+  if (pOn > 0) {
+    const br = 1 + 0.05 * Math.sin((t - B.release) * 5.5);
+    let g = tc.createRadialGradient(187.5, py, 0, 187.5, py, 46 * br);
+    g.addColorStop(0, `rgba(190,170,255,${0.45 * pOn})`); g.addColorStop(0.35, `rgba(150,120,255,${0.16 * pOn})`); g.addColorStop(1, 'rgba(124,58,237,0)');
+    tc.fillStyle = g; tc.beginPath(); tc.arc(187.5, py, 46 * br, 0, 7); tc.fill();
+    g = tc.createRadialGradient(187.5, py, 0, 187.5, py, 9); g.addColorStop(0, `rgba(255,255,255,${pOn})`); g.addColorStop(0.45, `rgba(255,255,255,${pOn})`); g.addColorStop(1, 'rgba(235,228,255,0)');
+    tc.fillStyle = g; tc.beginPath(); tc.arc(187.5, py, 9, 0, 7); tc.fill();
+  }
+  // the disc: grows out of the point, pops 0.6 → 1.1 → 1 with the check (S3: bigger, pearl)
+  const dOn = UI(lin(t, B.success + 0.2, 0.12));
+  if (dOn > 0) {
+    const s = POP(lin(t, B.success + 0.32, 0.36)) * mix(0.3, 1, OUT(lin(t, B.success + 0.2, 0.14))), r = 30 * s;
+    tc.save(); tc.globalAlpha = dOn; tc.shadowColor = 'rgba(0,0,0,0.5)'; tc.shadowBlur = 14; tc.shadowOffsetY = 4;
+    const g = tc.createRadialGradient(187.5, 66 - r * 0.35, r * 0.1, 187.5, 66, r); g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.65, '#F2F0F6'); g.addColorStop(1, '#D9D5E2');
+    tc.fillStyle = g; tc.beginPath(); tc.arc(187.5, 66, r, 0, 7); tc.fill(); tc.restore();
+    const ck = UI(lin(t, B.success + 0.4, 0.22));
+    if (ck > 0) { tc.save(); tc.translate(187.5, 66); tc.scale(s, s); { const sh = (t * 0.35) % 1, gr = tc.createLinearGradient(-12 + 24 * sh - 24, -8, 12 + 24 * sh, 8);
+        gr.addColorStop(0, '#5B4BFF'); gr.addColorStop(0.35, '#7C3AED'); gr.addColorStop(0.65, '#B69CFF'); gr.addColorStop(1, '#5B4BFF');
+        tc.strokeStyle = gr; } tc.lineWidth = 3.4; tc.lineCap = tc.lineJoin = 'round';
+      tc.setLineDash([24, 24]); tc.lineDashOffset = 24 * (1 - ck); tc.beginPath(); tc.moveTo(-8, 0.5); tc.lineTo(-2.5, 6); tc.lineTo(9, -6); tc.stroke(); tc.restore(); }
+  }
+  // processing copy: typed on letter by letter, gone under the success wave
+  const out = UI(lin(t, B.success + 0.18, 0.12));
+  if (t >= B.text && out < 1) {
+    const parts = [['Paying $193.50 to ', '#F5F4F2'], ['Redmond gutter business', '#C3B2FF']];
+    tc.font = '600 15px Manrope'; const full = parts.map(p => p[0]).join(''); let x = 187.5 - tc.measureText(full).width / 2, k = 0;
+    tc.textAlign = 'left';
+    parts.forEach(([str, col]) => { for (const ch of str) {
+      const a = UI(lin(t, B.text + k * 0.021, 0.14)) * (1 - out); const w = tc.measureText(ch).width;
+      if (a > 0) { tc.save(); tc.globalAlpha = a; tc.fillStyle = col; tc.filter = `blur(${1.6 * (1 - a)}px)`; tc.fillText(ch, x, 140 + 3 * (1 - a)); tc.restore(); }
+      x += w; k++; } });
+    tc.save(); tc.globalAlpha = UI(lin(t, B.text + 0.75, 0.3)) * (1 - out); txt('Gutter cleaning · Dec 5, morning', 187.5, 160, 12.5, 500, '#8D8894'); tc.restore();
+  }
+  // receipt: the amount counts up, then the lines
+  const am = UI(lin(t, B.success + 0.36, 0.12));
+  if (am > 0) {
+    tc.save(); tc.globalAlpha = am; amount(mix(181, 193.5, OUT(lin(t, B.success + 0.36, 0.75))), 187.5, 156, 56); tc.restore();
+    [[0.55, () => runs([['Paid to ', 500, '#8D8894'], ['Redmond gutter business', 600, '#F5F4F2']], 187.5, 190, 13)],
+     [0.68, () => txt('Dec 8, 2026 · 7:12 PM', 187.5, 210, 12, 500, '#6F6A76')],
+     [0.8, () => { tc.fillStyle = '#1B1920'; tc.strokeStyle = 'rgba(255,255,255,0.07)'; tc.lineWidth = 1; tc.beginPath(); tc.roundRect(20, 240, 335, 176, 16); tc.fill(); tc.stroke();
+        [['Gutter cleaning', 'Dec 5, morning'], ['Service quote', '$180.00'], ['HustleXP platform fee', '$13.50'], ['Card', '···· 4242']].forEach(([l, r], j) => {
+          const y = 240 + 44 * j; if (j) { tc.fillStyle = 'rgba(255,255,255,0.06)'; tc.fillRect(36, y, 303, 1); }
+          txt(l, 36, y + 27, 13.5, 500, '#A7A1AE', 'left'); txt(r, 339, y + 27, 13.5, 600, '#F5F4F2', 'right'); }); }]].forEach(([d, f]) => {
+      const k = UI(lin(t, B.success + d, 0.3)); if (k > 0) { tc.save(); tc.globalAlpha = k; tc.translate(0, 4 * (1 - k)); f(); tc.restore(); } });
+  }
+}
+function ripple(t, t0, dur, cx, cy, r0, r1, w, amp, bl, rim) {   // one travelling ring, in points → px
+  const u = lin(t, t0, dur); if (u <= 0 || u >= 1) return [0, 0, 0, 0, 0, 0, 0, 0];
+  const env = Math.sin(Math.PI * u) ** 0.6;
+  return [(cx + OX) * K, (cy + OY) * K, mix(r0, r1, OUT(u)) * K, w * K, amp * K * env, bl * env, rim * env, 0];
+}
+function drawGL(t) {
+  drawPost(t);
+  gl.bindTexture(gl.TEXTURE_2D, gtex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, tex);
+  // processing: two radial ripples from the release point (amplitude 6, width 30% of the card)
+  const ry = REL_Y;
+  const a = ripple(t, B.ripA, 1.0, 187.5, ry, 0, 560, 112, 6, 4, 0.42);
+  const b = ripple(t, B.ripB, 1.0, 187.5, ry, 0, 560, 112, 6, 4, 0.42);
+  // success: one brighter ring that rises through the card from below, then settles
+  const c = ripple(t, B.success, 0.7, 187.5, 520 + 300, 260, 300 + 760, 160, 10, 14, 1.35);
+  gl.uniform4fv(U('W'), [...a.slice(0, 4), ...b.slice(0, 4), ...c.slice(0, 4)]);
+  gl.uniform4fv(U('P'), [...a.slice(4), ...b.slice(4), ...c.slice(4)]);
+  const resolve = Math.sin(Math.PI * lin(t, B.success + 0.12, 0.5)) * 7;          // the card is soft, then sharpens
+  gl.uniform1f(U('G'), resolve);
+  const proc = 0.22 * UI(lin(t, B.ripA, 0.4)) * (1 - UI(lin(t, B.success, 0.2)));   // faint rim while processing
+  const peak = UI(lin(t, B.success + 0.2, 0.22)), settle = UI(lin(t, B.success + 0.85, 0.9));   // bright, then breathes at rest
+  const breathe = 0.46 + 0.11 * Math.sin(2 * Math.PI * (t - B.success) / 2.6);
+  gl.uniform1f(U('E'), proc + peak * mix(0.95, breathe, settle));
+  gl.uniform1f(U('M'), UI(lin(t, B.success + 0.6, 1.0)));
+  gl.uniform1f(U('H'), t * 0.12);
+  gl.viewport(0, 0, TW, TH); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+}
+
+window.renderAt = function (t) {
+  const lift = liftAt(t), g = glowAt(t), py = PILL_Y - lift;
+  const armed = t >= B.press2 && t < B.release + 0.3 ? UI(lin(liftAt(t), 0.7 * TRAVEL, 6)) : 0;
+  aurora(t, g, py, armed * (1 - UI(lin(t, B.release, 0.25))));
+  // everything but the button recedes as you push, then goes on release
+  const out = UI(lin(t, B.release, 0.25)), push = lift / TRAVEL;
+  S($('pre'), { opacity: 1 - out, filter: `blur(${6 * out}px)` });
+  S($('rows'), { opacity: 1 - 0.65 * push, filter: `blur(${3.5 * push}px)` });
+  S($('stack'), { opacity: 1 - 0.25 * push, filter: `blur(${1.2 * push}px)` });
+  // the slot: hugs the pill at rest, stretches up with it, shows the caption underneath
+  S($('slot'), { top: (py - 4) + 'px', height: (PILL_Y + 54 - (py - 4)) + 'px', opacity: 1 - UI(lin(t, B.release, 0.2)) });
+  const capA = (t >= B.press1 && t < B.release ? Math.min(1, lift / 14) : 0) * (1 - out);
+  const capTop = py + 50 + (lift - 18) / 2;
+  S($('cap1'), { top: capTop + 'px', opacity: capA * (1 - armed) }); S($('cap2'), { top: capTop + 'px', opacity: capA * armed });
+  // the pill: white, cools and lights up at the limit
+  const press = (t >= B.press1 && t < B.drop1 + 0.3) || (t >= B.press2 && t < B.release);
+  const p0 = t < B.press2 ? B.press1 : B.press2;
+  const squash = press ? 1 - 0.02 * UI(lin(t, p0, 0.12)) + 0.02 * UI(lin(t, p0 + 0.14, 0.2)) : 1;
+  const morph = press ? UI(lin(t, p0, 0.22)) : (t >= B.drop1 + 0.3 && t < B.press2 ? 1 - UI(lin(t, B.drop1 + 0.3, 0.2)) : 0);
+  $('arrow').style.opacity = 1 - morph; $('bolt').style.opacity = morph;
+  $('arrow').style.transform = `scale(${1 - 0.3 * morph}) rotate(${-20 * morph}deg)`; $('bolt').style.transform = `scale(${0.7 + 0.3 * morph})`;
+  if (LIFTOFF && t >= B.release) $('bolt').style.opacity = 0;
+  const gone = UI(lin(t, B.release, 0.26));
+  const a = armed;
+  S($('knob'), { top: py + 'px', opacity: 1 - gone, transform: `scale(${squash * (1 - 0.04 * gone)})`,
+    background: `linear-gradient(180deg, ${a ? `rgb(${mix(247, 238, a) | 0},${mix(246, 242, a) | 0},${mix(249, 255, a) | 0})` : '#F7F6F9'}, ${a ? `rgb(${mix(236, 222, a) | 0},${mix(234, 230, a) | 0},${mix(240, 255, a) | 0})` : '#ECEAF0'})`,
+    boxShadow: `0 0 0 ${2 * a}px rgba(200,225,255,${a}), 0 0 ${6 * a}px ${4 * a}px rgba(150,200,255,${a}), 0 0 ${18 * a}px ${8 * a}px rgba(120,170,255,${0.95 * a}), 0 0 ${40 * a}px ${14 * a}px rgba(124,90,245,${0.8 * a}), 0 0 ${80 * a}px ${20 * a}px rgba(96,110,255,${0.4 * a}), 0 6px 18px rgba(0,0,0,0.4)` });
+  if (t >= B.release) drawGL(t); else { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
+  const dn = OUT(lin(t, B.done, 0.35)); S($('done'), { opacity: dn, transform: `scale(${0.94 + 0.06 * dn})` });
+};
+window.ready = document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.decode()))).then(() => { renderAt(0); return true; });
+</script>
+</body></html>

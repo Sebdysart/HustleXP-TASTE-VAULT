@@ -81,3 +81,21 @@ Sebastian asked about a green check; Claude advised against it (Keep Register Ro
 4. "Paying $193.50 to Redmond gutter business" types on letter by letter.
 
 **Outputs:** `hustlexp-lift-to-pay-preview-v5.mp4`, `-v5-no-liftoff.mp4`, `-v4-vs-v5.mp4` (side by side) and `-liftoff-ab.mp4` (5.6–9.0 s).
+
+## v6 (2026-12-08)
+**Founder:** "how do we get the intro screen as appealing as this, and when swipe button reaches the max length it can be swiped looks super appealing" (a screenshot of the kit's intro). Claude captured the kit at full drag and listed what makes it work. Approved: "YES, execute with the before and after switch".
+
+**Intro rebuilt full-screen on pure black:**
+- "Confirm payment" at the top, then a centred stack: RG monogram, "To Redmond gutter business", $193.50 with dimmed cents, "Gutter cleaning · Dec 5, morning".
+- Rows: Service quote $180.00 · HustleXP platform fee $13.50 · Card ···· 4242.
+- A white "↑ Lift to pay" pill inside an outlined slot.
+- Light rises from the foot and lower corners of the screen and breathes at rest.
+
+**The lift:**
+- The slot stretches up with the pill, and its caption goes "Keep going" (proposed) → "Release to pay".
+- The rows and stack blur and dim as you push.
+- At the limit the pill cools and gets a blue-white rim, with violet light gathering around it.
+
+**After release:** the v5 sequence, re-anchored to the full screen. The bolt lifts off from the pill, so the trail is longer.
+
+**Outputs:** `hustlexp-lift-to-pay-preview-v6.mp4` and `hustlexp-lift-to-pay-v5-vs-v6.mp4`. All Claude's own code; no kit source.

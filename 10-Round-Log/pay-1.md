@@ -52,3 +52,16 @@ status: active
 
 ## v3.1 (2026-12-08)
 Processing ripples thinned (rim 1.15 → 0.42, blur 8 → 4 pt; amplitude stays 6 pt) so the success ring carries the moment. Sebastian agreed: "I agree".
+
+## v4 (2026-12-08)
+**Founder:** "ok get it to a 9.5/10 with all the changes you desire the run a before and after comparison in the video". Claude scored v3.1 at about 7.5 against the references (Claude's eye only, no blind judge).
+
+**Changes:**
+- The count-up runs $181 → $193.50 instead of from $0.
+- A receipt details card: Gutter cleaning / Dec 5, morning · Service quote $180.00 · HustleXP platform fee $13.50 · Card ···· 4242.
+- Silver rim on the phone (the film's locked finish; S5 had been declined, and it's back under "all the changes you desire").
+- The aurora becomes rising fog that climbs higher, with light under the knob.
+- 5-sample motion blur on the fall-back, the release and the success ring.
+- Still silent, per his sound choice.
+
+**Outputs:** `hustlexp-lift-to-pay-preview-v4.mp4` (11.6 s) and `hustlexp-lift-to-pay-before-after.mp4` (2160 × 1080, v3.1 on the left, v4 on the right, in sync).

@@ -104,3 +104,6 @@ Approved lines reused as-is: the headline; "A local business sends its quote. Yo
 - "Answer a question." rather than "Answer one question.": the intake may ask more than one.
 - "Proof, then done." matches the app: the customer reviews the proof, then shares the completion code that confirms completion.
 - Unchanged and approved: the headline, Step 2 line (scene C), the three trust titles, "Businesses and prices are illustrative.", "Describe your task" + hustlexp.app, the service area line.
+
+## Lift to pay design preview (round Pay-1, 2026-12-08) — proposed
+New strings, all proposed until Sebastian approves: "Pay for your quote", "Lift to pay", "Release to pay", "Paying Redmond gutter business…", "Done", "Design preview", receipt rows "Amount", "Card", "Work date". Card row "Card ···· 4242". Reused from the app: "Total to pay", "Service quote", "WA sales tax" ("Included in fee"), "Payment confirmed", "Payment is confirmed. Your task is ready." Reused approved: "HustleXP platform fee", "Businesses and prices are illustrative.", "Describe your task" + hustlexp.app.

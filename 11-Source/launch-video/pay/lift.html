@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>HustleXP · Lift to pay (design preview)</title>
+<style>
+@font-face { font-family: Manrope; src: url(/lv/manrope-variable.ttf) format('truetype'); font-weight: 200 800; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1080px; background: #07060B; overflow: hidden; font-family: Manrope, sans-serif; color: #F5F4F2;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+.abs { position: absolute; }
+#cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1080px; transform-origin: 540px 540px; }
+#screen { position: absolute; left: 0; top: 0; width: 393px; height: 852px; border-radius: 55px; overflow: hidden; background: #07060B;
+  box-shadow: 0 0 0 1px #29272E; transform-origin: 0 0; }
+.c { left: 0; width: 393px; text-align: center; }
+.muted { color: #D1CCD5; } .dim { color: #B5AFBD; }
+.card { left: 20px; width: 353px; background: #15121B; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; }
+.row { position: absolute; left: 18px; right: 18px; height: 48px; display: flex; align-items: center; justify-content: space-between; font-size: 15px; }
+.row span:first-child { color: #D1CCD5; font-weight: 500; } .row span:last-child { font-weight: 650; }
+.row + .row { border-top: 1px solid rgba(255,255,255,0.06); }
+#pill { background: #7C3AED; border-radius: 32px; overflow: hidden; }
+.lbl { position: absolute; left: 0; right: 0; top: 0; height: 64px; display: flex; align-items: center; justify-content: center;
+  font-size: 17px; font-weight: 700; color: #fff; }
+#over { position: absolute; inset: 0; pointer-events: none; }
+</style></head>
+<body>
+<div id="cam">
+  <div id="screen">
+    <!-- status bar -->
+    <div class="abs" style="left:34px;top:17px;font-size:17px;font-weight:650">9:41</div>
+    <svg class="abs" style="left:290px;top:20px" width="74" height="14" viewBox="0 0 74 14" fill="#F5F4F2">
+      <rect x="0" y="9" width="3.5" height="4" rx="1"/><rect x="5" y="6.5" width="3.5" height="6.5" rx="1"/><rect x="10" y="4" width="3.5" height="9" rx="1"/><rect x="15" y="1.5" width="3.5" height="11.5" rx="1"/>
+      <path d="M31 4.2a9.5 9.5 0 0 1 12 0l-1.5 1.6a7.3 7.3 0 0 0-9 0zM33.6 7a5.6 5.6 0 0 1 6.8 0L37 10.6z"/>
+      <rect x="49" y="1.5" width="22" height="11" rx="3.2" fill="none" stroke="#F5F4F2" stroke-opacity=".45"/><rect x="51" y="3.5" width="16" height="7" rx="1.6"/><rect x="72" y="5" width="1.6" height="4" rx=".8" fill-opacity=".45"/></svg>
+    <div id="content">
+      <svg class="abs" style="left:18px;top:64px" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5F4F2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      <div class="abs c" style="top:65px;font-size:17px;font-weight:700">Pay for your quote</div>
+      <div class="abs" style="left:168.5px;top:120px;width:56px;height:56px;border-radius:28px;background:#29272E;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:#F5F4F2">RG</div>
+      <div class="abs c" style="top:188px;font-size:20px;font-weight:700">Redmond gutter business</div>
+      <div class="abs c muted" style="top:216px;font-size:15px;font-weight:500">Gutter cleaning · Dec 5 · Morning</div>
+      <div class="abs c dim" style="top:272px;font-size:15px;font-weight:650">Total to pay</div>
+      <div class="abs c" style="top:292px;font-size:62px;font-weight:800;letter-spacing:-0.035em;line-height:76px">$193<span style="color:#B5AFBD">.50</span></div>
+      <div class="abs card" style="top:396px;height:146px">
+        <div class="row" style="top:0"><span>Service quote</span><span>$180.00</span></div>
+        <div class="row" style="top:48px"><span>HustleXP platform fee</span><span>$13.50</span></div>
+        <div class="row" style="top:96px"><span>WA sales tax</span><span style="color:#B5AFBD;font-weight:600">Included in fee</span></div>
+      </div>
+      <div class="abs card" style="top:556px;height:56px">
+        <div class="row" style="top:3px"><span style="display:flex;align-items:center;gap:12px;color:#F5F4F2;font-weight:650">
+          <svg width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="#B5AFBD" stroke-width="1.6"><rect x="1" y="1" width="24" height="16" rx="3.5"/><path d="M1 6h24"/></svg>Card ···· 4242</span>
+          <svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="#B5AFBD" stroke-width="2" stroke-linecap="round"><path d="M2 2l6 6-6 6"/></svg></div>
+      </div>
+      <svg id="chev" class="abs" style="left:184.5px;top:652px" width="24" height="56" viewBox="0 0 24 56" fill="none" stroke="#B69CFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path id="ch0" d="M5 13l7-7 7 7"/><path id="ch1" d="M5 29l7-7 7 7"/><path id="ch2" d="M5 45l7-7 7 7"/></svg>
+    </div>
+    <!-- the lift: one flat violet shape that grows with the finger, then folds to a disc -->
+    <div id="pill" class="abs"><div id="l1" class="lbl">Lift to pay</div><div id="l2" class="lbl">Release to pay</div></div>
+    <svg id="check" class="abs" width="72" height="72" viewBox="0 0 72 72" fill="none" stroke="#B69CFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path id="ckp" d="M23 37.5l9 9 18-20" stroke-dasharray="44" stroke-dashoffset="44"/></svg>
+    <div id="paying" class="abs c" style="top:452px;font-size:17px;font-weight:650">Paying Redmond gutter business…</div>
+    <div id="receipt">
+      <div id="r1" class="abs c" style="top:368px;font-size:28px;font-weight:800;letter-spacing:-0.02em">Payment confirmed</div>
+      <div id="r2" class="abs c muted" style="top:410px;font-size:16px;font-weight:500">Payment is confirmed. Your task is ready.</div>
+      <div id="r3" class="abs card" style="top:462px;height:146px">
+        <div class="row" style="top:0"><span>Amount</span><span>$193.50</span></div>
+        <div class="row" style="top:48px"><span>Card</span><span>···· 4242</span></div>
+        <div class="row" style="top:96px"><span>Work date</span><span>Dec 5, morning</span></div>
+      </div>
+      <div id="done" class="abs" style="left:24px;top:724px;width:345px;height:64px;border-radius:32px;background:#7C3AED;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700">Done</div>
+    </div>
+    <div id="tap" class="abs" style="width:42px;height:42px;border-radius:21px;background:rgba(235,235,245,0.4);border:1px solid rgba(255,255,255,0.55)"></div>
+    <div class="abs" style="left:129.5px;top:838px;width:134px;height:5px;border-radius:3px;background:#F5F4F2;opacity:.7"></div>
+  </div>
+</div>
+<div id="over">
+  <div id="tag" class="abs" style="left:48px;top:44px;display:flex;align-items:center;gap:12px;font-size:20px;font-weight:650;color:#B5AFBD">
+    <img src="/assets/hustlexp-mark-240.png" width="32" height="32" alt="">Design preview</div>
+  <div id="disc" class="abs" style="left:0;width:1080px;top:1006px;text-align:center;font-size:20px;font-weight:500;color:#B5AFBD">Businesses and prices are illustrative.</div>
+  <div id="end" class="abs" style="left:0;top:0;width:1080px;height:1080px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0">
+    <img src="/assets/hustlexp-mark-240.png" width="112" height="112" alt="" style="margin-bottom:36px">
+    <div id="e1" style="font-size:56px;font-weight:800;letter-spacing:-0.035em">Describe your task</div>
+    <div id="e2" style="margin-top:18px;font-size:30px;font-weight:650;color:#B69CFF">hustlexp.app</div>
+  </div>
+</div>
+<script>
+// cubic-bezier easing (x1,y1,x2,y2) → f(t)
+function cb(x1, y1, x2, y2) {
+  const bx = t => 3 * (1 - t) * (1 - t) * t * x1 + 3 * (1 - t) * t * t * x2 + t * t * t;
+  const by = t => 3 * (1 - t) * (1 - t) * t * y1 + 3 * (1 - t) * t * t * y2 + t * t * t;
+  return x => { if (x <= 0) return 0; if (x >= 1) return 1; let a = 0, b = 1; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (bx(m) < x) a = m; else b = m; } return by((a + b) / 2); };
+}
+const UI = cb(0.2, 0, 0, 1);          // the product's one easing (Motion tokens)
+const CAM = cb(0.35, 0, 0.1, 1);      // camera: ease-in, long glide to rest (approved fomo targets)
+const DRAG = cb(0.42, 0, 0.22, 1);    // a deliberate human lift
+const lin = (t, a, d) => Math.min(1, Math.max(0, (t - a) / d));
+const mix = (a, b, k) => a + (b - a) * k;
+const $ = id => document.getElementById(id);
+
+// beats, seconds
+const B = { land: 1.40, lift0: 1.55, lift1: 3.15, release: 3.55, fold: 0.32, confirm: 4.95, receipt: 5.20, doneTap: 8.35, endIn: 8.55, end: 11.0 };
+const TRAVEL = 160, ARM = 0.7 * TRAVEL;
+const liftAt = t => TRAVEL * DRAG(lin(t, B.lift0, B.lift1 - B.lift0));
+let armT = B.lift1; for (let t = B.lift0; t < B.lift1; t += 0.001) if (liftAt(t) >= ARM) { armT = t; break; }
+window.BEATS = Object.assign({ arm: armT }, B);
+
+const S = 900 / 852, SX = (1080 - 393 * S) / 2, SY = 70;
+$('screen').style.transform = `translate(${SX}px, ${SY}px) scale(${S})`;
+
+function set(el, css) { Object.assign(el.style, css); }
+
+window.renderAt = function (t) {
+  // camera: a slow push toward the handle while lifting, back to centre for the fold, a gentle push on the receipt
+  const k1 = CAM(lin(t, 1.0, 1.1)), k2 = CAM(lin(t, B.release + 0.05, 0.9)), k3 = CAM(lin(t, B.receipt, 1.0));
+  const sc = 1 + 0.08 * k1 * (1 - k2) + 0.04 * k3, ty = -25 * k1 * (1 - k2) + 6 * k3;
+  $('cam').style.transform = `translateY(${ty}px) scale(${sc})`;
+  $('cam').style.opacity = 1 - UI(lin(t, B.endIn, 0.32));
+
+  // the lift
+  const lift = t < B.release ? liftAt(t) : TRAVEL;
+  const pressed = t >= B.land && t < B.release ? 1 - 0.01 * UI(lin(t, B.land, 0.12)) : 1;
+  const f = UI(lin(t, B.release, B.fold));                     // fold progress
+  const top = 724 - lift, h = 64 + lift;
+  const x = mix(24, 196.5 - 36, f), y = mix(top, 400 - 36, f), w = mix(345, 72, f), hh = mix(h, 72, f), r = mix(32, 36, f);
+  const ck = UI(lin(t, B.confirm, 0.2));                        // disc → lavender check
+  const up = UI(lin(t, B.receipt - 0.05, 0.32));                // disc rises to make room for the receipt
+  set($('pill'), { left: x + 'px', top: (y - 72 * up) + 'px', width: w + 'px', height: hh + 'px', borderRadius: r + 'px',
+    transform: `scale(${pressed})`, transformOrigin: '50% 100%',
+    background: ck > 0 ? `rgba(${mix(124, 182, ck) | 0},${mix(58, 156, ck) | 0},${mix(237, 255, ck) | 0},${mix(1, 0.14, ck)})` : '#7C3AED',
+    boxShadow: ck > 0 ? `inset 0 0 0 ${2 * ck}px rgba(182,156,255,${ck})` : 'none' });
+  const armed = UI(lin(t, armT, 0.12));
+  const lblA = 1 - UI(lin(t, B.release, 0.12));
+  $('l1').style.opacity = (1 - armed) * lblA; $('l2').style.opacity = armed * lblA;
+  set($('check'), { left: (196.5 - 36) + 'px', top: (400 - 36 - 72 * up) + 'px', opacity: ck });
+  $('ckp').setAttribute('stroke-dashoffset', 44 * (1 - UI(lin(t, B.confirm + 0.04, 0.2))));
+
+  // content behind: chevrons fade as the fill passes them; everything fades out on the fold
+  const cOut = 1 - UI(lin(t, B.release, 0.2));
+  $('content').style.opacity = cOut;
+  [0, 1, 2].forEach(i => { const yy = 652 + 6 + 16 * i; $('ch' + i).style.opacity = (0.35 + 0.25 * i) * (top > yy + 10 ? 1 : Math.max(0, (top - yy) / 10)); });
+  $('chev').style.opacity = 1;
+
+  // paying label, then the receipt
+  const pay = UI(lin(t, B.release + 0.22, 0.2)) * (1 - UI(lin(t, B.confirm, 0.12)));
+  set($('paying'), { opacity: pay, transform: `translateY(${4 * (1 - UI(lin(t, B.release + 0.22, 0.2)))}px)` });
+  ['r1', 'r2', 'r3', 'done'].forEach((id, i) => { const a = UI(lin(t, B.receipt + 0.06 * i, 0.2)); set($(id), { opacity: a, transform: `translateY(${4 * (1 - a)}px)` + (id === 'done' && t >= B.doneTap && t < B.doneTap + 0.2 ? ' scale(0.99)' : '') }); });
+
+  // the finger: a soft tap circle (same style as the launch film)
+  let tapA = 0, tx = 196.5, tyy = 0, tr = 21;
+  if (t >= B.land - 0.06 && t < B.release + 0.3) {
+    const u = t - (B.land - 0.06);
+    tapA = u < 0.07 ? u / 0.07 : 1; tr = 21 * (u < 0.07 ? 0.75 + 0.25 * u / 0.07 : 1);
+    tyy = top + 32;
+    if (t >= B.release) { const v = Math.min(1, (t - B.release) / 0.16); tapA = 1 - v; tr = 21 * (1 + 0.12 * v); }
+  } else if (t >= B.doneTap - 0.06 && t < B.doneTap + 0.44) {
+    const u = t - (B.doneTap - 0.06);
+    tapA = u < 0.07 ? u / 0.07 : u < 0.2 ? 1 : 1 - (u - 0.2) / 0.24; tr = 21 * (u < 0.07 ? 0.75 + 0.25 * u / 0.07 : 1 + 0.12 * Math.max(0, u - 0.2) / 0.24);
+    tyy = 756;
+  }
+  set($('tap'), { opacity: Math.max(0, tapA), left: (tx - tr) + 'px', top: (tyy - tr) + 'px', width: 2 * tr + 'px', height: 2 * tr + 'px', borderRadius: tr + 'px' });
+
+  // overlays: the disclaimer leaves with the prices; the end card fades up
+  const e = UI(lin(t, B.endIn + 0.2, 0.4));
+  $('disc').style.opacity = 1 - UI(lin(t, B.endIn, 0.32));
+  set($('end'), { opacity: e, transform: `translateY(${6 * (1 - e)}px)` });
+};
+window.ready = document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.decode()))).then(() => { renderAt(0); return true; });
+</script>
+</body></html>

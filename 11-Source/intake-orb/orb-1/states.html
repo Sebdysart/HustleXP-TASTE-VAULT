@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#07060b}#g{display:grid;grid-template-columns:repeat(6,220px);gap:0}.c{position:relative;width:220px;height:260px}.c canvas{position:absolute;left:10px;top:20px;width:200px;height:200px}.c b{position:absolute;bottom:6px;width:100%;text-align:center;color:#999;font:12px sans-serif}</style></head><body><div id="g"></div>
+<script type="module">
+import { createOrb } from './orb.js';
+const states=['idle','listen','think','ask','happy','done']; window.O=[];
+for (const s of states){ const d=document.createElement('div'); d.className='c'; d.innerHTML=`<canvas></canvas><b>${s}</b>`; document.getElementById('g').append(d); const o=createOrb(d.querySelector('canvas')); O.push(o); setTimeout(()=>o.set(s),300); }
+</script></body></html>

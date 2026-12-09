@@ -49,3 +49,6 @@ status: active
 - **Success:** at 8.15 s, one brighter ring rises from below. The card blurs, then resolves; the light point becomes a pearl disc; the check pops 0.6 → 1.1 → 1; the amount counts up to $193.50; the iridescent edge rim peaks and decays by about 9.9 s (S2).
 - **Done:** appears at 9.6 s.
 - **Not done:** a 60 fps interactive React build (a video is the deliverable), and the reduced-motion fallback (no interactive page).
+
+## v3.1 (2026-12-08)
+Processing ripples thinned (rim 1.15 → 0.42, blur 8 → 4 pt; amplitude stays 6 pt) so the success ring carries the moment. Sebastian agreed: "I agree".

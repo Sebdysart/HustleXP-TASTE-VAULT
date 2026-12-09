@@ -223,8 +223,8 @@ function drawGL(t) {
   gl.bindTexture(gl.TEXTURE_2D, gtex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, tex);
   // processing: two radial ripples from the release point (amplitude 6, width 30% of the card)
   const ry = KNOB_Y - 64;
-  const a = ripple(t, B.ripA, 1.0, 187.5, ry, 0, 560, 112, 6, 8, 1.15);
-  const b = ripple(t, B.ripB, 1.0, 187.5, ry, 0, 560, 112, 6, 8, 1.15);
+  const a = ripple(t, B.ripA, 1.0, 187.5, ry, 0, 560, 112, 6, 4, 0.42);
+  const b = ripple(t, B.ripB, 1.0, 187.5, ry, 0, 560, 112, 6, 4, 0.42);
   // success: one brighter ring that rises through the card from below, then settles
   const c = ripple(t, B.success, 0.62, 187.5, 520 + 260, 220, 260 + 640, 150, 10, 14, 1.35);
   gl.uniform4fv(U('W'), [...a.slice(0, 4), ...b.slice(0, 4), ...c.slice(0, 4)]);

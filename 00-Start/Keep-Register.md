@@ -93,6 +93,7 @@ Locked items. A builder, critic or judge may not change these. Only Sebastian un
 | Video suggestions (V4) | Accepted: S2 fuller AI question, S3 livelier drift. Declined: S1 reframe the typing shots | V4 review |
 | Video unrated (V4) | Pacing, scene verdicts, 16:9 approval and the lock question unanswered: nothing new locks, the 9:16 cut waits | V4 review |
 | Lift to pay (round Pay-1) | Scope set by Sebastian: "tailor it strictly for UI generation? with a video just showcasing that generation soly". One generated pay screen (design preview, not app footage) and a 1:1 showcase video. Defaults pending his review: fee label "HustleXP platform fee", total fixed (no count-up), not posted. Nothing locked yet | 2026-12-08 |
+| Lift to pay v2 review | Founder **8/10**. Accepted S1 softer aurora, S2 stronger edge glow, S3 crisper light point and bigger disc, S4 lighter amount. Declined S5 silver rim, S6 9:16 cut. **Screen light unlocked for this piece** (aurora, light point, edge glow). Sound: **none**. Backdrop and amount roll unanswered: v2 choices stay, not locked. Note: "strive to exceed reference caliber"; after the full lift, use liquid distortion waves (Jakub Antalik clip) | Pay-1 v2 review, 2026-12-08 |
 
 ## Rules (always)
 - No glows, glass blur, sparkles or eyebrows. Gradients only as unlocked above.

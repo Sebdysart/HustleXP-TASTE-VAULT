@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>HustleXP · Lift to pay (design preview, v3)</title>
+<style>
+@font-face { font-family: Manrope; src: url(/lv/manrope-variable.ttf) format('truetype'); font-weight: 200 800; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1080px; overflow: hidden; font-family: Manrope, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+body { background: radial-gradient(120% 90% at 50% 38%, #F4F3F6 0%, #ECEBEF 55%, #E2E1E6 100%); }
+.abs { position: absolute; }
+/* the device: a dark slab with a thin lit edge, soft studio shadow */
+#phone { position: absolute; left: 216px; top: -352px; width: 648px; height: 1334px; border-radius: 108px; background: #0B0B0D;
+  box-shadow: 0 0 0 1.5px #2A2A2E, inset 0 0 0 1px rgba(255,255,255,0.10), 0 40px 70px -20px rgba(20,18,30,0.35), 0 12px 24px -8px rgba(20,18,30,0.25); }
+#screen { position: absolute; left: 15px; top: 15px; width: 618px; height: 1304px; border-radius: 94px; background: #000; overflow: hidden; }
+/* UI in points (393 × 829 here), scaled into the screen */
+#ui { position: absolute; left: 0; top: 0; width: 393px; height: 829px; transform-origin: 0 0; transform: scale(1.5725); }
+#sheet { position: absolute; left: 9px; top: 300px; width: 375px; height: 520px; border-radius: 36px 36px 50px 50px; background: #141217; overflow: hidden;
+  box-shadow: inset 0 0 0 0.6px rgba(255,255,255,0.06); }
+#fx, #edge { position: absolute; left: 0; top: 0; width: 375px; height: 520px; }
+#fx { filter: blur(18px); } #edge { filter: blur(9px); }
+.c { position: absolute; left: 0; width: 375px; text-align: center; }
+#over { position: absolute; inset: 0; pointer-events: none; color: #6E6A75; font-size: 19px; font-weight: 600; }
+</style></head>
+<body>
+<div id="phone"><div id="screen"><div id="ui">
+  <div id="sheet">
+    <canvas id="fx" width="375" height="520"></canvas>
+    <div class="abs" style="left:169.5px;top:8px;width:36px;height:4.5px;border-radius:3px;background:#3A3740"></div>
+    <div id="pre">
+      <div class="abs" style="left:165.5px;top:44px;width:44px;height:44px;border-radius:22px;background:#29272E;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#D1CCD5">RG</div>
+      <div class="c" style="top:100px;font-size:14px;font-weight:600;color:#F5F4F2">Redmond gutter business <span style="color:#8D8894;font-weight:500">· Gutter cleaning</span></div>
+      <div class="c" style="top:120px;font-size:70px;font-weight:500;letter-spacing:-0.04em;line-height:80px;color:#F5F4F2">$193<span style="color:#77727E">.50</span></div>
+      <div class="c" style="top:204px;font-size:13px;font-weight:500;color:#8D8894">Includes the HustleXP platform fee</div>
+      <svg id="chev" class="abs" style="left:177.5px;top:272px" width="20" height="40" viewBox="0 0 20 40" fill="none" stroke="#B5AFBD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path id="ch0" d="M4 14l6-6 6 6"/><path id="ch1" d="M4 24l6-6 6 6"/><path id="ch2" d="M4 34l6-6 6 6"/></svg>
+      <div id="cap1" class="c" style="top:384px;font-size:13px;font-weight:600;color:#B5AFBD">Lift to pay</div>
+      <div id="cap2" class="c" style="top:384px;font-size:13px;font-weight:600;color:#D9CCFF">Release to pay</div>
+    </div>
+    <!-- knob: white disc, arrow morphs to the HustleXP bolt on press; later it becomes the light point and the check -->
+    <div id="knob" class="abs" style="width:56px;height:56px;border-radius:28px;background:radial-gradient(circle at 50% 35%, #FFFFFF 0%, #F1EFF5 60%, #DCD8E4 100%);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45), inset 0 -1px 0 rgba(0,0,0,0.08)">
+      <svg id="arrow" class="abs" style="left:16px;top:16px" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#15121B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      <svg id="bolt" class="abs" style="left:16px;top:16px" width="24" height="24" viewBox="0 0 24 24"><path d="M13.5 2.5L5.5 13.5h5.2l-1.6 8 8.4-11.2h-5.3l1.3-7.8z" fill="#7C3AED"/></svg>
+      <svg id="check" class="abs" style="left:14px;top:14px" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#15121B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path id="ckp" d="M8 14.5l4.2 4.2L20.5 10" stroke-dasharray="20" stroke-dashoffset="20"/></svg>
+    </div>
+    <canvas id="gl" width="590" height="818" style="position:absolute;left:0;top:0;width:375px;height:520px"></canvas>
+    <div id="done" class="abs" style="left:139.5px;top:428px;width:96px;height:36px;border-radius:18px;background:#F5F4F2;color:#15121B;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">Done</div>
+  </div>
+</div></div></div>
+<div id="over">
+  <div class="abs" style="left:44px;top:1022px;display:flex;align-items:center;gap:10px"><img src="/assets/hustlexp-mark-240.png" width="24" height="24" alt="">Design preview</div>
+  <div class="abs" style="right:44px;top:1022px;line-height:24px">Businesses and prices are illustrative.</div>
+</div>
+<script>
+function cb(x1, y1, x2, y2) {
+  const bx = t => 3 * (1 - t) * (1 - t) * t * x1 + 3 * (1 - t) * t * t * x2 + t * t * t, by = t => 3 * (1 - t) * (1 - t) * t * y1 + 3 * (1 - t) * t * t * y2 + t * t * t;
+  return x => { if (x <= 0) return 0; if (x >= 1) return 1; let a = 0, b = 1; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (bx(m) < x) a = m; else b = m; } return by((a + b) / 2); };
+}
+const UI = cb(0.2, 0, 0, 1), OUT = cb(0.32, 0.72, 0, 1), INOUT = cb(0.45, 0, 0.2, 1), DROP = cb(0.4, 0, 0.6, 1);
+const lin = (t, a, d) => Math.min(1, Math.max(0, (t - a) / d)), mix = (a, b, k) => a + (b - a) * k, $ = id => document.getElementById(id);
+const S = (el, css) => Object.assign(el.style, css);
+// beats, measured from the reference (seconds)
+const B = { press1: 2.05, lift1: 2.55, top1: 3.0, drop1: 3.38, press2: 4.65, lift2: 5.15, top2: 5.75, release: 6.05, text: 6.7,
+  ripA: 6.75, ripB: 7.45, success: 8.15, done: 9.6, end: 11.6 };
+window.BEATS = B;
+const KNOB_Y = 342, KX = 187.5;           // knob centre in sheet points
+function liftAt(t) {                      // points the knob has travelled
+  if (t < B.drop1) return 34 * INOUT(lin(t, B.lift1, B.top1 - B.lift1));
+  if (t < B.press2) return 34 * (1 - DROP(lin(t, B.drop1, 0.26)));
+  return 64 * INOUT(lin(t, B.lift2, B.top2 - B.lift2));
+}
+function glowAt(t) {                      // aurora strength 0..1
+  if (t < B.press2) return t < B.drop1 ? 0.34 * INOUT(lin(t, B.lift1, B.top1 - B.lift1)) : 0.34 * (1 - UI(lin(t, B.drop1, 0.16)));
+  return INOUT(lin(t, B.lift2, B.top2 - B.lift2)) * (1 - UI(lin(t, B.release, 0.32)));
+}
+const fx = $('fx').getContext('2d');
+const PAL = [[88, 80, 236], [124, 58, 237], [99, 102, 241], [139, 92, 246], [167, 139, 250], [70, 110, 240]];
+const hash = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+function aurora(t, g) {
+  fx.clearRect(0, 0, 375, 520); if (g <= 0.002) return;
+  fx.globalCompositeOperation = 'lighter';
+  // a broad haze that climbs behind the amount
+  const haze = fx.createRadialGradient(187, 560, 20, 187, 560, 470 * (0.55 + 0.45 * g));
+  haze.addColorStop(0, `rgba(96,72,230,${0.55 * g})`); haze.addColorStop(0.55, `rgba(80,60,200,${0.22 * g})`); haze.addColorStop(1, 'rgba(80,60,200,0)');
+  fx.fillStyle = haze; fx.fillRect(0, 0, 375, 520);
+  // uneven curtains: hashed positions, widths and heights, slow sway
+  for (let i = 0; i < 13; i++) {
+    const x = 375 * (0.04 + 0.92 * hash(i)) + 18 * Math.sin(t * 0.55 + i * 2.3);
+    const h = (140 + 330 * hash(i + 40) * (0.6 + 0.4 * Math.sin(t * 1.1 + i * 1.9))) * g;
+    const w = 12 + 30 * hash(i + 80);
+    const [r, gg, b] = PAL[Math.floor(hash(i + 120) * PAL.length)], a = (0.22 + 0.3 * hash(i + 160)) * (0.75 + 0.25 * Math.sin(t * 1.7 + i)) * g;
+    fx.save(); fx.translate(x, 530); fx.scale(1, h / w);
+    const rg = fx.createRadialGradient(0, 0, 0, 0, 0, w); rg.addColorStop(0, `rgba(${r},${gg},${b},${a})`); rg.addColorStop(1, `rgba(${r},${gg},${b},0)`);
+    fx.fillStyle = rg; fx.beginPath(); fx.arc(0, 0, w, 0, Math.PI * 2); fx.fill(); fx.restore();
+  }
+  for (let i = 0; i < 4; i++) {           // a few soft bright cores at the base
+    const x = 375 * (0.12 + 0.76 * hash(i + 200)) + 8 * Math.sin(t * 0.9 + i * 3), h = 110 * g * (0.5 + 0.5 * hash(i + 240));
+    fx.save(); fx.translate(x, 528); fx.scale(1, h / 10);
+    const rg = fx.createRadialGradient(0, 0, 0, 0, 0, 10); rg.addColorStop(0, `rgba(205,200,255,${0.38 * g})`); rg.addColorStop(1, 'rgba(205,200,255,0)');
+    fx.fillStyle = rg; fx.beginPath(); fx.arc(0, 0, 10, 0, Math.PI * 2); fx.fill(); fx.restore();
+  }
+  fx.globalCompositeOperation = 'source-over';
+}
+// ---- after the full lift: liquid distortion (WebGL), after Jakub Antalik's payment cards ----
+const K = 1.5725, TW = 590, TH = 818;                       // sheet in device pixels
+const tex = document.createElement('canvas'); tex.width = TW; tex.height = TH; const tc = tex.getContext('2d');
+const gl = $('gl').getContext('webgl', { premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: false });
+const VS = 'attribute vec2 p; varying vec2 v; void main(){ v = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }';
+const FS = `precision highp float;
+varying vec2 v; uniform sampler2D T; uniform vec2 R;
+uniform vec4 W[3];      // wave: centre x, centre y, radius, width (px)
+uniform vec4 P[3];      // wave: amplitude (px), blur (px), rim strength, unused
+uniform float G, E, H;  // global blur (px), edge rim strength, hue drift
+vec3 irid(float h) {    // purple -> blue -> amber -> pink, cyclic
+  h = fract(h);
+  vec3 a = vec3(0.56, 0.36, 0.98), b = vec3(0.26, 0.55, 1.0), c = vec3(1.0, 0.68, 0.24), d = vec3(0.95, 0.38, 0.72);
+  if (h < 0.25) return mix(a, b, h * 4.0); if (h < 0.5) return mix(b, c, (h - 0.25) * 4.0);
+  if (h < 0.75) return mix(c, d, (h - 0.5) * 4.0); return mix(d, a, (h - 0.75) * 4.0);
+}
+float sdRound(vec2 q, vec2 b, float r) { vec2 d = abs(q) - b + r; return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) - r; }
+void main() {
+  vec2 px = vec2(v.x, 1.0 - v.y) * R;
+  vec2 off = vec2(0.0); float blur = G; vec3 add = vec3(0.0); float addA = 0.0;
+  for (int i = 0; i < 3; i++) {
+    if (W[i].w <= 0.0) continue;
+    vec2 dv = px - W[i].xy; float L = length(dv); float d = L - W[i].z; float w = W[i].w;
+    float m = exp(-(d * d) / (w * w * 0.5));
+    vec2 n = dv / max(L, 1.0);
+    off += n * P[i].x * sin(d / w * 3.14159) * m + vec2(0.0, P[i].x * 0.6 * sin(px.x / 37.0 + d / w * 2.0) * m);
+    blur += P[i].y * m;
+    float rimBand = exp(-pow((d - w * 0.55) / (w * 0.22), 2.0)) + 0.6 * exp(-pow((d + w * 0.6) / (w * 0.3), 2.0));
+    float r = rimBand * P[i].z;
+    add += irid(atan(n.y, n.x) / 6.2832 + d / (w * 6.0) + H) * r; addA = max(addA, r * 0.9);
+  }
+  vec2 uv = (px + off) / R;
+  vec4 c = vec4(0.0); float tot = 0.0;
+  for (int i = 0; i < 16; i++) {                       // two rings of taps, golden-angle spiral
+    float k = float(i); float a = k * 2.39996; float rr = sqrt((k + 0.5) / 16.0);
+    vec2 o = vec2(cos(a), sin(a)) * rr * blur / R;
+    float wt = 1.0 - rr * 0.5; c += texture2D(T, uv + o) * wt; tot += wt;
+  }
+  c /= tot;
+  // iridescent rim along the sheet's edge (the success glow, and a faint one while processing)
+  float sd = sdRound(px - R * 0.5, R * 0.5, 36.0 * ${K});
+  float e = exp(sd / 11.0) * E + exp(sd / 34.0) * E * 0.3;
+  float ang = atan(px.y - R.y * 0.5, px.x - R.x * 0.5) / 6.2832;
+  vec3 ec = irid(ang + H * 0.5 + 0.15) * e;
+  vec3 col = c.rgb + add * (1.0 - c.a * 0.35) + ec;
+  float al = clamp(max(c.a, max(addA, e * 0.9)), 0.0, 1.0);
+  gl_FragColor = vec4(col, al);
+}`;
+function sh(type, src) { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; }
+const prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); gl.useProgram(prog);
+const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+const gtex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, gtex);
+gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+[gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(p => gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE));
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+const U = n => gl.getUniformLocation(prog, n);
+gl.uniform2f(U('R'), TW, TH); gl.uniform1i(U('T'), 0);
+gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+const POP = t => t < 0.5 ? mix(0.6, 1.1, UI(t / 0.5)) : mix(1.1, 1.0, UI((t - 0.5) / 0.5));   // 0.6 → 1.1 → 1
+const fmt = v => { const [i, c] = v.toFixed(2).split('.'); return ['$' + Number(i).toLocaleString('en-US'), '.' + c]; };
+function txt(str, x, y, size, weight, color, align = 'center') { tc.font = `${weight} ${size}px Manrope`; tc.fillStyle = color; tc.textAlign = align; tc.fillText(str, x, y); }
+function runs(parts, cx, y, size) {           // centred line of [text, weight, colour] runs
+  let w = 0; parts.forEach(([s, wt]) => { tc.font = `${wt} ${size}px Manrope`; w += tc.measureText(s).width; });
+  let x = cx - w / 2; tc.textAlign = 'left';
+  parts.forEach(([s, wt, col]) => { tc.font = `${wt} ${size}px Manrope`; tc.fillStyle = col; tc.fillText(s, x, y); x += tc.measureText(s).width; });
+}
+function amount(v, cx, y, size) {
+  const [a, b] = fmt(v); tc.font = `500 ${size}px Manrope`; tc.letterSpacing = `${-0.04 * size}px`;
+  const wa = tc.measureText(a).width, wb = tc.measureText(b).width, x = cx - (wa + wb) / 2; tc.textAlign = 'left';
+  tc.fillStyle = '#F5F4F2'; tc.fillText(a, x, y); tc.fillStyle = '#77727E'; tc.fillText(b, x + wa, y); tc.letterSpacing = '0px';
+}
+function drawPost(t) {                       // the sheet's content after release, in points
+  tc.setTransform(1, 0, 0, 1, 0, 0); tc.clearRect(0, 0, TW, TH); tc.setTransform(K, 0, 0, K, 0, 0);
+  const lift = 64, rise = OUT(lin(t, B.release + 0.08, 0.6)), py = mix(KNOB_Y - lift, 66, rise);
+  // the light point: crisp white core, tight lavender halo (S3)
+  const pOn = UI(lin(t, B.release + 0.1, 0.12)) * (1 - UI(lin(t, B.success + 0.2, 0.15)));
+  if (pOn > 0) {
+    const br = 1 + 0.05 * Math.sin((t - B.release) * 5.5);
+    let g = tc.createRadialGradient(187.5, py, 0, 187.5, py, 46 * br);
+    g.addColorStop(0, `rgba(190,170,255,${0.45 * pOn})`); g.addColorStop(0.35, `rgba(150,120,255,${0.16 * pOn})`); g.addColorStop(1, 'rgba(124,58,237,0)');
+    tc.fillStyle = g; tc.beginPath(); tc.arc(187.5, py, 46 * br, 0, 7); tc.fill();
+    g = tc.createRadialGradient(187.5, py, 0, 187.5, py, 9); g.addColorStop(0, `rgba(255,255,255,${pOn})`); g.addColorStop(0.45, `rgba(255,255,255,${pOn})`); g.addColorStop(1, 'rgba(235,228,255,0)');
+    tc.fillStyle = g; tc.beginPath(); tc.arc(187.5, py, 9, 0, 7); tc.fill();
+  }
+  // the disc: grows out of the point, pops 0.6 → 1.1 → 1 with the check (S3: bigger, pearl)
+  const dOn = UI(lin(t, B.success + 0.2, 0.12));
+  if (dOn > 0) {
+    const s = POP(lin(t, B.success + 0.32, 0.36)) * mix(0.3, 1, OUT(lin(t, B.success + 0.2, 0.14))), r = 30 * s;
+    tc.save(); tc.globalAlpha = dOn; tc.shadowColor = 'rgba(0,0,0,0.5)'; tc.shadowBlur = 14; tc.shadowOffsetY = 4;
+    const g = tc.createRadialGradient(187.5, 66 - r * 0.35, r * 0.1, 187.5, 66, r); g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.65, '#F2F0F6'); g.addColorStop(1, '#D9D5E2');
+    tc.fillStyle = g; tc.beginPath(); tc.arc(187.5, 66, r, 0, 7); tc.fill(); tc.restore();
+    const ck = UI(lin(t, B.success + 0.4, 0.22));
+    if (ck > 0) { tc.save(); tc.translate(187.5, 66); tc.scale(s, s); tc.strokeStyle = '#15121B'; tc.lineWidth = 3; tc.lineCap = tc.lineJoin = 'round';
+      tc.setLineDash([24, 24]); tc.lineDashOffset = 24 * (1 - ck); tc.beginPath(); tc.moveTo(-8, 0.5); tc.lineTo(-2.5, 6); tc.lineTo(9, -6); tc.stroke(); tc.restore(); }
+  }
+  // processing copy: revealed left to right out of a blur, gone under the success wave
+  const rv = UI(lin(t, B.text, 0.5)), out = UI(lin(t, B.success + 0.18, 0.12));
+  if (rv > 0 && out < 1) {
+    tc.save(); tc.globalAlpha = 1 - out; tc.beginPath(); tc.rect(0, 0, 375 * Math.min(1, rv * 1.25), 520); tc.clip(); tc.filter = `blur(${2.5 * (1 - rv)}px)`;
+    runs([['Paying $193.50 to ', 600, '#F5F4F2'], ['Redmond gutter business', 600, '#C3B2FF']], 187.5, 140, 15); tc.restore();
+    tc.save(); tc.globalAlpha = UI(lin(t, B.text + 0.3, 0.3)) * (1 - out); txt('Gutter cleaning · Dec 5, morning', 187.5, 160, 12.5, 500, '#8D8894'); tc.restore();
+  }
+  // receipt: the amount counts up, then the lines
+  const am = UI(lin(t, B.success + 0.36, 0.12));
+  if (am > 0) {
+    tc.save(); tc.globalAlpha = am; amount(mix(0, 193.5, OUT(lin(t, B.success + 0.36, 0.7))), 187.5, 156, 56); tc.restore();
+    [[0.55, () => runs([['Paid to ', 500, '#8D8894'], ['Redmond gutter business', 600, '#F5F4F2']], 187.5, 190, 13)],
+     [0.68, () => txt('Dec 8, 2026 · 7:12 PM', 187.5, 210, 12, 500, '#6F6A76')]].forEach(([d, f]) => {
+      const k = UI(lin(t, B.success + d, 0.3)); if (k > 0) { tc.save(); tc.globalAlpha = k; tc.translate(0, 4 * (1 - k)); f(); tc.restore(); } });
+  }
+}
+function ripple(t, t0, dur, cx, cy, r0, r1, w, amp, bl, rim) {   // one travelling ring, in points → px
+  const u = lin(t, t0, dur); if (u <= 0 || u >= 1) return [0, 0, 0, 0, 0, 0, 0, 0];
+  const env = Math.sin(Math.PI * u) ** 0.6;
+  return [cx * K, cy * K, mix(r0, r1, OUT(u)) * K, w * K, amp * K * env, bl * env, rim * env, 0];
+}
+function drawGL(t) {
+  drawPost(t);
+  gl.bindTexture(gl.TEXTURE_2D, gtex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, tex);
+  // processing: two radial ripples from the release point (amplitude 6, width 30% of the card)
+  const ry = KNOB_Y - 64;
+  const a = ripple(t, B.ripA, 1.0, 187.5, ry, 0, 560, 112, 6, 8, 1.15);
+  const b = ripple(t, B.ripB, 1.0, 187.5, ry, 0, 560, 112, 6, 8, 1.15);
+  // success: one brighter ring that rises through the card from below, then settles
+  const c = ripple(t, B.success, 0.62, 187.5, 520 + 260, 220, 260 + 640, 150, 10, 14, 1.35);
+  gl.uniform4fv(U('W'), [...a.slice(0, 4), ...b.slice(0, 4), ...c.slice(0, 4)]);
+  gl.uniform4fv(U('P'), [...a.slice(4), ...b.slice(4), ...c.slice(4)]);
+  const resolve = Math.sin(Math.PI * lin(t, B.success + 0.12, 0.5)) * 7;          // the card is soft, then sharpens
+  gl.uniform1f(U('G'), resolve);
+  const proc = 0.22 * UI(lin(t, B.ripA, 0.4)) * (1 - UI(lin(t, B.success, 0.2)));   // faint rim while processing
+  const win = UI(lin(t, B.success + 0.2, 0.22)) * (1 - UI(lin(t, B.success + 0.85, 0.95)));   // S2: bright, held, then decays
+  gl.uniform1f(U('E'), proc + 0.95 * win);
+  gl.uniform1f(U('H'), t * 0.12);
+  gl.viewport(0, 0, TW, TH); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+}
+
+window.renderAt = function (t) {
+  const lift = liftAt(t), g = glowAt(t);
+  aurora(t, g);
+  const out = UI(lin(t, B.release, 0.25));
+  S($('pre'), { opacity: 1 - out, filter: `blur(${6 * out}px)` });
+  const rest = 1 - Math.min(1, lift / 16);
+  [0, 1, 2].forEach(i => { const ph = ((t * 0.9 - (2 - i) * 0.22) % 1 + 1) % 1; $('ch' + i).style.opacity = rest * (0.22 + 0.55 * Math.max(0, Math.sin(Math.PI * ph))); });
+  const armed = t >= B.press2 ? UI(lin(t, B.lift2 + 0.42, 0.18)) : 0;
+  $('cap1').style.opacity = 1 - armed; $('cap2').style.opacity = armed;
+  $('cap1').style.transform = $('cap2').style.transform = `translateY(${-0.35 * lift}px)`;
+  // knob: press squash, arrow → bolt, lift; on release it shrinks toward the light point
+  const press = (t >= B.press1 && t < B.drop1 + 0.3) || (t >= B.press2 && t < B.release);
+  const p0 = t < B.press2 ? B.press1 : B.press2;
+  const squash = press ? 1 - 0.05 * UI(lin(t, p0, 0.12)) + 0.05 * UI(lin(t, p0 + 0.14, 0.2)) : 1;
+  const morph = press ? UI(lin(t, p0, 0.22)) : (t >= B.drop1 + 0.3 && t < B.press2 ? 1 - UI(lin(t, B.drop1 + 0.3, 0.2)) : 0);
+  $('arrow').style.opacity = 1 - morph; $('bolt').style.opacity = morph;
+  $('arrow').style.transform = `scale(${1 - 0.3 * morph}) rotate(${-20 * morph}deg)`; $('bolt').style.transform = `scale(${0.7 + 0.3 * morph})`;
+  const shrink = UI(lin(t, B.release, 0.22)), size = mix(56, 12, shrink), ky = KNOB_Y - lift;
+  S($('knob'), { left: (KX - size / 2) + 'px', top: (ky - size / 2) + 'px', width: size + 'px', height: size + 'px', borderRadius: size / 2 + 'px',
+    opacity: 1 - UI(lin(t, B.release + 0.1, 0.1)), transform: `scale(${squash})`, overflow: 'hidden' });
+  [$('arrow'), $('bolt')].forEach(el => { el.style.left = (size / 2 - 12) + 'px'; el.style.top = (size / 2 - 12) + 'px'; });
+  $('check').style.display = 'none';
+  if (t >= B.release) drawGL(t); else { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
+  const dn = OUT(lin(t, B.done, 0.35)); S($('done'), { opacity: dn, transform: `scale(${0.94 + 0.06 * dn})` });
+};
+window.ready = document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.decode()))).then(() => { renderAt(0); return true; });
+</script>
+</body></html>

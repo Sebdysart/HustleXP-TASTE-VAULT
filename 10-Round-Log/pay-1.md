@@ -38,3 +38,14 @@ status: active
 - Light on the phone screen (aurora, light point, edge glow) goes against "No glimmer, streak or glint on the phone screen" (V4) and the product no-glow rule. I made it because his note set the reference's polish as the bar.
 - A light studio backdrop instead of the dark/violet field.
 - The amount count-up the blueprint had dropped.
+
+## v3 (2026-12-08)
+**Founder (v2 review, 8/10):** "strive to exceed reference caliber make sure the animation after its fully slide is like this" plus a build brief for liquid distortion waves (Jakub Antalik, x.com/Jakubantalik/status/2122738787667349562).
+
+**Second reference, viewed frame by frame:** a curved iridescent ring (pink, amber, blue) rises through the card from below, blurring as it passes (about 0.4 s). The card stays soft, then sharpens as the check arrives. An iridescent rim lingers on the card edge for about 1 s.
+
+**v3 build** (`hustlexp-lift-to-pay-preview-v3.mp4`, 11.6 s, silent). Same lift as v2 with S1 and S4 applied. After release, a WebGL shader samples the sheet as a texture:
+- **Processing:** two radial ripples from the release point (6.75 s, 7.45 s), amplitude 6 pt, width 30% of the card, with blur and an iridescent rim (purple → blue → amber → pink).
+- **Success:** at 8.15 s, one brighter ring rises from below. The card blurs, then resolves; the light point becomes a pearl disc; the check pops 0.6 → 1.1 → 1; the amount counts up to $193.50; the iridescent edge rim peaks and decays by about 9.9 s (S2).
+- **Done:** appears at 9.6 s.
+- **Not done:** a 60 fps interactive React build (a video is the deliverable), and the reduced-motion fallback (no interactive page).

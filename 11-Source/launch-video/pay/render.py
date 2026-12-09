@@ -3,9 +3,9 @@ import numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
 from lib import setup, BASE
-FPS, END = 60, 10.75
+FPS, END = 60, 11.6
 rng = np.random.default_rng(7)
-tmp, out = 'pay/lift2.part.mp4', 'pay/lift2-silent.mp4'
+tmp, out = 'pay/lift3.part.mp4', 'pay/lift3-silent.mp4'
 enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1080', '-framerate', str(FPS), '-i', '-',
     '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p',
     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', tmp], stdin=subprocess.PIPE)

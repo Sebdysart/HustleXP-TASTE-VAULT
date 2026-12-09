@@ -113,3 +113,6 @@ New strings, all proposed until Sebastian approves: "Your to-do list, handled.",
 
 ## Customer onboarding Onb-2 (2026-12-09) — proposed
 New strings, all proposed: example requests "Clean the gutters on my two-story house", "Assemble a dresser that came flat-packed", "Mount a 65-inch TV above the fireplace", "Move a couch up to the second floor"; "Tap one to try it", "Your request", "Add photos", "Optional. They help businesses see the job.", "Use example photos", "Example", "Skip for now", "Service address" (title), "Where's the job?", "Street, city or ZIP", "Use an example address", "Use this address", "Save your request", "Create an account to send it.", "Photos · 2 added", "None", "Not added". Onb-1 proposed strings carried over unchanged.
+
+## Customer onboarding Onb-3 (2026-12-09) — proposed
+New strings, all proposed: example chips "Assemble a dresser", "Move a couch", "Deep clean", "Yard cleanup", "Paint a room"; example requests "Deep clean my two-bedroom apartment", "Rake and bag the leaves in my backyard", "Paint the walls in my living room"; step labels "When", "Photos", "Address", "Account"; "Your phone number", "Enter the code", "Six-digit code sent to (425) 555-1234", "Skipped", "Verified". Onb-1 and Onb-2 proposed strings carried over.

@@ -1,0 +1,106 @@
+{
+ "S01": [
+  "ours",
+  "/tmp/onb6f/b-09-check.png"
+ ],
+ "S02": [
+  "hive",
+  "/home/claude/launch-video/onb/refs-hive/ref-02.png"
+ ],
+ "S03": [
+  "ours",
+  "/tmp/onb6f/a-03-when.png"
+ ],
+ "S04": [
+  "ours",
+  "/tmp/onb6f/a-10-verify.png"
+ ],
+ "S05": [
+  "ours",
+  "/tmp/onb6f/b-01-welcome.png"
+ ],
+ "S06": [
+  "ours",
+  "/tmp/onb6f/a-05-where.png"
+ ],
+ "S07": [
+  "hive",
+  "/home/claude/launch-video/onb/refs-hive/ref-06.png"
+ ],
+ "S08": [
+  "ours",
+  "/tmp/onb6f/a-04-photos.png"
+ ],
+ "S09": [
+  "ours",
+  "/tmp/onb6f/a-09-check.png"
+ ],
+ "S10": [
+  "hive",
+  "/home/claude/launch-video/onb/refs-hive/ref-05.png"
+ ],
+ "S11": [
+  "hive",
+  "/home/claude/launch-video/onb/refs-hive/ref-03.png"
+ ],
+ "S12": [
+  "hive",
+  "/home/claude/launch-video/onb/refs-hive/ref-13.png"
+ ],
+ "S13": [
+  "ours",
+  "/tmp/onb6f/b-02-picked.png"
+ ],
+ "S14": [
+  "hive",
+  "/home/claude/launch-video/onb/refs-hive/ref-04.png"
+ ],
+ "S15": [
+  "ours",
+  "/tmp/onb6f/b-06-save.png"
+ ],
+ "S16": [
+  "hive",
+  "/home/claude/launch-video/onb/refs-hive/ref-07.png"
+ ],
+ "S17": [
+  "hive",
+  "/home/claude/launch-video/onb/refs-hive/ref-08.png"
+ ],
+ "S18": [
+  "hive",
+  "/home/claude/launch-video/onb/refs-hive/ref-01.png"
+ ],
+ "S19": [
+  "hive",
+  "/home/claude/launch-video/onb/refs-hive/ref-11.png"
+ ],
+ "S20": [
+  "hive",
+  "/home/claude/launch-video/onb/refs-hive/ref-09.png"
+ ],
+ "S21": [
+  "ours",
+  "/tmp/onb6f/a-08-code.png"
+ ],
+ "S22": [
+  "ours",
+  "/tmp/onb6f/a-01-welcome.png"
+ ],
+ "S23": [
+  "hive",
+  "/home/claude/launch-video/onb/refs-hive/ref-12.png"
+ ],
+ "S24": [
+  "ours",
+  "/tmp/onb6f/b-03-when.png"
+ ],
+ "S25": [
+  "ours",
+  "/tmp/onb6f/b-07-phone.png"
+ ],
+ "S26": [
+  "hive",
+  "/home/claude/launch-video/onb/refs-hive/ref-10.png"
+ ]
+}

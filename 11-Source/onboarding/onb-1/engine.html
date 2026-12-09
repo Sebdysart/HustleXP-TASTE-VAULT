@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Lift to pay</title>
+<style>
+@font-face { font-family: Manrope; src: url(__MANROPE_SRC__) format('truetype'); font-weight: 200 800; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #000; font-family: Manrope, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; touch-action: none; overscroll-behavior: none; }
+.abs { position: absolute; }
+/* v6, in its own 393-point design space, scaled to the device width */
+#stage { position: absolute; left: 0; top: 0; width: 393px; background: #000; overflow: hidden; transform-origin: 0 0; }
+#fx { position: absolute; left: 0; top: 0; width: 393px; filter: blur(16px); }
+.row6 { position: absolute; left: 26px; right: 26px; height: 42px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.row6 span:first-child { color: #77727E; font-weight: 500; } .row6 span:last-child { color: #F5F4F2; font-weight: 500; }
+#knob { left: 22px; width: 349px; height: 50px; border-radius: 25px; display: flex; align-items: center; justify-content: center; }
+#slot { left: 18px; width: 357px; border-radius: 29px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.16); }
+.c { position: absolute; left: 0; width: 393px; text-align: center; }
+#gl { position: absolute; left: 0; top: 0; }
+</style></head>
+<body>
+<div id="stage">
+  <canvas id="fx"></canvas>
+  <div id="pre">
+    <div id="title" class="c" style="font-size:13px;font-weight:500;color:#8D8894"></div>
+    <div id="stack">
+      <div id="mono" class="abs" style="left:168.5px;width:56px;height:56px;border-radius:28px;background:linear-gradient(160deg,#2E2A36,#1C1A22);box-shadow:inset 0 0 0 0.6px rgba(255,255,255,0.10);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;color:#E4E0EA"></div>
+      <div id="to" class="c" style="font-size:14px;font-weight:500;color:#8D8894"><span id="toPre">To </span><span id="toName" style="color:#F5F4F2"></span></div>
+      <div id="amt" class="c" style="font-size:68px;font-weight:500;letter-spacing:-0.04em;line-height:84px;color:#F5F4F2"><span id="amtMain"></span><span id="amtCents" style="color:#6F6A76"></span></div>
+      <div id="ctx" class="c" style="font-size:14px;font-weight:500;color:#77727E"></div>
+    </div>
+    <div id="rows"></div>
+  </div>
+  <div id="slot" class="abs"></div>
+  <div id="cap1" class="c" style="font-size:12.5px;font-weight:500;color:#8D8894">Keep going</div>
+  <div id="cap2" class="c" style="font-size:12.5px;font-weight:600;color:#FFFFFF;text-shadow:0 1px 8px rgba(40,20,120,0.6)">Release to pay</div>
+  <div id="knob" class="abs"><span id="icon" style="position:relative;width:20px;height:20px;display:inline-block">
+    <svg id="arrow" class="abs" style="left:0;top:0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15121B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+    <svg id="bolt" class="abs" style="left:0;top:0;opacity:0" width="20" height="20" viewBox="0 0 24 24"><path d="M13.5 2.5L5.5 13.5h5.2l-1.6 8 8.4-11.2h-5.3l1.3-7.8z" fill="#7C3AED"/></svg></span>
+    <span id="label" style="font-size:16px;font-weight:600;color:#15121B;margin-left:10px"></span></div>
+  <canvas id="gl"></canvas>
+  <div id="done" class="abs" style="left:148.5px;width:96px;height:36px;border-radius:18px;background:#F5F4F2;color:#15121B;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;opacity:0">Done</div>
+</div>
+<script>
+'use strict';
+// ---------------------------------------------------------------------------------------------------------------------
+// Lift to pay, v6 (HustleXP Taste Vault, round Pay-1), as an interactive engine. The look, colours, light, shader and
+// timings are v6's; what drives them is a real drag and the checkout's real payment status, sent from React Native.
+// The page never touches money: it shows the strings it is given and posts 'pay' / 'done' back to the app.
+// ---------------------------------------------------------------------------------------------------------------------
+const CFG = Object.assign({
+  title: 'Confirm payment', label: 'Lift to pay', busyTitle: '', monogram: 'RG', payeeName: 'Redmond gutter business',
+  amount: '$193.50', countFrom: 181, countTo: 193.5, context: 'Gutter cleaning · Dec 5, morning',
+  rows: [['Service quote', '$180.00'], ['HustleXP platform fee', '$13.50'], ['Card', '···· 4242']],
+  receipt: [['Gutter cleaning', 'Dec 5, morning'], ['Service quote', '$180.00'], ['HustleXP platform fee', '$13.50'], ['Card', '···· 4242']],
+  paidAt: 'Dec 8, 2026 · 7:12 PM', toPrefix: 'To ', headline: '', payingPre: '', payingName: '', successTitle: '', successLine: '', paidPre: 'Paid to ', paidName: '', keepGoing: 'Keep going', releaseCaption: 'Release to pay', insetTop: 47, insetBottom: 34, corner: 55, reduced: false, enabled: true, nonce: '',
+}, window.LTP_CONFIG || {});
+
+function cb(x1, y1, x2, y2) {
+  const bx = t => 3 * (1 - t) * (1 - t) * t * x1 + 3 * (1 - t) * t * t * x2 + t * t * t, by = t => 3 * (1 - t) * (1 - t) * t * y1 + 3 * (1 - t) * t * t * y2 + t * t * t;
+  return x => { if (x <= 0) return 0; if (x >= 1) return 1; let a = 0, b = 1; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (bx(m) < x) a = m; else b = m; } return by((a + b) / 2); };
+}
+const UI = cb(0.2, 0, 0, 1), OUT = cb(0.32, 0.72, 0, 1), DROP = cb(0.4, 0, 0.6, 1), RISE = cb(0.55, 0, 0.18, 1);
+const lin = (t, a, d) => Math.min(1, Math.max(0, (t - a) / d)), mix = (a, b, k) => a + (b - a) * k, $ = id => document.getElementById(id);
+const S = (el, css) => Object.assign(el.style, css);
+const post = msg => { try { window.ReactNativeWebView && window.ReactNativeWebView.postMessage(JSON.stringify(Object.assign({ nonce: CFG.nonce }, msg))); } catch (e) { /* host gone */ } };
+
+// ---- layout: v6's top block anchors under the status bar, its bottom block above the home indicator ------------------
+let W, H, s, Hd, TOP0, BOT0, DPR, K, KV, TW, TH;
+const T = y => y - 222 + TOP0;              // v6 top-anchored y (its visible frame began at 222)
+const Bt = y => y - 829 + Hd - BOT0;        // v6 bottom-anchored y (its screen ended at 829)
+const TRAVEL = 60, ARM = 0.7 * TRAVEL, KX = 196.5;
+let PILL_Y, REL_Y, DISC_Y;
+function layout() {
+  W = window.innerWidth; H = window.innerHeight; s = W / 393; Hd = H / s; DPR = Math.min(3, window.devicePixelRatio || 1);
+  TOP0 = CFG.insetTop / s + 12 - 24; BOT0 = Math.max(0, CFG.insetBottom / s + 6 - 27);
+  S($('stage'), { height: Hd + 'px', transform: `scale(${s})` });
+  const fx = $('fx'); fx.width = 393; fx.height = Math.round(Hd); fx.style.height = Hd + 'px';
+  PILL_Y = Bt(752); REL_Y = PILL_Y + 25 - TRAVEL; DISC_Y = T(366);
+  $('title').style.top = T(246) + 'px'; $('mono').style.top = T(336) + 'px'; $('to').style.top = T(404) + 'px';
+  $('amt').style.top = T(424) + 'px'; $('ctx').style.top = T(510) + 'px';
+  [...$('rows').children].forEach((r, i) => { r.style.top = Bt(612 + 42 * i) + 'px'; });
+  $('done').style.top = Bt(752) + 'px';
+  K = s * DPR; KV = K / 1.5725; TW = Math.round(W * DPR); TH = Math.round(H * DPR);
+  const g = $('gl'); g.width = TW; g.height = TH; S(g, { width: '393px', height: Hd + 'px' });
+  tex.width = TW; tex.height = TH;
+  if (gl) { gl.viewport(0, 0, TW, TH); gl.uniform2f(U('R'), TW, TH); }
+}
+
+// ---- content (text only, never markup) -------------------------------------------------------------------------------
+function fill() {
+  $('title').textContent = CFG.title; $('mono').textContent = CFG.monogram; $('toName').textContent = CFG.payeeName; $('toPre').textContent = CFG.toPrefix;
+  $('cap1').textContent = CFG.keepGoing; $('cap2').textContent = CFG.releaseCaption;
+  if (CFG.headline) { S($('amt'), { fontSize: '40px', lineHeight: '84px', letterSpacing: '-0.03em' }); }
+  const cut = CFG.amount.lastIndexOf('.');
+  if (CFG.headline) { $('amtMain').textContent = CFG.headline; $('amtCents').textContent = ''; }
+  else { $('amtMain').textContent = cut > 0 ? CFG.amount.slice(0, cut) : CFG.amount; $('amtCents').textContent = cut > 0 ? CFG.amount.slice(cut) : ''; }
+  $('ctx').textContent = CFG.context || '';
+  const rows = $('rows'); rows.textContent = '';
+  CFG.rows.slice(0, 4).forEach(([l, v]) => { const r = document.createElement('div'); r.className = 'row6';
+    const a = document.createElement('span'); a.textContent = l; const b = document.createElement('span'); b.textContent = v; r.append(a, b); rows.append(r); });
+  $('label').textContent = CFG.enabled ? CFG.label : (CFG.busyTitle || CFG.label);
+}
+
+// ---- foot light (v6 aurora, generalised to the screen height) ----------------------------------------------------------
+const fxc = $('fx').getContext('2d');
+const PAL = [[88, 80, 236], [124, 58, 237], [99, 102, 241], [139, 92, 246], [167, 139, 250], [70, 110, 240]];
+const hash = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+function aurora(t, g, py, armed) {
+  const B0 = Hd; fxc.clearRect(0, 0, 393, Hd); if (g <= 0.002) return;
+  fxc.globalCompositeOperation = 'lighter';
+  const foot = fxc.createRadialGradient(196, B0 + 51, 20, 196, B0 + 51, 200 + 260 * g);
+  foot.addColorStop(0, `rgba(110,90,245,${0.75 * g})`); foot.addColorStop(0.45, `rgba(84,64,220,${0.32 * g})`); foot.addColorStop(1, 'rgba(84,64,220,0)');
+  fxc.fillStyle = foot; fxc.fillRect(0, 0, 393, Hd);
+  for (const [x, c, k] of [[0, '96,120,255', 1], [393, '168,120,255', 0.9]]) {
+    const cg = fxc.createRadialGradient(x, B0, 0, x, B0, 220 + 120 * g); cg.addColorStop(0, `rgba(${c},${0.85 * g * k})`); cg.addColorStop(1, `rgba(${c},0)`);
+    fxc.fillStyle = cg; fxc.fillRect(0, 0, 393, Hd);
+    const sg = fxc.createLinearGradient(x, 0, x === 0 ? 34 : 359, 0); const yTop = B0 - (180 + 260 * g);
+    sg.addColorStop(0, `rgba(${c},${0.55 * g * k})`); sg.addColorStop(1, `rgba(${c},0)`);
+    fxc.save(); fxc.fillStyle = sg; fxc.beginPath(); fxc.rect(x === 0 ? 0 : 359, yTop, 34, B0 - yTop); fxc.clip(); fxc.fillRect(0, yTop, 393, B0 - yTop); fxc.restore();
+  }
+  for (let i = 0; i < 7; i++) {
+    const u = ((t * (0.12 + 0.08 * hash(i + 300)) + hash(i + 330)) % 1);
+    const x = 393 * (0.06 + 0.88 * hash(i + 360)) + 24 * Math.sin(t * 0.4 + i), y = B0 + 31 - u * 260 * (0.4 + 0.6 * g);
+    const rw = 70 + 70 * hash(i + 390), a = 0.26 * g * Math.sin(Math.PI * u), [r, gg, b] = PAL[Math.floor(hash(i + 450) * PAL.length)];
+    const rg = fxc.createRadialGradient(x, y, 0, x, y, rw); rg.addColorStop(0, `rgba(${r},${gg},${b},${a})`); rg.addColorStop(1, `rgba(${r},${gg},${b},0)`);
+    fxc.fillStyle = rg; fxc.fillRect(0, 0, 393, Hd);
+  }
+  if (armed > 0) {
+    const pg = fxc.createRadialGradient(196, py + 25, 10, 196, py + 25, 170); pg.addColorStop(0, `rgba(150,190,255,${0.5 * armed})`); pg.addColorStop(0.5, `rgba(110,90,245,${0.2 * armed})`); pg.addColorStop(1, 'rgba(124,58,237,0)');
+    fxc.fillStyle = pg; fxc.fillRect(0, 0, 393, Hd);
+  }
+  fxc.globalCompositeOperation = 'source-over';
+}
+
+// ---- after the lift: v6's liquid distortion shader ---------------------------------------------------------------------
+const tex = document.createElement('canvas'); const tc = tex.getContext('2d');
+const FILTER = typeof tc.filter === 'string';   // canvas filter: Chrome/Android yes; some iOS versions no
+const gl = $('gl').getContext('webgl', { premultipliedAlpha: true, preserveDrawingBuffer: false, antialias: false });
+const VS = 'attribute vec2 p; varying vec2 v; void main(){ v = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }';
+const FS = `precision highp float;
+varying vec2 v; uniform sampler2D T; uniform vec2 R; uniform float CR;
+uniform vec4 W[3]; uniform vec4 P[3]; uniform float G, E, H, M, KV;
+vec3 irid(float h) { h = fract(h);
+  vec3 a = vec3(0.56, 0.36, 0.98), b = vec3(0.26, 0.55, 1.0), c = vec3(1.0, 0.68, 0.24), d = vec3(0.95, 0.38, 0.72);
+  if (h < 0.25) return mix(a, b, h * 4.0); if (h < 0.5) return mix(b, c, (h - 0.25) * 4.0);
+  if (h < 0.75) return mix(c, d, (h - 0.5) * 4.0); return mix(d, a, (h - 0.75) * 4.0); }
+vec3 cool(float h) { h = fract(h);
+  vec3 a = vec3(0.33, 0.27, 0.98), b = vec3(0.49, 0.23, 0.93), c = vec3(0.71, 0.61, 1.0), d = vec3(0.36, 0.52, 1.0);
+  if (h < 0.25) return mix(a, b, h * 4.0); if (h < 0.5) return mix(b, c, (h - 0.25) * 4.0);
+  if (h < 0.75) return mix(c, d, (h - 0.5) * 4.0); return mix(d, a, (h - 0.75) * 4.0); }
+float sdRound(vec2 q, vec2 b, float r) { vec2 d = abs(q) - b + r; return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) - r; }
+void main() {
+  vec2 px = vec2(v.x, 1.0 - v.y) * R;
+  vec2 off = vec2(0.0); float blur = G; vec3 add = vec3(0.0); float addA = 0.0;
+  for (int i = 0; i < 3; i++) {
+    if (W[i].w <= 0.0) continue;
+    vec2 dv = px - W[i].xy; float L = length(dv); float d = L - W[i].z; float w = W[i].w;
+    float m = exp(-(d * d) / (w * w * 0.5)); vec2 n = dv / max(L, 1.0);
+    off += n * P[i].x * sin(d / w * 3.14159) * m + vec2(0.0, P[i].x * 0.6 * sin(px.x / 37.0 + d / w * 2.0) * m);
+    blur += P[i].y * m;
+    float rimBand = exp(-pow((d - w * 0.55) / (w * 0.22), 2.0)) + 0.6 * exp(-pow((d + w * 0.6) / (w * 0.3), 2.0));
+    float r = rimBand * P[i].z;
+    add += irid(atan(n.y, n.x) / 6.2832 + d / (w * 6.0) + H) * r; addA = max(addA, r * 0.9);
+  }
+  vec2 uv = (px + off) / R; vec4 c = vec4(0.0); float tot = 0.0;
+  for (int i = 0; i < 16; i++) { float k = float(i); float a = k * 2.39996; float rr = sqrt((k + 0.5) / 16.0);
+    vec2 o = vec2(cos(a), sin(a)) * rr * blur / R; float wt = 1.0 - rr * 0.5; c += texture2D(T, uv + o) * wt; tot += wt; }
+  c /= tot;
+  float sd = sdRound(px - R * 0.5, R * 0.5, CR);
+  float e = exp(sd / (11.0 * KV)) * E + exp(sd / (34.0 * KV)) * E * 0.3;
+  float ang = atan(px.y - R.y * 0.5, px.x - R.x * 0.5) / 6.2832;
+  vec3 ec = mix(irid(ang + H * 0.5 + 0.15), cool(ang + H * 1.6 + 0.1 * sin(px.y / 90.0 + H * 9.0)), M) * e;
+  vec3 col = c.rgb + add * (1.0 - c.a * 0.35) + ec;
+  float al = clamp(max(c.a, max(addA, e * 0.9)), 0.0, 1.0);
+  gl_FragColor = vec4(col, al);
+}`;
+let U = () => null;
+if (gl) {
+  const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+  const prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); gl.useProgram(prog);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const gtex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, gtex);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(p => gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE));
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  U = n => gl.getUniformLocation(prog, n); gl.uniform1i(U('T'), 0);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+}
+
+const POP = t => t < 0.5 ? mix(0.6, 1.1, UI(t / 0.5)) : mix(1.1, 1.0, UI((t - 0.5) / 0.5));
+function txt(str, x, y, size, weight, color, align = 'center') { tc.font = `${weight} ${size}px Manrope`; tc.fillStyle = color; tc.textAlign = align; tc.fillText(str, x, y); }
+function runs(parts, cx, y, size) {
+  let w = 0; parts.forEach(([s0, wt]) => { tc.font = `${wt} ${size}px Manrope`; w += tc.measureText(s0).width; });
+  let x = cx - w / 2; tc.textAlign = 'left';
+  parts.forEach(([s0, wt, col]) => { tc.font = `${wt} ${size}px Manrope`; tc.fillStyle = col; tc.fillText(s0, x, y); x += tc.measureText(s0).width; });
+}
+function money(v) { const [i, c] = v.toFixed(2).split('.'); return ['$' + Number(i).toLocaleString('en-US'), '.' + c]; }
+function amountAt(v, cx, y, size) {
+  const [a, b] = money(v); tc.font = `500 ${size}px Manrope`; tc.letterSpacing = `${-0.04 * size}px`;
+  const wa = tc.measureText(a).width, wb = tc.measureText(b).width, x = cx - (wa + wb) / 2; tc.textAlign = 'left';
+  tc.fillStyle = '#F5F4F2'; tc.fillText(a, x, y); tc.fillStyle = '#77727E'; tc.fillText(b, x + wa, y); tc.letterSpacing = '0px';
+}
+const BOLT = new Path2D('M13.5 2.5L5.5 13.5h5.2l-1.6 8 8.4-11.2h-5.3l1.3-7.8z');
+
+// ---- state -----------------------------------------------------------------------------------------------------------
+const st = { mode: 'intro', lift: 0, drag: null, dropFrom: 0, dropT: -9, pressT: -9, pressed: false, tR: -9, tS: -9, tBack: -9, armedOnce: false };
+const now = () => performance.now() / 1000;
+const R_ = () => CFG.reduced;
+
+function liftoff(t) {
+  const t0 = st.tR + 0.02, u = lin(t, t0, 0.72); if (u <= 0 || t > st.tR + 0.9 || R_()) return;
+  const y0 = REL_Y, y = mix(y0, DISC_Y, RISE(u)), fade = 1 - UI(lin(t, st.tR + 0.64, 0.2));
+  const sc = (u < 0.35 ? mix(1, 1.45, UI(u / 0.35)) : mix(1.45, 0.45, UI((u - 0.35) / 0.65))) * 1.55;
+  tc.save(); tc.globalCompositeOperation = 'lighter';
+  const bloom = (1 - UI(lin(t, t0, 0.35))) * 0.8;
+  if (bloom > 0) { const g = tc.createRadialGradient(KX, y0, 0, KX, y0, 90); g.addColorStop(0, `rgba(200,185,255,${0.55 * bloom})`); g.addColorStop(1, 'rgba(124,58,237,0)'); tc.fillStyle = g; tc.fillRect(0, 0, 393, Hd); }
+  const tail = mix(y0 + 30, y + 14, UI(lin(t, t0 + 0.32, 0.5)));
+  if (tail > y + 14) {
+    for (const [w, a, c] of [[70, 0.3, '124,58,237'], [34, 0.5, '160,140,255'], [12, 0.85, '236,230,255']]) {
+      const g = tc.createLinearGradient(0, y + 10, 0, tail); g.addColorStop(0, `rgba(${c},${a * fade})`); g.addColorStop(1, `rgba(${c},0)`);
+      tc.fillStyle = g; const bl = w / 3 * KV;
+      if (FILTER) tc.filter = `blur(${bl}px)`; else { tc.shadowColor = `rgba(${c},${a * fade})`; tc.shadowBlur = bl * 1.6; }
+      tc.beginPath(); tc.moveTo(KX - w / 2, y + 10); tc.lineTo(KX + w / 2, y + 10); tc.lineTo(KX + w / 6, tail); tc.lineTo(KX - w / 6, tail); tc.fill();
+      tc.shadowBlur = 0;
+    }
+    if (FILTER) tc.filter = 'none';
+  }
+  const halo = tc.createRadialGradient(KX, y, 0, KX, y, 44 * sc / 1.55); halo.addColorStop(0, `rgba(190,170,255,${0.6 * fade})`); halo.addColorStop(1, 'rgba(124,58,237,0)');
+  tc.fillStyle = halo; tc.beginPath(); tc.arc(KX, y, 44 * sc / 1.55, 0, 7); tc.fill();
+  tc.globalCompositeOperation = 'source-over';
+  tc.translate(KX, y); tc.scale(sc, sc); tc.translate(-11.5, -12);
+  tc.shadowColor = `rgba(182,156,255,${fade})`; tc.shadowBlur = 18 * KV;
+  const bg = tc.createLinearGradient(0, 2, 0, 22); bg.addColorStop(0, `rgba(255,255,255,${fade})`); bg.addColorStop(1, `rgba(206,192,255,${fade})`);
+  tc.fillStyle = bg; tc.fill(BOLT); tc.restore();
+}
+
+function drawPost(t, fadeAll) {
+  tc.setTransform(1, 0, 0, 1, 0, 0); tc.clearRect(0, 0, TW, TH); tc.setTransform(K, 0, 0, K, 0, 0);
+  tc.globalAlpha = 1; tc.save(); tc.globalAlpha = fadeAll;
+  const success = st.tS > 0, tS = st.tS, red = R_();
+  liftoff(t);
+  const pOn = (red ? 1 : UI(lin(t, st.tR + 0.66, 0.14))) * (success ? 1 - UI(lin(t, tS + 0.2, 0.15)) : 1);
+  if (pOn > 0) {
+    const br = red ? 1 : 1 + 0.05 * Math.sin((t - st.tR) * 5.5);
+    let g = tc.createRadialGradient(KX, DISC_Y, 0, KX, DISC_Y, 46 * br);
+    g.addColorStop(0, `rgba(190,170,255,${0.45 * pOn})`); g.addColorStop(0.35, `rgba(150,120,255,${0.16 * pOn})`); g.addColorStop(1, 'rgba(124,58,237,0)');
+    tc.fillStyle = g; tc.beginPath(); tc.arc(KX, DISC_Y, 46 * br, 0, 7); tc.fill();
+    g = tc.createRadialGradient(KX, DISC_Y, 0, KX, DISC_Y, 9); g.addColorStop(0, `rgba(255,255,255,${pOn})`); g.addColorStop(0.45, `rgba(255,255,255,${pOn})`); g.addColorStop(1, 'rgba(235,228,255,0)');
+    tc.fillStyle = g; tc.beginPath(); tc.arc(KX, DISC_Y, 9, 0, 7); tc.fill();
+  }
+  if (success) {
+    const dOn = red ? 1 : UI(lin(t, tS + 0.2, 0.12));
+    if (dOn > 0) {
+      const sc = red ? 1 : POP(lin(t, tS + 0.32, 0.36)) * mix(0.3, 1, OUT(lin(t, tS + 0.2, 0.14))), r = 30 * sc;
+      tc.save(); tc.globalAlpha *= dOn; tc.shadowColor = 'rgba(0,0,0,0.5)'; tc.shadowBlur = 14 * KV; tc.shadowOffsetY = 4 * KV;
+      const g = tc.createRadialGradient(KX, DISC_Y - r * 0.35, r * 0.1, KX, DISC_Y, r); g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.65, '#F2F0F6'); g.addColorStop(1, '#D9D5E2');
+      tc.fillStyle = g; tc.beginPath(); tc.arc(KX, DISC_Y, r, 0, 7); tc.fill(); tc.restore();
+      const ck = red ? 1 : UI(lin(t, tS + 0.4, 0.22));
+      if (ck > 0) { tc.save(); tc.translate(KX, DISC_Y); tc.scale(sc, sc); const sh = (t * 0.35) % 1, gr = tc.createLinearGradient(-12 + 24 * sh - 24, -8, 12 + 24 * sh, 8);
+        gr.addColorStop(0, '#5B4BFF'); gr.addColorStop(0.35, '#7C3AED'); gr.addColorStop(0.65, '#B69CFF'); gr.addColorStop(1, '#5B4BFF');
+        tc.strokeStyle = gr; tc.lineWidth = 3.4; tc.lineCap = tc.lineJoin = 'round';
+        tc.setLineDash([24, 24]); tc.lineDashOffset = 24 * (1 - ck); tc.beginPath(); tc.moveTo(-8, 0.5); tc.lineTo(-2.5, 6); tc.lineTo(9, -6); tc.stroke(); tc.restore(); }
+    }
+  }
+  const out = success ? (red ? 1 : UI(lin(t, tS + 0.18, 0.12))) : 0, tText = st.tR + (red ? 0 : 0.65);
+  if (t >= tText && out < 1) {
+    const parts = [[CFG.payingPre || `Paying ${CFG.amount} to `, '#F5F4F2'], [CFG.payingName || CFG.payeeName, '#C3B2FF']];
+    tc.font = '600 15px Manrope'; const full = parts.map(p => p[0]).join(''); let x = KX - tc.measureText(full).width / 2, k = 0;
+    tc.textAlign = 'left';
+    parts.forEach(([str, col]) => { for (const ch of str) {
+      const a = (red ? 1 : UI(lin(t, tText + k * 0.021, 0.14))) * (1 - out); const w = tc.measureText(ch).width;
+      if (a > 0) { tc.save(); tc.globalAlpha *= a; tc.fillStyle = col; if (a < 1 && FILTER) tc.filter = `blur(${1.6 * (1 - a) * KV}px)`; tc.fillText(ch, x, DISC_Y + 74 + 3 * (1 - a)); tc.restore(); }
+      x += w; k++; } });
+    if (CFG.context) { tc.save(); tc.globalAlpha *= (red ? 1 : UI(lin(t, tText + 0.75, 0.3))) * (1 - out); txt(CFG.context, KX, DISC_Y + 94, 12.5, 500, '#8D8894'); tc.restore(); }
+  }
+  if (success) {
+    const am = red ? 1 : UI(lin(t, tS + 0.36, 0.12));
+    if (am > 0) {
+      tc.save(); tc.globalAlpha *= am;
+      if (CFG.successTitle) { tc.letterSpacing = '-1.2px'; txt(CFG.successTitle, KX, DISC_Y + 84, 34, 500, '#F5F4F2'); tc.letterSpacing = '0px'; }
+      else amountAt(red ? CFG.countTo : mix(CFG.countFrom, CFG.countTo, OUT(lin(t, tS + 0.36, 0.75))), KX, DISC_Y + 90, 56);
+      tc.restore();
+      const rec = CFG.receipt.slice(0, 5), cardH = 44 * rec.length;
+      [[0.55, () => CFG.successLine ? txt(CFG.successLine, KX, DISC_Y + 124, 14, 600, '#C3B2FF') : runs([[CFG.paidPre, 500, '#8D8894'], [CFG.paidName || CFG.payeeName, 600, '#F5F4F2']], KX, DISC_Y + 124, 13)],
+       [0.68, () => { if (CFG.paidAt) txt(CFG.paidAt, KX, DISC_Y + 144, 12, 500, '#6F6A76'); }],
+       [0.8, () => { if (!rec.length) return; const y0 = DISC_Y + 174;
+          tc.fillStyle = '#1B1920'; tc.strokeStyle = 'rgba(255,255,255,0.07)'; tc.lineWidth = 1; tc.beginPath(); tc.roundRect(29, y0, 335, cardH, 16); tc.fill(); tc.stroke();
+          rec.forEach(([l, r], j) => { const y = y0 + 44 * j; if (j) { tc.fillStyle = 'rgba(255,255,255,0.06)'; tc.fillRect(45, y, 303, 1); }
+            txt(l, 45, y + 27, 13.5, 500, '#A7A1AE', 'left'); txt(r, 348, y + 27, 13.5, 600, '#F5F4F2', 'right'); }); }]].forEach(([d, f]) => {
+        const k = red ? 1 : UI(lin(t, tS + d, 0.3)); if (k > 0) { tc.save(); tc.globalAlpha *= k; tc.translate(0, 4 * (1 - k)); f(); tc.restore(); } });
+    }
+  }
+  tc.restore();
+}
+function ripple(t, t0, dur, cx, cy, r0, r1, w, amp, bl, rim) {
+  const u = lin(t, t0, dur); if (u <= 0 || u >= 1) return [0, 0, 0, 0, 0, 0, 0, 0];
+  const env = Math.sin(Math.PI * u) ** 0.6;
+  return [cx * K, cy * K, mix(r0, r1, OUT(u)) * K, w * K, amp * K * env, bl * KV * env, rim * env, 0];
+}
+function drawGL(t, fadeAll) {
+  if (!gl) return;
+  drawPost(t, fadeAll);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, tex);
+  const red = R_(), success = st.tS > 0, tS = st.tS, tA = st.tR + 0.7;
+  // processing: ripples from the release point, one every 0.7 s until the payment answers (v6: amplitude 6, 30% width)
+  let a = [0, 0, 0, 0, 0, 0, 0, 0], b = a;
+  if (!red) {
+    const end = success ? tS : Infinity, k = Math.floor((t - tA) / 0.7);
+    const at = i => (i >= 0 && tA + 0.7 * i < end) ? ripple(t, tA + 0.7 * i, 1.0, KX, REL_Y, 0, 560, 112, 6, 4, 0.42) : [0, 0, 0, 0, 0, 0, 0, 0];
+    a = at(k); b = at(k - 1);
+  }
+  const c = success && !red ? ripple(t, tS, 0.7, KX, Bt(1120), 260, 1060, 160, 10, 14, 1.35) : [0, 0, 0, 0, 0, 0, 0, 0];
+  gl.uniform4fv(U('W'), [...a.slice(0, 4), ...b.slice(0, 4), ...c.slice(0, 4)]);
+  gl.uniform4fv(U('P'), [...a.slice(4), ...b.slice(4), ...c.slice(4)]);
+  gl.uniform1f(U('G'), success && !red ? Math.sin(Math.PI * lin(t, tS + 0.12, 0.5)) * 7 * KV : 0);
+  gl.uniform1f(U('KV'), KV);
+  const proc = red ? 0 : 0.22 * UI(lin(t, tA, 0.4)) * (success ? 1 - UI(lin(t, tS, 0.2)) : 1);
+  let edge = proc;
+  if (success) { const peak = red ? 1 : UI(lin(t, tS + 0.2, 0.22)), settle = red ? 1 : UI(lin(t, tS + 0.85, 0.9));
+    const breathe = red ? 0.5 : 0.46 + 0.11 * Math.sin(2 * Math.PI * (t - tS) / 2.6); edge += peak * mix(0.95, breathe, settle); }
+  gl.uniform1f(U('E'), edge * fadeAll);
+  gl.uniform1f(U('M'), success ? (red ? 1 : UI(lin(t, tS + 0.6, 1.0))) : 0);
+  gl.uniform1f(U('H'), red ? 0 : t * 0.12);
+  gl.uniform1f(U('CR'), CFG.corner * DPR);
+  gl.viewport(0, 0, TW, TH); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+}
+
+// ---- the gesture -----------------------------------------------------------------------------------------------------
+function liftNow(t) {
+  if (st.drag) return st.lift;
+  if (st.mode !== 'intro') return TRAVEL;
+  return st.dropFrom * (1 - (R_() ? 1 : DROP(lin(t, st.dropT, 0.26))));
+}
+const toDesign = e => (e.clientY / s);
+$('knob').addEventListener('pointerdown', e => {
+  if (st.mode !== 'intro' || !CFG.enabled) return;
+  $('knob').setPointerCapture(e.pointerId);
+  st.drag = { y0: toDesign(e) }; st.lift = 0; st.pressT = now(); st.pressed = true; st.armedOnce = false;
+});
+$('knob').addEventListener('pointermove', e => {
+  if (!st.drag) return;
+  const up = Math.max(0, st.drag.y0 - toDesign(e));
+  st.lift = up <= TRAVEL ? up : TRAVEL + (up - TRAVEL) * 0.25;
+  const armed = st.lift >= ARM;
+  if (armed && !st.armedOnce) post({ type: 'armed' });
+  st.armedOnce = armed;
+});
+const release = () => {
+  if (!st.drag) return;
+  const lift = st.lift; st.drag = null; st.pressed = false;
+  if (lift >= ARM && CFG.enabled && st.mode === 'intro') { st.mode = 'paying'; st.tR = now(); st.tS = -9; post({ type: 'pay' }); }
+  else { st.dropFrom = lift; st.dropT = now(); }
+};
+$('knob').addEventListener('pointerup', release); $('knob').addEventListener('pointercancel', release);
+$('done').addEventListener('click', () => { if (st.tS > 0 && now() > st.tS + 1.45) post({ type: 'done' }); });
+
+// ---- the app talks to the page through this ---------------------------------------------------------------------------
+window.__ltp = {
+  set(patch) {
+    if (patch.config) { Object.assign(CFG, patch.config); fill(); layout(); }
+    if (patch.status === 'confirmed' && st.mode === 'paying' && st.tS < 0) st.tS = Math.max(now(), st.tR + (R_() ? 0 : 2.1));
+    if (patch.status === 'idle' && st.mode === 'paying' && st.tS < 0) { st.mode = 'leaving'; st.tBack = now(); }
+    // a screen reader or switch activated the native button: play the release exactly as a lift would
+    if (patch.release && st.mode === 'intro' && CFG.enabled) { st.drag = null; st.mode = 'paying'; st.tR = now(); st.tS = -9; }
+    if (patch.status === 'reset') { st.mode = 'intro'; st.tR = st.tS = -9; st.dropFrom = 0; st.lift = 0; }
+  },
+};
+
+// ---- one frame --------------------------------------------------------------------------------------------------------
+function frame() {
+  const t = now(), red = R_();
+  if (st.mode === 'leaving' && t > st.tBack + 0.32) { st.mode = 'intro'; st.dropFrom = 0; st.tR = -9; st.tS = -9; }
+  const intro = st.mode === 'intro';
+  const lift = liftNow(t), py = PILL_Y - (st.mode === 'paying' || st.mode === 'leaving' ? TRAVEL : lift);
+  const armed = intro ? UI(lin(lift, ARM, 6)) : (st.mode === 'paying' ? 1 : 0);
+  const sinceR = st.tR > 0 ? t - st.tR : -1;
+  const out = st.mode === 'paying' ? (red ? 1 : UI(lin(sinceR, 0, 0.25))) : st.mode === 'leaving' ? 1 - UI(lin(t, st.tBack, 0.3)) : 0;
+  const rest = 0.2 + (red ? 0 : 0.04 * Math.sin(t * 1.6));
+  const g = intro ? rest + (0.82 - rest) * (lift / TRAVEL) : 0.82 * (1 - out);
+  aurora(red ? 0 : t, g, py, armed * (1 - out));
+  const push = Math.min(1, lift / TRAVEL);
+  S($('pre'), { opacity: 1 - out, filter: `blur(${6 * out}px)` });
+  S($('rows'), { opacity: 1 - 0.65 * push, filter: `blur(${3.5 * push}px)` });
+  S($('stack'), { opacity: 1 - 0.25 * push, filter: `blur(${1.2 * push}px)` });
+  S($('slot'), { top: (py - 4) + 'px', height: (PILL_Y + 54 - (py - 4)) + 'px', opacity: 1 - out });
+  const capA = (intro ? Math.min(1, lift / 14) : 0) * (1 - out), capTop = py + 50 + (lift - 18) / 2;
+  S($('cap1'), { top: capTop + 'px', opacity: capA * (1 - armed) }); S($('cap2'), { top: capTop + 'px', opacity: capA * armed });
+  const sinceP = t - st.pressT, pressedNow = st.pressed || (intro && st.dropFrom > 0 && t < st.dropT + 0.3);
+  const squash = pressedNow ? 1 - 0.02 * UI(sinceP / 0.12) + 0.02 * UI((sinceP - 0.14) / 0.2) : 1;
+  const morph = pressedNow ? UI(sinceP / 0.22) : 0;
+  $('arrow').style.opacity = 1 - morph; $('bolt').style.opacity = st.mode === 'paying' ? 0 : morph;
+  $('arrow').style.transform = `scale(${1 - 0.3 * morph}) rotate(${-20 * morph}deg)`; $('bolt').style.transform = `scale(${0.7 + 0.3 * morph})`;
+  const a = armed * (1 - out);
+  S($('knob'), { top: py + 'px', opacity: (1 - out) * (CFG.enabled ? 1 : 0.55), transform: `scale(${squash * (1 - 0.04 * out)})`,
+    background: `linear-gradient(180deg, ${a ? `rgb(${mix(247, 238, a) | 0},${mix(246, 242, a) | 0},${mix(249, 255, a) | 0})` : '#F7F6F9'}, ${a ? `rgb(${mix(236, 222, a) | 0},${mix(234, 230, a) | 0},${mix(240, 255, a) | 0})` : '#ECEAF0'})`,
+    boxShadow: `0 0 0 ${2 * a}px rgba(200,225,255,${a}), 0 0 ${6 * a}px ${4 * a}px rgba(150,200,255,${a}), 0 0 ${18 * a}px ${8 * a}px rgba(120,170,255,${0.95 * a}), 0 0 ${40 * a}px ${14 * a}px rgba(124,90,245,${0.8 * a}), 0 0 ${80 * a}px ${20 * a}px rgba(96,110,255,${0.4 * a}), 0 6px 18px rgba(0,0,0,0.4)` });
+  if (st.mode === 'paying' || st.mode === 'leaving') { $('gl').style.display = 'block'; drawGL(t, st.mode === 'leaving' ? 1 - UI(lin(t, st.tBack, 0.3)) : 1); }
+  else $('gl').style.display = 'none';
+  const dn = st.tS > 0 ? (red ? 1 : OUT(lin(t, st.tS + 1.45, 0.35))) : 0;
+  S($('done'), { opacity: dn, transform: `scale(${0.94 + 0.06 * dn})`, pointerEvents: dn > 0.5 ? 'auto' : 'none' });
+  requestAnimationFrame(frame);
+}
+fill(); layout();
+window.addEventListener('resize', layout);
+document.fonts.ready.then(() => { post({ type: 'ready' }); requestAnimationFrame(frame); });
+</script>
+</body></html>

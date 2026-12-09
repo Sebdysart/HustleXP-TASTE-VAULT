@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>HustleXP · Customer onboarding (design preview, Onb-1)</title>
+<meta name="claude:search" content="A clickable phone prototype of a customer onboarding flow for a local-services app. You tap through sign-up, phone verification and describing a task, then lift a white pill to send the request. Pure black screens, quiet type, light that rises only at the commitment. Also an app onboarding mockup or interactive UI prototype.">
+<style>
+@font-face { font-family: Manrope; src: url(__FONT__) format('truetype'); font-weight: 200 800; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { width: 100%; height: 100%; overflow: hidden; font-family: Manrope, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+body { background: #000; }
+body.framed { background: radial-gradient(120% 90% at 50% 38%, #F4F3F6 0%, #ECEBEF 55%, #E2E1E6 100%); }
+#device { position: absolute; overflow: hidden; background: #000; }
+body.framed #device { border-radius: 55px; box-shadow: 0 0 0 11px #050506, 0 0 0 14px #B9B9BE, 0 40px 80px -20px rgba(20,18,30,0.45); }
+#app { position: absolute; left: 0; top: 0; width: 393px; transform-origin: 0 0; overflow: hidden; background: #000; color: #F5F4F2; }
+.scr { position: absolute; inset: 0; display: flex; flex-direction: column; opacity: 0; pointer-events: none; transform: translateY(8px);
+  transition: opacity 320ms cubic-bezier(0.2,0,0,1), transform 320ms cubic-bezier(0.2,0,0,1); }
+.scr.on { opacity: 1; pointer-events: auto; transform: none; }
+.top { height: 44px; display: flex; align-items: center; justify-content: center; position: relative; font-size: 13px; font-weight: 500; color: #8D8894; }
+.back { position: absolute; left: 10px; top: 0; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.mid { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 28px; }
+.bot { padding: 0 18px; }
+.h1 { font-size: 40px; line-height: 44px; font-weight: 500; letter-spacing: -0.035em; }
+.h2 { font-size: 30px; line-height: 36px; font-weight: 500; letter-spacing: -0.03em; }
+.sub { margin-top: 12px; font-size: 15px; line-height: 21px; font-weight: 500; color: #8D8894; max-width: 310px; }
+.tiny { margin-top: 18px; font-size: 12.5px; line-height: 17px; font-weight: 500; color: #6F6A76; max-width: 300px; }
+.mark { width: 64px; height: 64px; margin-bottom: 26px; }
+.row { height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 15px; font-weight: 500; cursor: pointer; }
+.row:first-child { border-top: 1px solid rgba(255,255,255,0.07); }
+.row .l { display: flex; align-items: center; gap: 14px; } .row svg { flex: none; }
+.slot { border-radius: 29px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.16); padding: 4px; }
+.pill { height: 50px; border-radius: 25px; background: linear-gradient(180deg, #F7F6F9, #ECEAF0); color: #15121B; display: flex; align-items: center; justify-content: center; gap: 10px;
+  font-size: 16px; font-weight: 600; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.4); transition: opacity 200ms, box-shadow 320ms, background 320ms, transform 120ms; user-select: none; }
+.pill:active { transform: scale(0.98); }
+.pill.off { opacity: 0.45; pointer-events: none; }
+.pill.lit { background: linear-gradient(180deg, #EEF2FF, #DEE6FF);
+  box-shadow: 0 0 0 2px rgba(200,225,255,1), 0 0 6px 4px rgba(150,200,255,1), 0 0 18px 8px rgba(120,170,255,0.95), 0 0 40px 14px rgba(124,90,245,0.8), 0 0 80px 20px rgba(96,110,255,0.4); }
+.foot { margin: 14px 0 0; height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 500; color: #8D8894; }
+.foot b { color: #F5F4F2; font-weight: 700; cursor: pointer; }
+.link { margin-top: 16px; font-size: 13px; font-weight: 600; color: #C3B2FF; cursor: pointer; }
+.big { font-size: 38px; font-weight: 500; letter-spacing: -0.03em; margin-top: 14px; }
+.big .ph { color: #3A3740; }
+.boxes { display: flex; gap: 8px; margin-top: 18px; }
+.box { width: 44px; height: 56px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 500; }
+.box.cur { box-shadow: inset 0 0 0 1.5px rgba(195,178,255,0.9); }
+.hid { position: absolute; opacity: 0; width: 1px; height: 1px; left: -10px; }
+.card { width: 100%; margin-top: 26px; border-radius: 16px; background: #141217; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.07); padding: 16px; text-align: left; min-height: 116px;
+  font-size: 16px; line-height: 23px; font-weight: 500; color: #F5F4F2; cursor: text; }
+.card .ph { color: #6F6A76; }
+.caret { display: inline-block; width: 1.5px; height: 19px; background: #C3B2FF; vertical-align: -3px; margin-left: 1px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.chat { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 18px 10px; gap: 14px; }
+.you { align-self: flex-end; max-width: 280px; background: #1B1920; border-radius: 18px 18px 4px 18px; padding: 11px 14px; font-size: 15px; line-height: 21px; font-weight: 500; }
+.ai { display: flex; gap: 10px; align-items: flex-start; } .ai img { width: 26px; height: 26px; margin-top: 2px; }
+.ai .q { font-size: 20px; line-height: 26px; font-weight: 500; letter-spacing: -0.015em; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0 36px; }
+.chip { height: 40px; padding: 0 16px; border-radius: 20px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.16); display: flex; align-items: center; font-size: 14px; font-weight: 600; cursor: pointer; }
+.chip.on { background: #F5F4F2; color: #15121B; box-shadow: none; }
+.dots { display: flex; gap: 5px; margin: 8px 0 0 36px; } .dots i { width: 6px; height: 6px; border-radius: 3px; background: #6F6A76; animation: dot 1s infinite; }
+.dots i:nth-child(2) { animation-delay: .15s; } .dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes dot { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+#footfx { position: absolute; left: 0; top: 0; width: 393px; filter: blur(16px); pointer-events: none; opacity: 0; transition: opacity 320ms; }
+#engine { position: absolute; left: 0; top: 0; width: 393px; border: 0; display: none; background: #000; }
+#end { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 14px; background: rgba(0,0,0,0.88); }
+#chrome { position: absolute; display: none; color: #6E6A75; font-size: 14px; font-weight: 600; }
+body.framed #chrome { display: block; }
+#chrome .restart { cursor: pointer; color: #6D28D9; }
+.sb { height: 47px; display: none; align-items: flex-end; justify-content: space-between; padding: 0 34px 8px 40px; font-size: 16px; font-weight: 650; position: absolute; left: 0; right: 0; top: 0; z-index: 5; pointer-events: none; }
+body.framed .sb { display: flex; }
+.hi { position: absolute; bottom: 8px; left: 129.5px; width: 134px; height: 5px; border-radius: 3px; background: #F5F4F2; opacity: .7; display: none; z-index: 5; }
+body.framed .hi { display: block; }
+</style></head>
+<body>
+<div id="chrome"><div style="display:flex;align-items:center;gap:10px"><img src="__MARK__" width="22" height="22" alt="">Design preview · Customer onboarding</div>
+  <div style="margin-top:6px;font-weight:500">Businesses and requests are illustrative. <span class="restart" id="restart">Restart</span></div></div>
+<div id="device"><div id="app">
+  <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+  <canvas id="footfx"></canvas>
+
+  <!-- 1 · Welcome -->
+  <section class="scr" id="s-welcome">
+    <div class="top"></div>
+    <div class="mid">
+      <img class="mark" src="__MARK__" alt="">
+      <div class="h1">Your to-do list,<br>handled.</div>
+      <div class="sub">Describe what needs doing. Review a local business's quote before choosing and paying.</div>
+      <div class="tiny">Serving the Eastside: Redmond, Bellevue, Kirkland, Sammamish and Issaquah.</div>
+    </div>
+    <div class="bot"><div class="slot"><div class="pill" data-go="s-create">Create an account</div></div>
+      <div class="foot">Already have an account? <b data-go="s-create">Sign in</b></div></div>
+  </section>
+
+  <!-- 2 · Create your account -->
+  <section class="scr" id="s-create">
+    <div class="top"><div class="back" data-go="s-welcome"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5F4F2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></div></div>
+    <div class="mid"><div class="h2">Create your account</div><div class="sub">Choose how you'd like to continue.</div></div>
+    <div class="bot">
+      <div class="row" data-go="s-phone"><span class="l"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B5AFBD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Continue with phone</span><Chev/></div>
+      <div class="row" data-go="s-phone"><span class="l"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B5AFBD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>Continue with email</span><Chev/></div>
+      <div class="row" data-go="s-phone"><span class="l"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B5AFBD" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Continue with Google</span><Chev/></div>
+      <div class="foot">Already have an account? <b data-go="s-phone">Sign in</b></div>
+    </div>
+  </section>
+
+  <!-- 3 · Phone -->
+  <section class="scr" id="s-phone">
+    <div class="top">Continue with phone<div class="back" data-go="s-create"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5F4F2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></div></div>
+    <div class="mid" id="phoneTap"><div class="sub" style="margin:0">Enter your U.S. phone number.</div><div class="big" id="phoneShow"></div>
+      <input class="hid" id="phoneIn" inputmode="numeric" autocomplete="tel-national" maxlength="10"><div class="link" id="phoneEx">Use an example number</div></div>
+    <div class="bot"><div class="slot"><div class="pill off" id="sendCode">Send verification code</div></div><div class="foot"></div></div>
+  </section>
+
+  <!-- 4 · Code -->
+  <section class="scr" id="s-code">
+    <div class="top">Continue with phone<div class="back" data-go="s-phone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5F4F2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></div></div>
+    <div class="mid" id="codeTap"><div class="sub" style="margin:0">Six-digit code</div><div class="boxes" id="boxes"></div>
+      <input class="hid" id="codeIn" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><div class="link" id="codeEx">Use the example code</div></div>
+    <div class="bot"><div class="slot"><div class="pill off" id="verify">Verify code</div></div><div class="foot" id="verifyNote"></div></div>
+  </section>
+
+  <!-- 5 · Tell us what needs doing -->
+  <section class="scr" id="s-home">
+    <div class="top"><img src="__MARK__" width="20" height="20" alt=""></div>
+    <div class="mid"><div class="h2">Tell us what needs doing</div><div class="sub">Describe it the way you'd text a neighbor.</div>
+      <div class="card" id="taskCard"><span class="ph">For example, deep clean my apartment this weekend</span></div>
+      <textarea class="hid" id="taskIn"></textarea><div class="link" id="taskEx">Use an example</div></div>
+    <div class="bot"><div class="slot"><div class="pill off" id="taskGo">Describe your task</div></div><div class="foot"></div></div>
+  </section>
+
+  <!-- 6 · One follow-up question -->
+  <section class="scr" id="s-ask">
+    <div class="top"><img src="__MARK__" width="20" height="20" alt=""><div class="back" data-go="s-home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5F4F2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></div></div>
+    <div class="chat"><div class="you" id="youSaid"></div>
+      <div class="ai"><img src="__MARK__" alt=""><div class="q">When do you need help?</div></div>
+      <div class="chips" id="chips"><div class="chip">As soon as possible</div><div class="chip">This week</div><div class="chip">I'm flexible</div></div>
+    </div>
+    <div class="bot" style="height:94px"></div>
+  </section>
+
+  <!-- 7–8 · Review and send: the v6 engine itself -->
+  <iframe id="engine" title="Review request" sandbox="allow-scripts allow-same-origin"></iframe>
+  <div id="end"><div class="h2">That's the flow</div><div class="sub" style="margin-top:0">Customer onboarding · design preview</div>
+    <div class="slot" style="width:240px;margin-top:10px"><div class="pill" id="again">Start again</div></div></div>
+  <div class="hi"></div>
+</div></div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id), lin = (t, a, d) => Math.min(1, Math.max(0, (t - a) / d));
+const CHEV = '<svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="#6F6A76" stroke-width="2" stroke-linecap="round"><path d="M2 2l6 6-6 6"/></svg>';
+document.querySelectorAll('Chev').forEach(n => { n.outerHTML = CHEV; });
+
+// ---- device: a framed phone on wide screens, the full screen on a phone ----------------------------------------------
+let s = 1, Hd = 852, insetTop = 47, insetBottom = 34;
+function fit() {
+  const framed = window.innerWidth >= 600; document.body.classList.toggle('framed', framed);
+  const dev = $('device');
+  if (framed) {
+    const h = Math.min(window.innerHeight - 120, 852 * 1.1); s = h / 852; Hd = 852;
+    Object.assign(dev.style, { width: 393 * s + 'px', height: 852 * s + 'px', left: (window.innerWidth - 393 * s) / 2 + 'px', top: (window.innerHeight - 852 * s) / 2 - 10 + 'px' });
+    Object.assign($('chrome').style, { left: '32px', top: '28px' }); insetTop = 47; insetBottom = 34;
+  } else {
+    s = window.innerWidth / 393; Hd = window.innerHeight / s;
+    Object.assign(dev.style, { width: '100%', height: '100%', left: 0, top: 0, borderRadius: 0 });
+    const probe = document.createElement('div'); probe.style.cssText = 'position:fixed;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom)'; document.body.append(probe);
+    const r = getComputedStyle(probe); insetTop = parseFloat(r.top) / s || 20; insetBottom = (parseFloat(r.bottom) || 0) / s; probe.remove();
+  }
+  Object.assign($('app').style, { height: Hd + 'px', transform: `scale(${s})` });
+  document.querySelectorAll('.scr').forEach(n => { n.style.paddingTop = (framed ? 47 : insetTop) + 'px'; n.style.paddingBottom = Math.max(insetBottom + 6, 27) + 'px'; });
+  Object.assign($('engine').style, { height: Hd + 'px' });
+  const fc = $('footfx'); fc.width = 393; fc.height = Math.round(Hd); fc.style.height = Hd + 'px';
+}
+
+// ---- navigation ------------------------------------------------------------------------------------------------------
+let cur = null;
+function go(id) {
+  if (cur) $(cur).classList.remove('on');
+  cur = id; $(id).classList.add('on');
+  if (id === 's-phone') { setTimeout(() => $('phoneIn').focus({ preventScroll: true }), 350); }
+  if (id === 's-code') { setTimeout(() => $('codeIn').focus({ preventScroll: true }), 350); }
+  if (id === 's-ask') ask();
+}
+document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) go(g.dataset.go); });
+
+// ---- phone ---------------------------------------------------------------------------------------------------------
+const fmtPhone = d => { const p = (d + '··········').slice(0, 10); return `(${p.slice(0, 3)}) ${p.slice(3, 6)}-${p.slice(6)}`; };
+function showPhone() {
+  const d = $('phoneIn').value.replace(/\D/g, '').slice(0, 10); $('phoneIn').value = d;
+  const f = fmtPhone(d); let shown = '', k = 0;
+  for (const ch of f) { if (/[·]/.test(ch)) { shown += `<span class="ph">0</span>`; } else if (/\d/.test(ch)) { shown += ch; k++; } else shown += (k < d.length || d.length === 10) ? ch : `<span class="ph">${ch}</span>`; }
+  $('phoneShow').innerHTML = shown; $('sendCode').classList.toggle('off', d.length !== 10);
+}
+$('phoneIn').addEventListener('input', showPhone); $('phoneTap').addEventListener('click', () => $('phoneIn').focus());
+$('phoneEx').addEventListener('click', e => { e.stopPropagation(); typeInto($('phoneIn'), '4255551234', showPhone); });
+$('sendCode').addEventListener('click', () => { $('codeIn').value = ''; showCode(); go('s-code'); });
+function typeInto(el, text, after, ms = 55) { el.value = ''; after(); [...text].forEach((c, i) => setTimeout(() => { el.value += c; after(); }, ms * (i + 1))); }
+
+// ---- code: verifying is a commitment, so the light rises ----------------------------------------------------------------
+function showCode() {
+  const d = $('codeIn').value.replace(/\D/g, '').slice(0, 6); $('codeIn').value = d;
+  $('boxes').innerHTML = [...Array(6)].map((_, i) => `<div class="box${i === d.length ? ' cur' : ''}">${d[i] || ''}</div>`).join('');
+  $('verify').classList.toggle('off', d.length !== 6);
+}
+$('codeIn').addEventListener('input', showCode); $('codeTap').addEventListener('click', () => $('codeIn').focus());
+$('codeEx').addEventListener('click', e => { e.stopPropagation(); typeInto($('codeIn'), '284913', showCode, 70); });
+$('verify').addEventListener('click', () => {
+  const p = $('verify'); p.classList.add('lit'); p.textContent = 'Verifying…'; $('codeIn').blur();
+  light.target = 0.85; $('footfx').style.opacity = 1;
+  setTimeout(() => { light.target = 0; p.classList.remove('lit'); go('s-home'); setTimeout(() => { p.textContent = 'Verify code'; $('footfx').style.opacity = 0; }, 400); }, 1500);
+});
+
+// ---- the foot light (v6's aurora, for commitments only) ----------------------------------------------------------------
+const fx = $('footfx').getContext('2d'), light = { g: 0, target: 0 };
+const PAL = [[88, 80, 236], [124, 58, 237], [99, 102, 241], [139, 92, 246], [167, 139, 250], [70, 110, 240]];
+const hash = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+function aurora(t, g) {
+  const B0 = Hd; fx.clearRect(0, 0, 393, Hd); if (g <= 0.002) return;
+  fx.globalCompositeOperation = 'lighter';
+  const foot = fx.createRadialGradient(196, B0 + 51, 20, 196, B0 + 51, 200 + 260 * g);
+  foot.addColorStop(0, `rgba(110,90,245,${0.75 * g})`); foot.addColorStop(0.45, `rgba(84,64,220,${0.32 * g})`); foot.addColorStop(1, 'rgba(84,64,220,0)');
+  fx.fillStyle = foot; fx.fillRect(0, 0, 393, Hd);
+  for (const [x, c, k] of [[0, '96,120,255', 1], [393, '168,120,255', 0.9]]) {
+    const cg = fx.createRadialGradient(x, B0, 0, x, B0, 220 + 120 * g); cg.addColorStop(0, `rgba(${c},${0.85 * g * k})`); cg.addColorStop(1, `rgba(${c},0)`);
+    fx.fillStyle = cg; fx.fillRect(0, 0, 393, Hd);
+  }
+  for (let i = 0; i < 7; i++) {
+    const u = ((t * (0.12 + 0.08 * hash(i + 300)) + hash(i + 330)) % 1);
+    const x = 393 * (0.06 + 0.88 * hash(i + 360)) + 24 * Math.sin(t * 0.4 + i), y = B0 + 31 - u * 260 * (0.4 + 0.6 * g);
+    const rw = 70 + 70 * hash(i + 390), a = 0.26 * g * Math.sin(Math.PI * u), [r, gg, b] = PAL[Math.floor(hash(i + 450) * PAL.length)];
+    const rg = fx.createRadialGradient(x, y, 0, x, y, rw); rg.addColorStop(0, `rgba(${r},${gg},${b},${a})`); rg.addColorStop(1, `rgba(${r},${gg},${b},0)`);
+    fx.fillStyle = rg; fx.fillRect(0, 0, 393, Hd);
+  }
+  fx.globalCompositeOperation = 'source-over';
+}
+(function tick() { light.g += (light.target - light.g) * 0.08; aurora(performance.now() / 1000, light.g); requestAnimationFrame(tick); })();
+
+// ---- the task ---------------------------------------------------------------------------------------------------------
+function showTask() {
+  const v = $('taskIn').value;
+  $('taskCard').innerHTML = v ? `${v.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}<span class="caret"></span>` : '<span class="ph">For example, deep clean my apartment this weekend</span>';
+  $('taskGo').classList.toggle('off', v.trim().length < 6);
+}
+$('taskIn').addEventListener('input', showTask); $('taskCard').addEventListener('click', () => $('taskIn').focus());
+$('taskEx').addEventListener('click', e => { e.stopPropagation(); typeInto($('taskIn'), 'Clean the gutters on my two-story house in Redmond', showTask, 28); });
+$('taskGo').addEventListener('click', () => { $('youSaid').textContent = $('taskIn').value.trim(); $('taskIn').blur(); go('s-ask'); });
+
+// ---- one follow-up question, then the review ---------------------------------------------------------------------------
+function ask() {
+  const chips = $('chips'); chips.style.opacity = 0; [...chips.children].forEach(c => c.classList.remove('on'));
+  const q = chips.previousElementSibling; q.style.opacity = 0;
+  const dots = document.createElement('div'); dots.className = 'dots'; dots.innerHTML = '<i></i><i></i><i></i>'; q.before(dots);
+  setTimeout(() => { dots.remove(); q.style.transition = chips.style.transition = 'opacity 320ms'; q.style.opacity = 1; setTimeout(() => { chips.style.opacity = 1; }, 200); }, 900);
+}
+$('chips').addEventListener('click', e => {
+  const c = e.target.closest('.chip'); if (!c) return; c.classList.add('on');
+  setTimeout(() => review(c.textContent), 450);
+});
+
+// ---- 7–8: review and send, run by the v6 engine ------------------------------------------------------------------------
+function review(when) {
+  const cfg = {
+    title: 'Review request', monogram: 'GC', toPrefix: '', payeeName: 'Two-story house · Redmond', headline: 'Gutter cleaning',
+    amount: 'Gutter cleaning', context: 'Nothing is booked until you approve it.',
+    rows: [['When', when], ['Where', 'Redmond, WA'], ['Quotes', 'Reviewed before you see them']],
+    label: 'Lift to send request', keepGoing: 'Keep going', releaseCaption: 'Release to send',
+    payingPre: 'Sending your request to ', payingName: 'local businesses',
+    successTitle: 'Request sent', successLine: 'Ready for quotes.', paidAt: '',
+    receipt: [['Request', 'Gutter cleaning'], ['When', when], ['Next', 'Local businesses quote it']],
+    insetTop: document.body.classList.contains('framed') ? 47 : insetTop, insetBottom: document.body.classList.contains('framed') ? 34 : insetBottom,
+    corner: 55, reduced: matchMedia('(prefers-reduced-motion: reduce)').matches, enabled: true, nonce: 'proto',
+  };
+  window.__ltpCfg = cfg;
+  const f = $('engine'); f.src = 'engine.html'; f.style.display = 'block';
+  $(cur).classList.remove('on'); cur = null;
+}
+window.__onEngine = raw => {
+  const m = JSON.parse(raw); const f = $('engine');
+  if (m.type === 'pay') setTimeout(() => f.contentWindow.__ltp.set({ status: 'confirmed' }), 1400);   // a simulated send
+  if (m.type === 'done') { $('end').style.display = 'flex'; }
+};
+function restart() {
+  $('engine').style.display = 'none'; $('engine').src = 'about:blank'; $('end').style.display = 'none';
+  ['phoneIn', 'codeIn', 'taskIn'].forEach(i => { $(i).value = ''; }); showPhone(); showCode(); showTask(); go('s-welcome');
+}
+$('again').addEventListener('click', restart); $('restart').addEventListener('click', restart);
+fit(); window.addEventListener('resize', fit); showPhone(); showCode(); showTask(); go('s-welcome');
+window.__go = go; window.__review = review;
+</script>
+</body></html>

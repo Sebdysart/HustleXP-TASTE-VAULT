@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>HustleXP · Customer onboarding (design preview, Onb-2)</title>
+<meta name="claude:search" content="A clickable phone prototype of a customer onboarding flow for a local-services app. Example requests type themselves on the welcome screen; you describe a task, pick when, add photos and an address while a request card fills up, then create an account and lift a white pill to send. Pure black screens, quiet type, light only at commitments. Also an app onboarding mockup or interactive UI prototype.">
+<style>
+@font-face { font-family: Manrope; src: url(__FONT__) format('truetype'); font-weight: 200 800; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { width: 100%; height: 100%; overflow: hidden; font-family: Manrope, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+body { background: #000; }
+body.framed { background: radial-gradient(120% 90% at 50% 38%, #F4F3F6 0%, #ECEBEF 55%, #E2E1E6 100%); }
+#device { position: absolute; overflow: hidden; background: #000; }
+body.framed #device { border-radius: 55px; box-shadow: 0 0 0 11px #050506, 0 0 0 14px #B9B9BE, 0 40px 80px -20px rgba(20,18,30,0.45); }
+#app { position: absolute; left: 0; top: 0; width: 393px; transform-origin: 0 0; overflow: hidden; background: #000; color: #F5F4F2; }
+.scr { position: absolute; inset: 0; display: flex; flex-direction: column; opacity: 0; pointer-events: none; transform: translateY(10px);
+  transition: opacity 340ms cubic-bezier(0.2,0,0,1), transform 340ms cubic-bezier(0.2,0,0,1); }
+.scr.on { opacity: 1; pointer-events: auto; transform: none; }
+.scr.out { transform: translateY(-10px); }
+.top { height: 44px; flex: none; display: flex; align-items: center; justify-content: center; position: relative; font-size: 13px; font-weight: 500; color: #8D8894; }
+.back { position: absolute; left: 10px; top: 0; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.dash { display: flex; gap: 5px; } .dash i { width: 18px; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.16); transition: background 320ms; }
+.dash i.done { background: #8D8894; } .dash i.cur { background: #F5F4F2; }
+.mid { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 24px; }
+.bot { flex: none; padding: 0 18px; }
+.h1 { font-size: 36px; line-height: 40px; font-weight: 500; letter-spacing: -0.035em; }
+.h2 { font-size: 28px; line-height: 34px; font-weight: 500; letter-spacing: -0.03em; }
+.sub { margin-top: 10px; font-size: 15px; line-height: 21px; font-weight: 500; color: #8D8894; max-width: 320px; }
+.row { height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 15px; font-weight: 500; cursor: pointer; }
+.row:first-child { border-top: 1px solid rgba(255,255,255,0.07); }
+.row .l { display: flex; align-items: center; gap: 14px; }
+.slot { border-radius: 29px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.16); padding: 4px; }
+.pill { height: 50px; border-radius: 25px; background: linear-gradient(180deg, #F7F6F9, #ECEAF0); color: #15121B; display: flex; align-items: center; justify-content: center; gap: 10px;
+  font-size: 16px; font-weight: 600; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.4); transition: opacity 220ms, box-shadow 320ms, background 320ms, transform 140ms; user-select: none; }
+.pill:active { transform: scale(0.98); }
+.pill.off { opacity: 0.4; pointer-events: none; }
+.pill.lit { background: linear-gradient(180deg, #EEF2FF, #DEE6FF);
+  box-shadow: 0 0 0 2px rgba(200,225,255,1), 0 0 6px 4px rgba(150,200,255,1), 0 0 18px 8px rgba(120,170,255,0.95), 0 0 40px 14px rgba(124,90,245,0.8), 0 0 80px 20px rgba(96,110,255,0.4); }
+.foot { margin-top: 12px; height: 40px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 500; color: #8D8894; }
+.foot b { color: #F5F4F2; font-weight: 700; cursor: pointer; }
+.link { margin-top: 16px; font-size: 13px; font-weight: 600; color: #C3B2FF; cursor: pointer; padding: 6px 10px; }
+.hid { position: absolute; opacity: 0; width: 1px; height: 1px; left: -10px; }
+.caret { display: inline-block; width: 1.5px; height: 18px; background: #C3B2FF; vertical-align: -3px; margin-left: 1px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* welcome: requests that type themselves */
+#stage { flex: 1; min-height: 130px; width: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end; gap: 12px; padding: 0 22px 22px 40px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 45%); mask-image: linear-gradient(180deg, transparent 0, #000 45%); }
+.bub { position: relative; flex: none; max-width: 286px; background: #1B1920; border-radius: 18px 18px 4px 18px; padding: 12px 15px; font-size: 16px; line-height: 22px; font-weight: 500; text-align: left; cursor: pointer; transition: opacity 400ms; }
+.bub.old { opacity: 0.42; }
+.stk { position: absolute; left: -16px; top: -14px; width: 34px; height: 34px; border-radius: 17px; background: #0C0B0E; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center; transform: scale(0); }
+.hint { align-self: center; text-align: center; font-size: 12.5px; font-weight: 500; color: #6F6A76; margin-top: -8px; height: 18px; transition: opacity 300ms; }
+.wel { padding: 6px 24px 0; text-align: center; }
+.cslot { flex: none; width: 100%; }
+
+/* the request card: one object that rides through the whole flow */
+#req { position: absolute; left: 0; top: 0; z-index: 4; border-radius: 16px; background: #141217; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08); padding: 16px; text-align: left; touch-action: none; will-change: transform; opacity: 0; }
+#req .rl { display: flex; justify-content: space-between; align-items: center; height: 0; overflow: hidden; opacity: 0; font-size: 12px; font-weight: 600; color: #6F6A76; transition: height 320ms cubic-bezier(0.2,0,0,1), opacity 320ms, margin 320ms; }
+#req.compact .rl { height: 22px; opacity: 1; margin-bottom: 2px; }
+#req .rt { font-size: 16px; line-height: 23px; font-weight: 500; min-height: 84px; transition: min-height 320ms cubic-bezier(0.2,0,0,1), font-size 320ms; cursor: text; }
+#req.compact .rt { min-height: 0; font-size: 15px; line-height: 21px; cursor: grab; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+#req .rt .ph { color: #6F6A76; }
+#req .rr { display: flex; align-items: center; justify-content: space-between; height: 38px; margin-top: 0; border-top: 1px solid rgba(255,255,255,0.07); font-size: 14px; font-weight: 500; }
+#req .rr:first-child { margin-top: 10px; }
+#req .rr .k { color: #8D8894; } #req .rr .v { display: flex; gap: 4px; align-items: center; }
+#req .rr .v img, #req .rr .v span.th { width: 24px; height: 24px; border-radius: 6px; object-fit: cover; display: block; background-size: cover; }
+#ring { opacity: 0; transition: opacity 300ms; }
+.flyer { position: absolute; z-index: 6; transform-origin: 0 0; pointer-events: none; }
+
+/* steps */
+.ask { padding: 0 24px; text-align: center; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 22px; }
+.chip { height: 42px; padding: 0 17px; border-radius: 21px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.16); display: flex; align-items: center; font-size: 14px; font-weight: 600; cursor: pointer; transition: transform 140ms, background 200ms, color 200ms; }
+.chip:active { transform: scale(0.96); } .chip.on { background: #F5F4F2; color: #15121B; box-shadow: none; }
+.tiles { display: flex; gap: 10px; margin-top: 22px; justify-content: center; }
+.tile { width: 96px; height: 96px; border-radius: 16px; flex: none; background-size: cover; background-position: center; position: relative; }
+.tile.add { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.tile.ph { background: #0C0B0E; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06); }
+.tile .ex { position: absolute; left: 6px; bottom: 6px; font-size: 10.5px; font-weight: 700; color: #F5F4F2; background: rgba(0,0,0,0.55); border-radius: 6px; padding: 2px 6px; }
+.field { width: 100%; margin-top: 22px; height: 56px; border-radius: 16px; background: #141217; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08); display: flex; align-items: center; gap: 10px; padding: 0 16px; font-size: 16px; font-weight: 500; text-align: left; cursor: text; }
+.field .ph { color: #6F6A76; }
+.sug { width: 100%; margin-top: 8px; height: 56px; border-radius: 16px; display: flex; align-items: center; gap: 12px; padding: 0 16px; text-align: left; cursor: pointer; opacity: 0; transform: translateY(-6px); transition: opacity 260ms, transform 260ms cubic-bezier(0.2,0,0,1); pointer-events: none; }
+.sug.on { opacity: 1; transform: none; pointer-events: auto; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.07); }
+.sug .a { font-size: 15px; font-weight: 600; } .sug .b { font-size: 12.5px; font-weight: 500; color: #8D8894; margin-top: 1px; }
+.big { font-size: 36px; font-weight: 500; letter-spacing: -0.03em; margin-top: 12px; }
+.big .ph { color: #3A3740; }
+.boxes { display: flex; gap: 8px; margin-top: 16px; }
+.box { width: 44px; height: 56px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 500; transition: box-shadow 200ms; }
+.box.cur { box-shadow: inset 0 0 0 1.5px rgba(195,178,255,0.9); }
+#footfx { position: absolute; left: 0; top: 0; width: 393px; filter: blur(16px); pointer-events: none; opacity: 0; transition: opacity 320ms; z-index: 3; }
+#engine { position: absolute; left: 0; top: 0; width: 393px; border: 0; display: none; background: #000; opacity: 0; transition: opacity 420ms cubic-bezier(0.2,0,0,1); z-index: 7; }
+#end { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 14px; background: rgba(0,0,0,0.88); z-index: 8; }
+#chrome { position: absolute; display: none; color: #6E6A75; font-size: 14px; font-weight: 600; }
+body.framed #chrome { display: block; }
+#chrome .restart { cursor: pointer; color: #6D28D9; }
+.sb { height: 47px; display: none; align-items: flex-end; justify-content: space-between; padding: 0 34px 8px 40px; font-size: 16px; font-weight: 650; position: absolute; left: 0; right: 0; top: 0; z-index: 9; pointer-events: none; }
+body.framed .sb { display: flex; }
+.hi { position: absolute; bottom: 8px; left: 129.5px; width: 134px; height: 5px; border-radius: 3px; background: #F5F4F2; opacity: .7; display: none; z-index: 9; }
+body.framed .hi { display: block; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style></head>
+<body>
+<div id="chrome"><div style="display:flex;align-items:center;gap:10px"><img src="__MARK__" width="22" height="22" alt="">Design preview · Customer onboarding, round Onb-2</div>
+  <div style="margin-top:6px;font-weight:500">Businesses, requests and photos are illustrative. <span class="restart" id="restart">Restart</span> · <a href="onb1.html" style="color:#6D28D9;text-decoration:none">See Onb-1</a></div></div>
+<div id="device"><div id="app">
+  <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+  <canvas id="footfx"></canvas>
+
+  <!-- 1 · Welcome: describe the task first -->
+  <section class="scr" id="s-welcome" data-mode="compose">
+    <div class="top"><img src="__MARK__" width="22" height="22" alt=""></div>
+    <div id="stage"></div>
+    <div class="hint" id="hint">Tap one to try it</div>
+    <div class="wel"><div class="h1">Your to-do list,<br>handled.</div>
+      <div class="sub" style="margin-left:auto;margin-right:auto">Describe what needs doing. Review a local business's quote before choosing and paying.</div></div>
+    <div style="padding:18px 18px 0"><div class="cslot" id="slot-welcome" style="height:116px"></div></div>
+    <textarea class="hid" id="taskIn" aria-label="Describe your task"></textarea>
+    <div class="bot" style="margin-top:16px"><div class="slot"><div class="pill off" id="taskGo">Describe your task</div></div>
+      <div class="foot">Already have an account? <b id="signIn">Sign in</b></div></div>
+  </section>
+
+  <!-- 2 · When -->
+  <section class="scr" id="s-when" data-mode="compact" data-step="0">
+    <div class="top"><div class="back" data-back="s-welcome"></div><div class="dash"></div></div>
+    <div style="padding:8px 18px 0"><div class="cslot"></div></div>
+    <div class="mid"><div class="h2">When do you need help?</div>
+      <div class="chips" id="whenChips"><div class="chip">As soon as possible</div><div class="chip">This week</div><div class="chip">I'm flexible</div></div></div>
+    <div class="bot" style="height:106px"></div>
+  </section>
+
+  <!-- 3 · Photos -->
+  <section class="scr" id="s-photos" data-mode="compact" data-step="1">
+    <div class="top"><div class="back" data-back="s-when"></div><div class="dash"></div></div>
+    <div style="padding:8px 18px 0"><div class="cslot"></div></div>
+    <div class="mid"><div class="h2">Add photos</div><div class="sub">Optional. They help businesses see the job.</div>
+      <div class="tiles" id="tiles"></div><input type="file" class="hid" id="fileIn" accept="image/*" multiple>
+      <div class="link" id="photoEx">Use example photos</div></div>
+    <div class="bot"><div class="slot"><div class="pill off" id="photoGo">Continue</div></div><div class="foot"><b id="photoSkip" style="color:#8D8894;font-weight:600">Skip for now</b></div></div>
+  </section>
+
+  <!-- 4 · Service address -->
+  <section class="scr" id="s-where" data-mode="compact" data-step="2">
+    <div class="top"><div class="back" data-back="s-photos"></div><div class="dash"></div></div>
+    <div style="padding:8px 18px 0"><div class="cslot"></div></div>
+    <div class="mid" style="justify-content:flex-start;padding-top:10px"><div class="h2">Service address</div><div class="sub">Where's the job?</div>
+      <div class="field" id="addrTap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8D8894" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span id="addrShow"></span></div>
+      <input class="hid" id="addrIn" autocomplete="street-address" aria-label="Service address">
+      <div class="sug" id="sug"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C3B2FF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <div><div class="a" id="sugA"></div><div class="b">Use this address</div></div></div>
+      <div class="link" id="addrEx">Use an example address</div></div>
+    <div class="bot"><div class="slot"><div class="pill off" id="addrGo">Continue</div></div><div class="foot"></div></div>
+  </section>
+
+  <!-- 5 · Save: sign-up comes after the task -->
+  <section class="scr" id="s-save" data-mode="compact" data-step="3">
+    <div class="top"><div class="back" data-back="s-where"></div><div class="dash"></div></div>
+    <div style="padding:8px 18px 0"><div class="cslot"></div></div>
+    <div class="mid"><div class="h2">Save your request</div><div class="sub">Create an account to send it.</div></div>
+    <div class="bot">
+      <div class="row" data-go="s-phone"><span class="l"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B5AFBD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Continue with phone</span><i class="chev"></i></div>
+      <div class="row" data-go="s-phone"><span class="l"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B5AFBD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>Continue with email</span><i class="chev"></i></div>
+      <div class="row" data-go="s-phone"><span class="l"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B5AFBD" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Continue with Google</span><i class="chev"></i></div>
+      <div class="foot">Already have an account? <b data-go="s-phone">Sign in</b></div>
+    </div>
+  </section>
+
+  <!-- 6 · Phone -->
+  <section class="scr" id="s-phone" data-mode="compact" data-step="3">
+    <div class="top"><div class="back" data-back="s-save"></div><div class="dash"></div></div>
+    <div style="padding:8px 18px 0"><div class="cslot"></div></div>
+    <div class="mid" id="phoneTap"><div class="sub" style="margin:0">Enter your U.S. phone number.</div><div class="big" id="phoneShow"></div>
+      <input class="hid" id="phoneIn" inputmode="numeric" autocomplete="tel-national" maxlength="10" aria-label="Phone number"><div class="link" id="phoneEx">Use an example number</div></div>
+    <div class="bot"><div class="slot"><div class="pill off" id="sendCode">Send verification code</div></div><div class="foot"></div></div>
+  </section>
+
+  <!-- 7 · Code: each digit closes the ring on the card; verifying is a commitment, so the light rises -->
+  <section class="scr" id="s-code" data-mode="compact" data-step="3">
+    <div class="top"><div class="back" data-back="s-phone"></div><div class="dash"></div></div>
+    <div style="padding:8px 18px 0"><div class="cslot"></div></div>
+    <div class="mid" id="codeTap"><div class="sub" style="margin:0">Six-digit code</div><div class="boxes" id="boxes"></div>
+      <input class="hid" id="codeIn" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Six-digit code"><div class="link" id="codeEx">Use the example code</div></div>
+    <div class="bot"><div class="slot"><div class="pill off" id="verify">Verify code</div></div><div class="foot"></div></div>
+  </section>
+
+  <div id="req" class="compose"><div class="rl"><span>Your request</span>
+      <svg id="ring" width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+        <circle id="ringP" cx="11" cy="11" r="9" fill="none" stroke="#C3B2FF" stroke-width="2" stroke-linecap="round" stroke-dasharray="56.55" stroke-dashoffset="56.55" transform="rotate(-90 11 11)" style="transition:stroke-dashoffset 260ms cubic-bezier(0.2,0,0,1)"/>
+        <path d="M8 10.5V9.3a3 3 0 0 1 6 0v1.2M7.5 10.5h7v4.5h-7z" fill="none" stroke="#8D8894" stroke-width="1.3" stroke-linejoin="round"/></svg></div>
+    <div class="rt" id="rt"></div><div id="rows"></div></div>
+
+  <iframe id="engine" title="Review request" sandbox="allow-scripts allow-same-origin"></iframe>
+  <div id="end"><div class="h2">That's the flow</div><div class="sub" style="margin-top:0">Customer onboarding · round Onb-2</div>
+    <div class="slot" style="width:240px;margin-top:10px"><div class="pill" id="again">Start again</div></div></div>
+  <div class="hi"></div>
+</div></div>
+<script>
+{
+'use strict';
+const $ = id => document.getElementById(id), CB = 'cubic-bezier(0.2,0,0,1)';
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = v => v.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const CHEV = '<svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="#6F6A76" stroke-width="2" stroke-linecap="round"><path d="M2 2l6 6-6 6"/></svg>';
+const BACK = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5F4F2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+document.querySelectorAll('.chev').forEach(n => { n.outerHTML = CHEV; });
+document.querySelectorAll('.back').forEach(n => { n.innerHTML = BACK; });
+const ic = d => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9C3D1" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const EX = [
+  { t: 'Clean the gutters on my two-story house', h: 'Gutter cleaning', m: 'GC', i: ic('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M2 11h20"/>') },
+  { t: 'Assemble a dresser that came flat-packed', h: 'Furniture assembly', m: 'FA', i: ic('<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>') },
+  { t: 'Mount a 65-inch TV above the fireplace', h: 'TV mounting', m: 'TV', i: ic('<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>') },
+  { t: 'Move a couch up to the second floor', h: 'Moving help', m: 'MH', i: ic('<path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/><path d="M5 18v2M19 18v2"/>') },
+];
+
+// ---- device: a framed phone on wide screens, the full screen on a phone ----------------------------------------------
+let s = 1, Hd = 852, insetTop = 47, insetBottom = 34, framed = false;
+function fit() {
+  framed = window.innerWidth >= 600; document.body.classList.toggle('framed', framed);
+  const dev = $('device');
+  if (framed) {
+    const vid = /video/.test(location.search), h = vid ? window.innerHeight - 300 : Math.min(window.innerHeight - 120, 852 * 1.1); s = h / 852; Hd = 852;
+    if (vid) Object.assign($('chrome').style, { transform: 'scale(2.1)', transformOrigin: '0 0' });
+    Object.assign(dev.style, { width: 393 * s + 'px', height: 852 * s + 'px', left: (window.innerWidth - 393 * s) / 2 + 'px', top: (window.innerHeight - 852 * s) / 2 - 10 + 'px', borderRadius: '' });
+    Object.assign($('chrome').style, vid ? { left: '64px', top: '56px' } : { left: '32px', top: '28px' }); insetTop = 47; insetBottom = 34;
+    if (vid) dev.style.top = (window.innerHeight - 852 * s) / 2 + 70 + 'px';
+  } else {
+    s = window.innerWidth / 393; Hd = window.innerHeight / s;
+    Object.assign(dev.style, { width: '100%', height: '100%', left: 0, top: 0, borderRadius: 0 });
+    const probe = document.createElement('div'); probe.style.cssText = 'position:fixed;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom)'; document.body.append(probe);
+    const r = getComputedStyle(probe); insetTop = parseFloat(r.top) / s || 20; insetBottom = (parseFloat(r.bottom) || 0) / s; probe.remove();
+  }
+  Object.assign($('app').style, { height: Hd + 'px', transform: `scale(${s})` });
+  document.querySelectorAll('.scr').forEach(n => { n.style.paddingTop = (framed ? 47 : insetTop) + 'px'; n.style.paddingBottom = Math.max(insetBottom + 6, 24) + 'px'; });
+  $('engine').style.height = Hd + 'px';
+  const fc = $('footfx'); fc.width = 393; fc.height = Math.round(Hd); fc.style.height = Hd + 'px';
+}
+const rectIn = el => { const a = $('app').getBoundingClientRect(), r = el.getBoundingClientRect(); return { x: (r.left - a.left) / s, y: (r.top - a.top) / s, w: r.width / s, h: r.height / s }; };
+
+// ---- the request card: a spring follows the active screen's slot, and it can be pulled around ---------------------------
+const req = $('req'), card = { x: 18, y: 500, w: 357, vx: 0, vy: 0, vw: 0, dx: 0, dy: 0, shown: false };
+let slot = null;
+function cardTick(dt) {
+  if (!slot) return;
+  const r = rectIn(slot), tx = r.x + card.dx, ty = r.y + card.dy, tw = r.w;
+  if (!card.shown || reduced) { card.x = tx; card.y = ty; card.w = tw; card.vx = card.vy = card.vw = 0; }
+  else {
+    const k = 230, c = 24;
+    for (const [p, v, t] of [['x', 'vx', tx], ['y', 'vy', ty], ['w', 'vw', tw]]) { card[v] += ((t - card[p]) * k - card[v] * c) * dt; card[p] += card[v] * dt; }
+  }
+  req.style.transform = `translate(${card.x}px, ${card.y}px)`; req.style.width = card.w + 'px';
+  const hh = req.offsetHeight; document.querySelectorAll('.cslot').forEach(n => { n.style.height = (n.closest('.scr').dataset.mode === 'compose' ? Math.max(116, hh) : hh) + 'px'; });
+}
+let drag = null;
+req.addEventListener('pointerdown', e => { if (!req.classList.contains('compact')) return; drag = { x: e.clientX, y: e.clientY }; req.setPointerCapture(e.pointerId); req.style.cursor = 'grabbing'; });
+req.addEventListener('pointermove', e => { if (!drag) return; const k = 0.38 / s; card.dx = (e.clientX - drag.x) * k; card.dy = (e.clientY - drag.y) * k; });
+const endDrag = () => { if (!drag) return; drag = null; card.dx = card.dy = 0; req.style.cursor = ''; };
+req.addEventListener('pointerup', endDrag); req.addEventListener('pointercancel', endDrag);
+req.addEventListener('click', () => { if (!req.classList.contains('compact')) $('taskIn').focus({ preventScroll: true }); });
+
+function growCard(fn) {   // change the card's content and ease its height instead of jumping
+  const h0 = req.offsetHeight; fn(); const h1 = req.offsetHeight;
+  if (!reduced && h0 !== h1) req.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 380, easing: CB });
+}
+const state = { task: '', ex: null, when: '', photos: [], where: '' };
+function setRow(key, label, html) {
+  let r = $('rows').querySelector(`[data-k="${key}"]`);
+  growCard(() => { if (!r) { r = document.createElement('div'); r.className = 'rr'; r.dataset.k = key; r.innerHTML = `<span class="k">${label}</span><span class="v"></span>`; $('rows').append(r); } r.querySelector('.v').innerHTML = html; });
+  return r;
+}
+function fly(fromEl, toEl, html, styles, left) {   // a copy leaves what you tapped and lands in the card
+  if (reduced) return Promise.resolve();
+  const f = rectIn(fromEl), t = rectIn(toEl), n = document.createElement('div'); n.className = 'flyer'; n.innerHTML = html;
+  Object.assign(n.style, { left: f.x + 'px', top: f.y + 'px', width: f.w + 'px', height: f.h + 'px' }, styles || {}); $('app').append(n);
+  const sc = left ? 1 : Math.min(1.2, t.h / f.h), dx = left ? t.x - 15 - f.x : t.x + t.w - f.w * sc - f.x, dy = left ? t.y - 12 - f.y : t.y - f.y;
+  const a = n.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${dx * 0.55}px, ${dy * 0.5 - 46}px) scale(${(1 + sc) / 2})`, opacity: 1, offset: 0.5 },
+    { transform: `translate(${dx}px, ${dy}px) scale(${sc})`, opacity: 0.0 }], { duration: 640, easing: CB });
+  return a.finished.then(() => n.remove());
+}
+const settle = el => { if (!reduced) el.animate([{ opacity: 0, transform: 'scale(0.85)' }, { opacity: 1, transform: 'scale(1.06)', offset: 0.6 }, { opacity: 1, transform: 'none' }], { duration: 420, easing: CB }); };
+
+// ---- navigation --------------------------------------------------------------------------------------------------------
+let cur = null;
+const STEPS = 4;
+function go(id) {
+  const prev = cur;
+  if (prev) { $(prev).classList.remove('on'); }
+  cur = id; const sc = $(id); sc.classList.add('on');
+  slot = sc.querySelector('.cslot'); req.classList.toggle('compact', sc.dataset.mode === 'compact');
+  if (!card.shown) { cardTick(0); req.style.transition = 'opacity 420ms'; req.style.opacity = 1; card.shown = true; }
+  const st = sc.dataset.step; if (st !== undefined) sc.querySelector('.dash').innerHTML = [...Array(STEPS)].map((_, i) => `<i class="${i < st ? 'done' : i == st ? 'cur' : ''}"></i>`).join('');
+  $('ring').style.opacity = st == 3 ? 1 : 0;
+  if (id === 's-welcome') exStart(); else exStop();
+  if (id === 's-when') [...$('whenChips').children].forEach(c => c.classList.toggle('on', c.textContent === state.when));
+  if (id === 's-photos') drawTiles();
+  if (id === 's-where') setTimeout(() => $('addrIn').focus({ preventScroll: true }), 380);
+  if (id === 's-phone') setTimeout(() => $('phoneIn').focus({ preventScroll: true }), 380);
+  if (id === 's-code') setTimeout(() => $('codeIn').focus({ preventScroll: true }), 380);
+}
+document.addEventListener('click', e => { const g = e.target.closest('[data-go]'), b = e.target.closest('[data-back]'); if (g) go(g.dataset.go); if (b) go(b.dataset.back); });
+
+// ---- welcome: example requests type themselves; tap one to use it -------------------------------------------------------
+let exI = 0, exTimer = 0, exOn = false, typing = 0;
+function exStart() { if (exOn || state.task) return; exOn = true; $('hint').style.opacity = 1; exStep(); }
+function exStop() { exOn = false; clearTimeout(exTimer); clearInterval(typing); }
+function exStep() {
+  if (!exOn) return; const e = EX[exI++ % EX.length], st = $('stage');
+  const before = [...st.children].map(n => [n, n.getBoundingClientRect().top]);
+  const b = document.createElement('div'); b.className = 'bub'; b.dataset.i = EX.indexOf(e);
+  b.innerHTML = `<span class="stk">${e.i}</span><span class="bt"></span><span class="caret"></span>`; st.append(b);
+  before.forEach(([n, top]) => { n.classList.add('old'); const d = (top - n.getBoundingClientRect().top) / s; if (!reduced) n.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 520, easing: CB }); });
+  while (st.children.length > 4) st.firstElementChild.remove();
+  if (!reduced) b.animate([{ opacity: 0, transform: 'translateY(16px) scale(0.96)' }, { opacity: 1, transform: 'none' }], { duration: 460, easing: CB });
+  let k = 0; const bt = b.querySelector('.bt');
+  clearInterval(typing);
+  typing = setInterval(() => {
+    k++; bt.textContent = e.t.slice(0, k);
+    if (k >= e.t.length) {
+      clearInterval(typing); b.querySelector('.caret').remove();
+      const stk = b.querySelector('.stk');
+      if (reduced) stk.style.transform = 'none';
+      else stk.animate([{ transform: 'scale(0) rotate(-24deg)' }, { transform: 'scale(1.18) rotate(8deg)', offset: 0.55 }, { transform: 'scale(0.94) rotate(-3deg)', offset: 0.8 }, { transform: 'scale(1) rotate(0)' }], { duration: 560, easing: 'ease-out', fill: 'forwards' });
+    }
+  }, reduced ? 1 : 30);
+  exTimer = setTimeout(exStep, 700 + e.t.length * 30 + 2100);
+}
+$('stage').addEventListener('click', ev => {
+  const b = ev.target.closest('.bub'); if (!b) return; const e = EX[+b.dataset.i]; exStop();
+  fly(b, $('rt'), `<div style="background:#1B1920;border-radius:18px 18px 4px 18px;padding:12px 15px;font-size:16px;line-height:22px;font-weight:500;height:100%">${esc(e.t)}</div>`, null, true)
+    .then(() => { $('taskIn').value = e.t; state.ex = e; showTask(); settle($('rt')); });
+  b.style.opacity = 0.15; $('hint').style.opacity = 0;
+});
+function showTask() {
+  const v = $('taskIn').value; state.task = v.trim();
+  if (state.ex && v !== state.ex.t) state.ex = null;
+  $('rt').innerHTML = v ? `${esc(v)}${req.classList.contains('compact') ? '' : '<span class="caret"></span>'}` : '<span class="ph">For example, deep clean my apartment this weekend</span>';
+  $('taskGo').classList.toggle('off', state.task.length < 6);
+  if (state.task) { exStop(); $('hint').style.opacity = 0; }
+}
+$('taskIn').addEventListener('input', showTask);
+$('taskIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('taskGo').click(); } });
+$('taskGo').addEventListener('click', () => { $('taskIn').blur(); go('s-when'); showTask(); });
+$('signIn').addEventListener('click', () => go('s-phone'));
+
+// ---- when ---------------------------------------------------------------------------------------------------------------
+$('whenChips').addEventListener('click', e => {
+  const c = e.target.closest('.chip'); if (!c) return;
+  [...$('whenChips').children].forEach(x => x.classList.toggle('on', x === c)); state.when = c.textContent;
+  const row = setRow('when', 'When', `<span style="opacity:0">${esc(state.when)}</span>`), v = row.querySelector('.v span');
+  setTimeout(() => fly(c, v, `<div style="height:42px;padding:0 17px;border-radius:21px;background:#F5F4F2;color:#15121B;display:flex;align-items:center;font-size:14px;font-weight:600;white-space:nowrap">${esc(state.when)}</div>`)
+    .then(() => { v.style.opacity = 1; settle(v); setTimeout(() => go('s-photos'), 260); }), 140);
+});
+
+// ---- photos: your own, or two illustrated examples ------------------------------------------------------------------------
+const svgUri = s0 => 'data:image/svg+xml;utf8,' + encodeURIComponent(s0);
+const EXPH = [
+  svgUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#2B2A30"/><rect y="62" width="96" height="34" fill="#232227"/><path d="M8 52L48 24l40 28z" fill="#3A3940"/><rect x="14" y="52" width="68" height="34" fill="#34333A"/><rect x="10" y="50" width="76" height="4" rx="2" fill="#56545E"/><path d="M14 54c8 3 14-2 20 1M50 53c6 3 12-1 18 2" stroke="#6E6A57" stroke-width="2.5" fill="none"/><rect x="80" y="54" width="3" height="30" fill="#56545E"/><rect x="40" y="64" width="16" height="22" fill="#28272C"/></svg>'),
+  svgUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#2E2D33"/><path d="M0 30h96v14H0z" fill="#4A4852"/><path d="M0 44h96" stroke="#5E5C66" stroke-width="3"/><g fill="#6F6B55"><ellipse cx="18" cy="38" rx="7" ry="3"/><ellipse cx="34" cy="36" rx="6" ry="3" transform="rotate(-18 34 36)"/><ellipse cx="57" cy="39" rx="8" ry="3"/><ellipse cx="76" cy="37" rx="6" ry="3" transform="rotate(14 76 37)"/></g><path d="M0 30L48 6l48 24" fill="#3B3A41"/></svg>'),
+];
+function drawTiles() {
+  const t = $('tiles'), p = state.photos;
+  t.innerHTML = p.map((u, i) => `<div class="tile" style="background-image:url('${u.url}')">${u.ex ? '<span class="ex">Example</span>' : ''}</div>`).join('') +
+    (p.length < 3 ? `<div class="tile add" id="addTile" role="button" aria-label="Add photos"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B5AFBD" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>` : '') +
+    [...Array(Math.max(0, 2 - p.length))].map(() => '<div class="tile ph"></div>').join('');
+  $('photoGo').classList.toggle('off', !p.length); $('photoEx').style.visibility = p.length ? 'hidden' : 'visible';
+  const add = $('addTile'); if (add) add.onclick = () => $('fileIn').click();
+}
+function addPhotos(list) { list.forEach(u => { if (state.photos.length < 3) state.photos.push(u); }); drawTiles(); [...$('tiles').children].slice(0, state.photos.length).slice(-list.length).forEach(settle); }
+$('fileIn').addEventListener('change', e => { addPhotos([...e.target.files].filter(f => f.type.startsWith('image/')).map(f => ({ url: URL.createObjectURL(f) }))); e.target.value = ''; });
+$('photoEx').addEventListener('click', () => addPhotos(EXPH.map(url => ({ url, ex: true }))));
+const thumbs = () => state.photos.map(u => `<span class="th" style="background-image:url('${u.url}')"></span>`).join('');
+$('photoGo').addEventListener('click', () => {
+  const row = setRow('photos', 'Photos', `<span style="display:flex;gap:4px;opacity:0">${thumbs()}</span>`), v = row.querySelector('.v > span');
+  const tiles = [...$('tiles').querySelectorAll('.tile:not(.add):not(.ph)')], ths = [...v.children];
+  Promise.all(tiles.map((tl, i) => new Promise(r => setTimeout(() => fly(tl, ths[i], `<div style="width:96px;height:96px;border-radius:16px;background:url('${state.photos[i].url}') center/cover"></div>`).then(r), i * 90))))
+    .then(() => { v.style.opacity = 1; settle(v); setTimeout(() => go('s-where'), 260); });
+});
+$('photoSkip').addEventListener('click', () => { const r = $('rows').querySelector('[data-k="photos"]'); if (r) growCard(() => r.remove()); state.photos = []; go('s-where'); });
+
+// ---- service address ------------------------------------------------------------------------------------------------------
+function showAddr() {
+  const v = $('addrIn').value; $('addrShow').innerHTML = v ? esc(v) + '<span class="caret"></span>' : '<span class="ph">Street, city or ZIP</span>';
+  const ok = v.trim().length >= 5; $('addrGo').classList.toggle('off', !ok);
+  $('sugA').textContent = v.trim(); $('sug').classList.toggle('on', ok); $('addrEx').style.visibility = v ? 'hidden' : 'visible';
+}
+$('addrIn').addEventListener('input', showAddr); $('addrTap').addEventListener('click', () => $('addrIn').focus({ preventScroll: true }));
+function typeInto(el, text, after, ms = 55) { el.value = ''; after(); [...text].forEach((c, i) => setTimeout(() => { el.value += c; after(); }, ms * (i + 1))); }
+$('addrEx').addEventListener('click', () => typeInto($('addrIn'), 'Redmond, WA 98052', showAddr, 45));
+function useAddr(from) {
+  state.where = $('addrIn').value.trim(); $('addrIn').blur();
+  const row = setRow('where', 'Where', `<span style="opacity:0">${esc(state.where)}</span>`), v = row.querySelector('.v span');
+  fly(from, v, `<div style="font-size:15px;font-weight:600;white-space:nowrap;padding:18px 16px">${esc(state.where)}</div>`).then(() => { v.style.opacity = 1; settle(v); setTimeout(() => go('s-save'), 260); });
+}
+$('sug').addEventListener('click', () => useAddr($('sug'))); $('addrGo').addEventListener('click', () => useAddr($('addrTap')));
+
+// ---- phone --------------------------------------------------------------------------------------------------------------
+const fmtPhone = d => { const p = (d + '··········').slice(0, 10); return `(${p.slice(0, 3)}) ${p.slice(3, 6)}-${p.slice(6)}`; };
+function showPhone() {
+  const d = $('phoneIn').value.replace(/\D/g, '').slice(0, 10); $('phoneIn').value = d;
+  let shown = '', k = 0;
+  for (const ch of fmtPhone(d)) { if (ch === '·') shown += '<span class="ph">0</span>'; else if (/\d/.test(ch)) { shown += ch; k++; } else shown += (k < d.length || d.length === 10) ? ch : `<span class="ph">${ch}</span>`; }
+  $('phoneShow').innerHTML = shown; $('sendCode').classList.toggle('off', d.length !== 10);
+}
+$('phoneIn').addEventListener('input', showPhone); $('phoneTap').addEventListener('click', () => $('phoneIn').focus({ preventScroll: true }));
+$('phoneEx').addEventListener('click', e => { e.stopPropagation(); typeInto($('phoneIn'), '4255551234', showPhone); });
+$('sendCode').addEventListener('click', () => { $('codeIn').value = ''; showCode(); go('s-code'); });
+
+// ---- code -----------------------------------------------------------------------------------------------------------------
+let lastLen = 0;
+function showCode() {
+  const d = $('codeIn').value.replace(/\D/g, '').slice(0, 6); $('codeIn').value = d;
+  $('boxes').innerHTML = [...Array(6)].map((_, i) => `<div class="box${i === d.length ? ' cur' : ''}">${d[i] || ''}</div>`).join('');
+  if (d.length > lastLen && !reduced) { const b = $('boxes').children[d.length - 1]; b.animate([{ transform: 'scale(0.86)' }, { transform: 'scale(1.06)', offset: 0.6 }, { transform: 'none' }], { duration: 300, easing: CB }); }
+  lastLen = d.length; $('ringP').style.strokeDashoffset = 56.55 * (1 - d.length / 6);
+  $('verify').classList.toggle('off', d.length !== 6);
+}
+$('codeIn').addEventListener('input', showCode); $('codeTap').addEventListener('click', () => $('codeIn').focus({ preventScroll: true }));
+$('codeEx').addEventListener('click', e => { e.stopPropagation(); typeInto($('codeIn'), '284913', showCode, 120); });
+$('verify').addEventListener('click', () => {
+  const p = $('verify'); p.classList.add('lit'); p.textContent = 'Verifying…'; $('codeIn').blur();
+  light.target = 0.85; $('footfx').style.opacity = 1;
+  setTimeout(() => { light.target = 0; review(); setTimeout(() => { p.classList.remove('lit'); p.textContent = 'Verify code'; $('footfx').style.opacity = 0; }, 500); }, 1500);
+});
+
+// ---- the foot light (v6's aurora, for commitments only) ----------------------------------------------------------------
+const fx = $('footfx').getContext('2d'), light = { g: 0, target: 0 };
+const PAL = [[88, 80, 236], [124, 58, 237], [99, 102, 241], [139, 92, 246], [167, 139, 250], [70, 110, 240]];
+const hash = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+function aurora(t, g) {
+  const B0 = Hd; fx.clearRect(0, 0, 393, Hd); if (g <= 0.002) return;
+  fx.globalCompositeOperation = 'lighter';
+  const foot = fx.createRadialGradient(196, B0 + 51, 20, 196, B0 + 51, 200 + 260 * g);
+  foot.addColorStop(0, `rgba(110,90,245,${0.75 * g})`); foot.addColorStop(0.45, `rgba(84,64,220,${0.32 * g})`); foot.addColorStop(1, 'rgba(84,64,220,0)');
+  fx.fillStyle = foot; fx.fillRect(0, 0, 393, Hd);
+  for (const [x, c, k] of [[0, '96,120,255', 1], [393, '168,120,255', 0.9]]) {
+    const cg = fx.createRadialGradient(x, B0, 0, x, B0, 220 + 120 * g); cg.addColorStop(0, `rgba(${c},${0.85 * g * k})`); cg.addColorStop(1, `rgba(${c},0)`);
+    fx.fillStyle = cg; fx.fillRect(0, 0, 393, Hd);
+  }
+  for (let i = 0; i < 7; i++) {
+    const u = ((t * (0.12 + 0.08 * hash(i + 300)) + hash(i + 330)) % 1);
+    const x = 393 * (0.06 + 0.88 * hash(i + 360)) + 24 * Math.sin(t * 0.4 + i), y = B0 + 31 - u * 260 * (0.4 + 0.6 * g);
+    const rw = 70 + 70 * hash(i + 390), a = 0.26 * g * Math.sin(Math.PI * u), [r, gg, b] = PAL[Math.floor(hash(i + 450) * PAL.length)];
+    const rg = fx.createRadialGradient(x, y, 0, x, y, rw); rg.addColorStop(0, `rgba(${r},${gg},${b},${a})`); rg.addColorStop(1, `rgba(${r},${gg},${b},0)`);
+    fx.fillStyle = rg; fx.fillRect(0, 0, 393, Hd);
+  }
+  fx.globalCompositeOperation = 'source-over';
+}
+let last = performance.now();
+(function tick(now) { const dt = Math.min(0.034, ((now || performance.now()) - last) / 1000); last = now || performance.now();
+  light.g += (light.target - light.g) * 0.08; aurora(performance.now() / 1000, light.g); cardTick(dt); requestAnimationFrame(tick); })();
+
+// ---- review and send, run by the v6 engine ------------------------------------------------------------------------------
+function review() {
+  const e = state.ex, words = state.task.split(/\s+/).filter(Boolean);
+  const headline = e ? e.h : 'Your request', mono = e ? e.m : (words.slice(0, 2).map(w => w[0]).join('') || 'HX').toUpperCase();
+  const when = state.when || 'I\'m flexible', where = state.where || 'Not added', ph = state.photos.length;
+  window.__ltpCfg = {
+    title: 'Review request', monogram: mono, toPrefix: '', payeeName: state.task.length > 34 ? state.task.slice(0, 33).trim() + '…' : state.task, headline, amount: headline,
+    context: 'Nothing is booked until you approve it.',
+    rows: [['When', when], ['Where', where], ['Photos', ph ? `${ph} added` : 'None']],
+    label: 'Lift to send request', keepGoing: 'Keep going', releaseCaption: 'Release to send',
+    payingPre: 'Sending your request to ', payingName: 'local businesses',
+    successTitle: 'Request sent', successLine: 'Ready for quotes.', paidAt: '',
+    receipt: [['Request', headline], ['When', when], ['Next', 'Local businesses quote it']],
+    insetTop: framed ? 47 : insetTop, insetBottom: framed ? 34 : insetBottom,
+    corner: framed ? 55 : 0, reduced, enabled: true, nonce: 'proto',
+  };
+  const f = $('engine'); f.style.display = 'block'; f.style.opacity = 0;
+  f.onload = () => { if (f.src.endsWith('engine.html')) requestAnimationFrame(() => { f.style.opacity = 1; }); };
+  f.src = 'engine.html';
+  req.style.transition = 'opacity 380ms'; req.style.opacity = 0;
+  if (cur) $(cur).classList.remove('on'); cur = null;
+}
+window.__onEngine = raw => {
+  const m = JSON.parse(raw), f = $('engine');
+  if (m.type === 'pay') setTimeout(() => f.contentWindow.__ltp.set({ status: 'confirmed' }), 1400);   // a simulated send
+  if (m.type === 'done') $('end').style.display = 'flex';
+};
+function restart() {
+  const f = $('engine'); f.onload = null; f.style.display = 'none'; f.src = 'about:blank'; $('end').style.display = 'none';
+  Object.assign(state, { task: '', ex: null, when: '', photos: [], where: '' }); $('rows').innerHTML = ''; $('stage').innerHTML = ''; exI = 0;
+  ['phoneIn', 'codeIn', 'taskIn', 'addrIn'].forEach(i => { $(i).value = ''; }); lastLen = 0;
+  showPhone(); showCode(); showTask(); showAddr(); req.style.opacity = 1; go('s-welcome');
+}
+$('again').addEventListener('click', restart); $('restart').addEventListener('click', restart);
+fit(); window.addEventListener('resize', fit); showPhone(); showCode(); showTask(); showAddr(); go('s-welcome');
+window.__go = go; window.__state = state;
+}
+</script>
+</body></html>

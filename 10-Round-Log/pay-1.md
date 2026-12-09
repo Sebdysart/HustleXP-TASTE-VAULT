@@ -65,3 +65,6 @@ Processing ripples thinned (rim 1.15 → 0.42, blur 8 → 4 pt; amplitude stays 
 - Still silent, per his sound choice.
 
 **Outputs:** `hustlexp-lift-to-pay-preview-v4.mp4` (11.6 s) and `hustlexp-lift-to-pay-before-after.mp4` (2160 × 1080, v3.1 on the left, v4 on the right, in sync).
+
+## Check colour A/B (2026-12-08)
+Sebastian asked about a green check; Claude advised against it (Keep Register Round M: product wins in the mark's colours; status green only for status). A/B rendered: A dark check (v4), B violet check #7C3AED (`hustlexp-lift-to-pay-preview-v4-violet-check.mp4`, `hustlexp-lift-to-pay-check-ab.mp4`). Waiting on his pick.

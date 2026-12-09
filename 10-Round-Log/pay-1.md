@@ -68,3 +68,16 @@ Processing ripples thinned (rim 1.15 → 0.42, blur 8 → 4 pt; amplitude stays 
 
 ## Check colour A/B (2026-12-08)
 Sebastian asked about a green check; Claude advised against it (Keep Register Round M: product wins in the mark's colours; status green only for status). A/B rendered: A dark check (v4), B violet check #7C3AED (`hustlexp-lift-to-pay-preview-v4-violet-check.mp4`, `hustlexp-lift-to-pay-check-ab.mp4`). Waiting on his pick.
+
+## v5 (2026-12-08)
+**Input:** Sebastian shared a "swipe to send" kit (UImaxxing, Yogi Suria). Claude ran it locally and captured it frame by frame, then proposed four ideas to borrow. Founder: "Should I build v5 with all four, yes with before/after switch".
+
+**Licence:** the kit is free to use in end products, but not for republishing as source, and it says "don't feed it to a model". Sebastian left the licence question open, so v5 is Claude's own code, built from the captured frames. None of the kit's source is in this repo or on the vault page.
+
+**v5 changes (ideas from the kit):**
+1. The edge light settles into a slow breathing loop at rest (indigo → violet → lavender, with a touch of blue), not a decay.
+2. The check is a gradient stroke in the mark's colours (#5B4BFF → #7C3AED → #B69CFF), drifting slowly. Proposed answer to the check A/B.
+3. Bolt liftoff: on release, the bolt rises out of the knob as light, on a trail, and condenses into the light point. It sits behind a switch (`?lift=0` turns it off).
+4. "Paying $193.50 to Redmond gutter business" types on letter by letter.
+
+**Outputs:** `hustlexp-lift-to-pay-preview-v5.mp4`, `-v5-no-liftoff.mp4`, `-v4-vs-v5.mp4` (side by side) and `-liftoff-ab.mp4` (5.6–9.0 s).

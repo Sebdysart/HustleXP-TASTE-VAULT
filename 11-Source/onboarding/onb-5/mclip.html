@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;overflow:hidden}#wrap{position:relative;width:540px;height:540px;background:radial-gradient(90% 70% at 50% 75%,#7B5CFF,#2B1B6B 70%,#12093A)}canvas{position:absolute;left:0;top:0;width:540px;height:540px}</style>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script></head><body><div id="wrap"><canvas id="c"></canvas></div>
+<script type="module">
+import { createHero } from './mascot.js';
+const h = createHero(document.getElementById('c'), {}); h.resize(540, 540, 2); h.setTarget(270, 255, 330, true); h.theme('a'); window.H = h;
+</script></body></html>

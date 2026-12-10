@@ -157,3 +157,6 @@ Locked items. A builder, critic or judge may not change these. Only Sebastian un
 | App revamp: data first (founder) | Martin adds the first-job no-fee flag and an "insured" field before checkout work starts | 2026-12-09 |
 | App-2 founder score | 6/10 (down from 7): "we still dont stand out still basic level app not enterprise polish level" | 2026-12-09 |
 | App-3 references | Request copies Apple order tracking, proposal copies Cash App / Revolut detail, task copies Uber tracking; customer photos and an address map are the main visuals (founder pick) | 2026-12-09 |
+| App-3 founder review | No score; "its really good but now it seems like an uber clone". Keep: Proposal (Cash App structure), Task (Uber map structure). Request not picked | 2026-12-09 |
+| App type (founder) | Manrope. Geist declined | 2026-12-09 |
+| App-4 signature (proposed) | Reference structures + mark skin: mark surfaces, lavender = lit, night-violet map, You asked / They did mirror at proof, rising light at Pay, "A clear price". Behind a switch vs App-3 look | 2026-12-09 |

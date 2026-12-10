@@ -161,3 +161,5 @@ Locked items. A builder, critic or judge may not change these. Only Sebastian un
 | App type (founder) | Manrope. Geist declined | 2026-12-09 |
 | App-4 signature (proposed) | Reference structures + mark skin: mark surfaces, lavender = lit, night-violet map, You asked / They did mirror at proof, rising light at Pay, "A clear price". Behind a switch vs App-3 look | 2026-12-09 |
 | App-4 founder score | 7/10. Look: HustleXP (App-4) over the App-3 Uber look. Keep: night-violet map. Request screen: keep as in App-4. Rising light at Pay: rework to mimic a founder-supplied processing animation (7.0–8.5 s), contained inside the Pay to book panel, recoloured to fit. Not picked this round: the You asked / They did mirror | 2026-12-09 |
+| App mirror (founder) | Keep "You asked / They did" at proof ("KEep them") | 2026-12-09 |
+| App pay processing (App-5, proposed) | Modelled on the Lift to pay reference 7.0–8.5 s, contained inside the white Pay to book panel, in the mark's colours. Replaces the rising glow above the panel | 2026-12-09 |

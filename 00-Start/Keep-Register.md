@@ -124,6 +124,11 @@ Locked items. A builder, critic or judge may not change these. Only Sebastian un
 | Onboarding intake (founder) | Chat. The fixed-steps intake is retired from the preview (code kept dormant in Onb-11 source) | 2026-12-09 |
 | First-job offer (founder) | The offer is back: keep the "no HustleXP platform fee on your first job" row. Supersedes "first-job offer stays out". Not yet shown anywhere in onboarding | 2026-12-09 |
 | Fee label (founder) | "HustleXP platform fee" everywhere. The native app's "HustleXP customer fee" label needs renaming | 2026-12-09 |
+| Onb-12 founder score | 85/100 | 2026-12-09 |
+| First-job line placement (founder) | Both: on the first screen and on the address screen, "No HustleXP platform fee on your first job." | 2026-12-09 |
+| Onb-13 accepted (founder) | 1 the first chat message is the welcome (no separate welcome screen); 2 one sign-in choice up front, "Continue with phone", the rest under "Other ways to sign in"; 3 "Use my current location" and a street-number check on the address; 4 "We'll let you know when quotes arrive." after sending | 2026-12-09 |
+| Onb-13 declined (founder) | 5 faster chat replies; 6 rising light only at the send; 7 a build spec for Martin. Not re-pitched unless something changes | 2026-12-09 |
+| Unlock: v6 review contrast (founder) | Review-screen row labels, context line and cents lifted from #77727E/#6F6A76 to #8D8894 (6.1:1 on black); row text 14px to 15px. Nothing else in v6 changes | 2026-12-09 |
 
 ## Rules (always)
 - No glows, glass blur, sparkles or eyebrows. Gradients only as unlocked above.

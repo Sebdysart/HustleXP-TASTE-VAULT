@@ -119,6 +119,11 @@ Locked items. A builder, critic or judge may not change these. Only Sebastian un
 | Onboarding hero (founder deferred to Claude) | Martin dislikes the orb, reason unknown. Three options behind a switch for the founders to pick: orb with face, faceless orb, the HustleXP bolt mark | 2026-12-09 |
 | Onb-11 accepted (founder) | 1 sign-in after the job is confirmed and before the address; 2 "Quotes show the business price, the HustleXP platform fee and tax before you pay."; 3 "You can only pay businesses that have shown proof of insurance."; 5 "Continue with Apple" on sign-in; 6 optional, unticked text-message consent on the phone screen; 7 a "not offered yet" message for plumbing, electrical, caretaking and vehicle requests | 2026-12-09 |
 | Onb-11 declined (founder) | 4 a service-area check message on the address. Not re-pitched unless something changes | 2026-12-09 |
+| Onb-11 founder score | 85/100 | 2026-12-09 |
+| Onboarding hero (founders) | No hero. Martin "wants no hero he wants the user to focus on the directives of the flow". The orb, faceless orb and bolt-mark options are retired from onboarding; headlines sit at the top, left-aligned; checking and sending show a plain spinner and words | 2026-12-09 |
+| Onboarding intake (founder) | Chat. The fixed-steps intake is retired from the preview (code kept dormant in Onb-11 source) | 2026-12-09 |
+| First-job offer (founder) | The offer is back: keep the "no HustleXP platform fee on your first job" row. Supersedes "first-job offer stays out". Not yet shown anywhere in onboarding | 2026-12-09 |
+| Fee label (founder) | "HustleXP platform fee" everywhere. The native app's "HustleXP customer fee" label needs renaming | 2026-12-09 |
 
 ## Rules (always)
 - No glows, glass blur, sparkles or eyebrows. Gradients only as unlocked above.

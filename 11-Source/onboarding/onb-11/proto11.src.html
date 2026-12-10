@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en" class="va"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>HustleXP · Customer onboarding (design preview, Onb-11)</title>
+<meta name="claude:search" content="A clickable phone prototype of an easy, large-type customer onboarding built for any age for a local-services app: one question per screen under a large glossy violet orb character that talks, listens, wears your code on its face and celebrates when you send. Dark and light variants. Also an app onboarding mockup with a mascot.">
+<style>
+@font-face { font-family: Manrope; src: url(__FONT__) format('truetype'); font-weight: 200 800; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { width: 100%; height: 100%; overflow: hidden; font-family: Manrope, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+html.va { --bg: #000; --ink: #F5F4F2; --mut: #A19CA8; --dim: #A39EAB; --line: rgba(255,255,255,0.09); --surf: #121016; --opt: rgba(255,255,255,0.05); --pillbg: linear-gradient(180deg, #F7F6F9, #ECEAF0); --pillink: #15121B; --glow: rgba(124,58,237,0.42); }
+html.vb { --bg: #FFFFFF; --ink: #15121B; --mut: #66626E; --dim: #6B6773; --line: rgba(20,10,40,0.08); --surf: #F4F2F8; --opt: #F7F5FB; --pillbg: linear-gradient(180deg, #2A2633, #15121B); --pillink: #FFFFFF; --glow: rgba(167,139,250,0.45); }
+body { background: #000; }
+body.framed { background: radial-gradient(120% 90% at 50% 38%, #F4F3F6 0%, #ECEBEF 55%, #E2E1E6 100%); }
+#device { position: absolute; overflow: hidden; background: var(--bg); }
+body.framed #device { border-radius: 55px; box-shadow: 0 0 0 11px #050506, 0 0 0 14px #B9B9BE, 0 40px 80px -20px rgba(20,18,30,0.45); }
+#app { position: absolute; left: 0; top: 0; width: 393px; transform-origin: 0 0; overflow: hidden; background: var(--bg); color: var(--ink); }
+#bg { position: absolute; inset: 0; transition: opacity 600ms; }
+html.va #bg { background: radial-gradient(70% 34% at 50% var(--oy, 26%), var(--glow), transparent 72%), radial-gradient(120% 50% at 50% 0%, rgba(60,30,140,0.25), transparent 70%); }
+html.vb #bg { background: radial-gradient(80% 38% at 50% var(--oy, 26%), var(--glow), transparent 70%), linear-gradient(180deg, #EFE9FF 0%, #FFFFFF 58%); }
+.top { position: absolute; left: 0; right: 0; height: 52px; display: flex; align-items: center; justify-content: center; z-index: 6; }
+.back { position: absolute; left: 14px; height: 44px; padding: 0 16px 0 10px; gap: 4px; border-radius: 22px; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; background: var(--opt); box-shadow: inset 0 0 0 1px var(--line); transition: opacity 300ms; }
+.prog { display: flex; flex-direction: column; align-items: center; gap: 6px; transition: opacity 300ms; } .stepl { font-size: 15px; font-weight: 700; color: var(--mut); }
+.dash { display: flex; gap: 5px; } .dash i { width: 22px; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 16%, transparent); transition: background 400ms; }
+.dash i.on { background: var(--ink); }
+#orbWrap { position: absolute; left: 0; top: 0; width: 240px; height: 240px; transform-origin: 0 0; z-index: 3; will-change: transform; }
+#orbWrap canvas { width: 240px; height: 240px; display: block; cursor: pointer; touch-action: none; }
+#bubbles { position: absolute; left: 0; right: 0; top: 0; height: 0; z-index: 4; pointer-events: none; }
+.bub { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; bottom: 0; max-width: 260px; padding: 11px 15px; border-radius: 18px; font-size: 15px; line-height: 21px; font-weight: 600; letter-spacing: -0.01em; pointer-events: auto; cursor: pointer;
+  transform-origin: 50% 100%; transition: transform 640ms cubic-bezier(0.34, 1.4, 0.5, 1), opacity 420ms; }
+html.va .bub { background: rgba(30,24,48,0.88); color: #F5F4F2; box-shadow: inset 0 0 0 1px rgba(196,181,253,0.2), 0 12px 30px -14px rgba(0,0,0,0.7); }
+html.vb .bub { background: #fff; color: #15121B; box-shadow: 0 12px 30px -16px rgba(60,40,140,0.45), inset 0 0 0 1px rgba(124,58,237,0.1); }
+.bub .k { display: inline-block; width: 1.5px; height: 16px; background: #A78BFA; vertical-align: -3px; margin-left: 1px; animation: blink 1s steps(1) infinite; }
+.bub .st { position: absolute; right: -11px; top: -12px; width: 30px; height: 30px; border-radius: 15px; display: flex; align-items: center; justify-content: center; transform: scale(0);
+  background: linear-gradient(180deg, #8B5CF6, #6D28D9); color: #fff; box-shadow: 0 4px 12px rgba(109,40,217,0.45), inset 0 1px 0 rgba(255,255,255,0.35); }
+@keyframes blink { 50% { opacity: 0; } }
+.pane { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; padding: 0 22px; z-index: 5; pointer-events: none; visibility: hidden; }
+.pane.on { pointer-events: auto; visibility: visible; }
+.pane > [data-in] { opacity: 0; }
+.h1 { font-size: 34px; line-height: 38px; font-weight: 800; letter-spacing: -0.04em; text-align: center; }
+.h2 { font-size: 30px; line-height: 34px; font-weight: 800; letter-spacing: -0.035em; text-align: center; }
+.sub { margin-top: 10px; font-size: 17px; line-height: 24px; font-weight: 500; color: var(--mut); text-align: center; }
+.ctl { margin-top: 26px; }
+.field { min-height: 56px; border-radius: 16px; background: var(--surf); box-shadow: inset 0 0 0 1px var(--line); display: flex; align-items: center; gap: 10px; padding: 0 16px; font-size: 18px; font-weight: 600; cursor: text; }
+.field .ph { color: var(--dim); font-weight: 500; }
+.field.big { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; justify-content: center; min-height: 64px; }
+.field.task { align-items: flex-start; padding: 16px; min-height: 60px; line-height: 25px; }
+.caret { display: inline-block; width: 2px; height: 20px; background: #8B5CF6; vertical-align: -4px; margin-left: 1px; animation: blink 1s steps(1) infinite; }
+.opts { display: flex; flex-direction: column; gap: 9px; }
+.opt { min-height: 58px; border-radius: 16px; background: var(--opt); box-shadow: inset 0 0 0 1px var(--line); display: flex; align-items: center; justify-content: space-between; padding: 0 18px; font-size: 18px; font-weight: 700; cursor: pointer; transition: background 220ms, color 220ms, box-shadow 220ms, transform 140ms; }
+.opt:active { transform: scale(0.985); }
+.opt .r { width: 20px; height: 20px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 28%, transparent); transition: box-shadow 220ms, background 220ms; }
+.opt.on { background: color-mix(in srgb, #8B5CF6 18%, var(--opt)); box-shadow: inset 0 0 0 1.5px #8B5CF6; }
+.opt.on .r { background: #8B5CF6; box-shadow: inset 0 0 0 5px color-mix(in srgb, #fff 90%, #8B5CF6); }
+.opt .l { display: flex; align-items: center; gap: 12px; }
+.tiles { display: flex; gap: 10px; justify-content: center; }
+.tile { width: 100px; height: 100px; border-radius: 18px; background: var(--surf); box-shadow: inset 0 0 0 1px var(--line); background-size: cover; background-position: center; position: relative; }
+.tile.add { display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--mut); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 18%, transparent); }
+.tile .ex { position: absolute; left: 7px; bottom: 7px; font-size: 12px; font-weight: 800; color: #fff; background: rgba(0,0,0,0.55); border-radius: 6px; padding: 2px 6px; }
+.sug { margin-top: 8px; height: 0; overflow: hidden; opacity: 0; border-radius: 16px; display: flex; align-items: center; gap: 12px; padding: 0 16px; cursor: pointer; box-shadow: inset 0 0 0 1px var(--line); transition: height 320ms cubic-bezier(0.2,0,0,1), opacity 260ms; }
+.sug.on { height: 64px; opacity: 1; }
+.sug .a { font-size: 17px; font-weight: 700; } .sug .b { font-size: 15px; font-weight: 500; color: var(--mut); }
+.boxes { display: flex; gap: 8px; justify-content: center; }
+.box { width: 48px; height: 60px; border-radius: 14px; background: var(--surf); box-shadow: inset 0 0 0 1px var(--line); display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700; transition: box-shadow 200ms; }
+.box.cur { box-shadow: inset 0 0 0 2px #8B5CF6; }
+.link { margin-top: 10px; min-height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 16px; font-weight: 700; color: #6D28D9; cursor: pointer; }
+html.va .link { color: #C4B5FD; }
+.foot b { min-height: 44px; display: inline-flex; align-items: center; }
+.spacer { flex: 1; }
+.pill { height: 58px; border-radius: 27px; background: var(--pillbg); color: var(--pillink); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; cursor: pointer; transition: opacity 260ms, transform 140ms, box-shadow 320ms, background 320ms; user-select: none; }
+.pill:active { transform: scale(0.98); } .pill.off { opacity: 0.45; }
+.pill.lit { background: linear-gradient(180deg, #EEF2FF, #DEE6FF); color: #15121B; box-shadow: 0 0 0 2px rgba(200,225,255,1), 0 0 6px 4px rgba(150,200,255,1), 0 0 18px 8px rgba(120,170,255,0.95), 0 0 40px 14px rgba(124,90,245,0.8), 0 0 80px 20px rgba(96,110,255,0.4); }
+.foot { margin-top: 8px; height: 48px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 16px; font-weight: 500; color: var(--mut); }
+.foot b { color: var(--ink); font-weight: 700; cursor: pointer; }
+.hid { position: absolute; opacity: 0; width: 1px; height: 1px; left: -10px; font-size: 16px; }
+.exl { margin-top: 18px; font-size: 15px; font-weight: 700; color: var(--mut); text-align: center; }
+.chips { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.chip { min-height: 48px; border-radius: 14px; background: var(--opt); box-shadow: inset 0 0 0 1px var(--line); display: flex; align-items: center; gap: 9px; padding: 0 12px; font-size: 16px; font-weight: 700; cursor: pointer; transition: background 200ms, box-shadow 200ms; }
+.chip svg { flex: none; color: #8B5CF6; } .chip.on { background: color-mix(in srgb, #8B5CF6 18%, var(--opt)); box-shadow: inset 0 0 0 1.5px #8B5CF6; }
+.help { margin-top: 10px; font-size: 16px; line-height: 22px; font-weight: 600; text-align: center; color: var(--ink); height: 0; opacity: 0; overflow: hidden; transition: opacity 260ms, height 260ms; }
+.help.on { height: 24px; opacity: 1; }
+.exl.hot { color: var(--ink); font-size: 16px; } html.compact .wsub { display: none; } .chips.hide { display: none; } #seeEx { margin-top: 6px; }
+[role=button]:focus-visible, .chip:focus-visible { outline: 3px solid #8B5CF6; outline-offset: 2px; }
+#footfx { position: absolute; left: 0; top: 0; width: 393px; filter: blur(16px); pointer-events: none; opacity: 0; transition: opacity 400ms; z-index: 2; }
+#status { position: absolute; left: 0; right: 0; text-align: center; font-size: 18px; font-weight: 600; color: var(--mut); opacity: 0; transition: opacity 400ms; z-index: 5; }
+#dim { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity 480ms cubic-bezier(0.2,0,0,1); z-index: 7; }
+#engine { position: absolute; left: 0; top: 0; width: 393px; border: 0; display: none; background: #000; opacity: 0; transition: opacity 420ms cubic-bezier(0.2,0,0,1); z-index: 8; }
+#end { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 14px; background: rgba(0,0,0,0.88); z-index: 9; color: #F5F4F2; }
+#end .pill { background: linear-gradient(180deg, #F7F6F9, #ECEAF0); color: #15121B; width: 240px; }
+#chrome { position: absolute; display: none; color: #6E6A75; font-size: 14px; font-weight: 600; }
+body.framed #chrome { display: block; }
+#chrome .restart, #chrome a { cursor: pointer; color: #6D28D9; text-decoration: none; }
+.seg { display: inline-flex; margin-top: 14px; padding: 3px; border-radius: 12px; background: rgba(20,18,30,0.07); }
+.seg button { border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 700; color: #6E6A75; padding: 7px 12px; border-radius: 9px; cursor: pointer; }
+.seg button.on { background: #fff; color: #15121B; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+#segp { position: absolute; right: 12px; z-index: 10; display: none; }
+body:not(.framed) #segp { display: inline-flex; margin: 0; }
+html.va #segp { background: rgba(255,255,255,0.14); } html.va #segp button { color: rgba(255,255,255,0.7); } html.va #segp button.on { background: rgba(255,255,255,0.9); color: #15121B; }
+body.poster .seg, body.poster #segp { display: none !important; }
+.sb { height: 47px; display: none; align-items: flex-end; justify-content: space-between; padding: 0 34px 8px 40px; font-size: 16px; font-weight: 700; position: absolute; left: 0; right: 0; top: 0; z-index: 10; pointer-events: none; color: var(--ink); }
+body.framed .sb { display: flex; }
+.hi { position: absolute; bottom: 8px; left: 129.5px; width: 134px; height: 5px; border-radius: 3px; background: var(--ink); opacity: .7; display: none; z-index: 10; }
+body.framed .hi { display: block; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+<style id="tex">
+/* Onb-11 textures: charcoal top, a white sheet for every question, grey fills, no outlines, one dark pill */
+html.va { --tink: #F5F5F7; --tmut: #B4B4BA; } html.vb { --tink: #111114; --tmut: #5E5E64; }
+html.va #bg { background: radial-gradient(120% 60% at 20% 0%, #25292D 0%, #141618 58%, #0E0F11 100%); }
+html.vb #bg { background: #ECECEF; }
+.sb { color: var(--tink); z-index: 11; } .hi { background: #111114; z-index: 11; }
+#sheet, .pane { --ink: #111114; --mut: #5E5E64; --dim: #6A6A70; --surf: #F2F2F4; --opt: #F3F3F5; --line: transparent; color: var(--ink); }
+#sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 30px 30px 0 0; z-index: 4; transition: top 560ms cubic-bezier(0.2,0,0,1); }
+#sheet::before { content: ''; position: absolute; top: 9px; left: 50%; width: 38px; height: 5px; margin-left: -19px; border-radius: 3px; background: #D6D6DB; }
+html.va #sheet { box-shadow: 0 -12px 40px rgba(0,0,0,0.35); } html.vb #sheet { box-shadow: 0 -8px 30px rgba(20,20,30,0.08); }
+.pane { padding-top: 34px; z-index: 6; }
+.h1 { font-size: 30px; line-height: 35px; font-weight: 700; letter-spacing: -0.035em; } .h2 { font-size: 26px; line-height: 31px; font-weight: 700; letter-spacing: -0.03em; }
+.sub { margin-top: 8px; }
+.field { background: #F2F2F4; box-shadow: none; border-radius: 16px; }
+.opt { background: #F3F3F5; box-shadow: none; border-radius: 16px; }
+.opt .r { box-shadow: inset 0 0 0 1.5px #C4C4CA; }
+.opt.on { background: #111114; color: #fff; box-shadow: none; } .opt.on svg { color: #fff; }
+.opt.on .r { background: #fff; box-shadow: none; position: relative; }
+.opt.on .r::after { content: ''; position: absolute; left: 7px; top: 4px; width: 5px; height: 10px; border: solid #111114; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.chip { background: #F3F3F5; box-shadow: none; } .chip svg { color: #111114; } .chip.on { background: #111114; color: #fff; box-shadow: none; } .chip.on svg { color: #fff; }
+.link, html.va .link { color: #111114; background: #F2F2F4; border-radius: 22px; padding: 0 18px; align-self: center; width: max-content; margin-left: auto; margin-right: auto; font-weight: 600; }
+.tile { background: #F2F2F4; box-shadow: none; } .tile.add { box-shadow: inset 0 0 0 1.5px #CFCFD4; color: #5E5E64; }
+.sug { box-shadow: inset 0 0 0 1px #E6E6EA; } .sug svg { stroke: #111114; }
+.box { background: #F2F2F4; box-shadow: none; } .box.cur { box-shadow: inset 0 0 0 2px #111114; }
+.caret { background: #111114; }
+.pill, html.va .pill, html.vb .pill { background: #111114; color: #fff; box-shadow: none; }
+.pill.off { opacity: 1; background: #E9E9EC; color: #8C8C92; }
+.foot b { color: #111114; }
+.back { background: rgba(255,255,255,0.1); color: var(--tink); box-shadow: none; } html.vb .back { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.stepl { color: var(--tmut); }
+.dash i { background: color-mix(in srgb, var(--tink) 22%, transparent); } .dash i.on { background: var(--tink); }
+#status { color: var(--tmut); z-index: 6; }
+#footfx { z-index: 5; } .top { z-index: 7; } #dim { z-index: 8; } #engine { z-index: 9; } #end { z-index: 10; } #segp { z-index: 11; }
+.help { color: #111114; }
+</style>
+<style id="dark">
+html.vc #sheet, html.vc .pane { --ink: #F5F5F7; --mut: #A4A4AA; --dim: #9C9CA2; --surf: #25282C; --opt: #222529; color: var(--ink); }
+html.vc #sheet { background: #17191C; box-shadow: 0 -12px 40px rgba(0,0,0,0.45); } html.vc #sheet::before { background: #3A3D42; }
+html.vc .field, html.vc .tile, html.vc .box { background: #25282C; } html.vc .opt, html.vc .chip { background: #222529; }
+html.vc .opt .r { box-shadow: inset 0 0 0 1.5px #55585E; } html.vc .chip svg { color: #F5F5F7; }
+html.vc .opt.on, html.vc .chip.on { background: #F5F5F7; color: #111114; } html.vc .opt.on svg, html.vc .chip.on svg { color: #111114; }
+html.vc .opt.on .r { background: #111114; } html.vc .opt.on .r::after { border-color: #fff; }
+html.vc .link { color: #F5F5F7; background: #25282C; }
+html.vc .tile.add { box-shadow: inset 0 0 0 1.5px #3E4146; color: #A4A4AA; }
+html.vc .sug { box-shadow: inset 0 0 0 1px #2E3135; } html.vc .sug svg { stroke: #F5F5F7; }
+html.vc .box.cur { box-shadow: inset 0 0 0 2px #F5F5F7; } html.vc .caret { background: #F5F5F7; }
+html.vc .pill { background: #F5F5F7; color: #111114; } html.vc .pill.off { background: #2A2D31; color: #8E8E94; }
+html.vc .foot b, html.vc .help { color: #F5F5F7; } html.vc .hi { background: #F5F5F7; }
+</style>
+<style id="r11">
+.help.on { height: auto; } .help.warn, html.vc .help.warn { color: #FCA5A5; }
+.facts { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.fact { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 21px; color: var(--mut); text-align: left; } .fact svg { flex: none; color: var(--ink); margin-top: 1px; }
+.consent { display: flex; gap: 12px; margin-top: 14px; font-size: 15px; line-height: 21px; color: var(--mut); cursor: pointer; min-height: 44px; align-items: flex-start; text-align: left; }
+.consent .cb { flex: none; width: 24px; height: 24px; border-radius: 7px; box-shadow: inset 0 0 0 1.5px #55585E; position: relative; }
+.consent.on .cb { background: #F5F5F7; box-shadow: none; } .consent.on .cb::after { content: ''; position: absolute; left: 8px; top: 4px; width: 6px; height: 11px; border: solid #111114; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+#p-chat { padding-top: 26px; }
+.msgs { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding-bottom: 12px; }
+.m { max-width: 84%; padding: 12px 15px; border-radius: 20px; font-size: 17px; line-height: 23px; font-weight: 500; flex: none; }
+.m.bot { align-self: flex-start; background: #25282C; color: #F5F5F7; border-bottom-left-radius: 6px; }
+.m.me { align-self: flex-end; background: #F5F5F7; color: #111114; border-bottom-right-radius: 6px; font-weight: 600; }
+.m.dots span { display: inline-block; width: 7px; height: 7px; border-radius: 4px; margin: 0 2px; background: #8E8E94; animation: dot 1s infinite; } .m.dots span:nth-child(2) { animation-delay: .15s; } .m.dots span:nth-child(3) { animation-delay: .3s; }
+@keyframes dot { 0%, 60%, 100% { opacity: .35; } 30% { opacity: 1; } }
+.m.pics { padding: 6px; } .thumbs { display: flex; gap: 6px; } .thumbs i { width: 64px; height: 64px; border-radius: 14px; background-size: cover; background-position: center; }
+.sum { min-width: 230px; } .sum div { display: flex; justify-content: space-between; gap: 14px; padding: 5px 0; } .sum span { color: #A4A4AA; } .sum b { font-weight: 600; text-align: right; }
+.dock { display: flex; flex-direction: column; gap: 8px; }
+.qr { min-height: 52px; border-radius: 16px; background: #222529; color: #F5F5F7; display: flex; align-items: center; gap: 12px; padding: 0 18px; font-size: 17px; font-weight: 700; cursor: pointer; }
+.qr.pri { background: #F5F5F7; color: #111114; justify-content: center; }
+.composer { margin-top: 2px; display: flex; gap: 8px; }
+.cin { flex: 1; min-height: 52px; border: 0; outline: 0; border-radius: 16px; background: #25282C; color: #F5F5F7; padding: 0 16px; font: inherit; font-size: 17px; font-weight: 500; }
+.cin::placeholder { color: #9C9CA2; }
+.send { flex: none; width: 52px; height: 52px; border-radius: 26px; background: #F5F5F7; color: #111114; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+#markHero { position: absolute; left: 45.6px; top: 45.6px; width: 148.8px; height: 148.8px; object-fit: contain; display: none; filter: drop-shadow(0 14px 26px rgba(124,58,237,0.45)); pointer-events: none; }
+#markHero.sleep { animation: breathe 2.4s ease-in-out infinite; } @keyframes breathe { 50% { opacity: .55; transform: scale(.94); } }
+.segl { font-size: 12px; font-weight: 700; color: #6E6A75; margin: 12px 0 -8px; }
+#segp button { padding: 6px 9px; }
+html.compact .csub { display: none; }
+</style>
+<style id="r11fix">
+html.vc .field, html.vc .tile, html.vc .box, html.vc .cin { background: #2A2D31; } html.vc .pill.off { background: #222529; color: #94949A; }
+.recap { margin-top: 14px; background: #25282C; border-radius: 14px; padding: 4px 6px 4px 14px; display: flex; gap: 10px; align-items: center; font-size: 15px; line-height: 21px; text-align: left; }
+.recap b { font-weight: 600; flex: 1; } .recap .ed { min-height: 44px; display: flex; align-items: center; padding: 0 10px; font-weight: 700; cursor: pointer; }
+.excap { margin-top: 10px; font-size: 15px; color: var(--mut); text-align: center; }
+.tlinks { display: flex; justify-content: center; gap: 28px; } .tlinks b { min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 600; color: var(--mut); cursor: pointer; }
+html.compact .wsub { display: block; }
+</style>
+<style>html.compact .facts { gap: 6px; margin-top: 12px; } html.compact .fact { line-height: 20px; } html.compact .sug.on { height: 58px; }</style>
+</head>
+<body>
+<div id="chrome"><div style="display:flex;align-items:center;gap:10px"><img src="__MARK__" width="22" height="22" alt="">Design preview · Customer onboarding, round Onb-11</div>
+  <div style="margin-top:6px;font-weight:500">Businesses, requests and photos are illustrative. <span class="restart" id="restart">Restart</span> · <a href="onb1.html">Onb-1</a></div>
+  <div class="segl">Intake</div><div class="seg" id="seg"><button data-i="steps">Steps</button><button data-i="chat">Chat</button></div><div class="segl">Hero</div><div class="seg"><button data-h="orb">Orb</button><button data-h="faceless">Faceless</button><button data-h="mark">Bolt mark</button></div></div>
+<div id="device"><div id="app">
+  <div id="bg"></div>
+  <div id="sheet"></div>
+  <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="seg" id="segp"><button data-i="steps">Steps</button><button data-i="chat">Chat</button><button data-h="orb">Orb</button><button data-h="faceless">Plain</button><button data-h="mark">Bolt</button></div>
+  <div class="top" id="top"><div class="back" id="back" role="button" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></div><div class="prog" id="prog"><div class="stepl" id="stepl"></div><div class="dash" id="dash"></div></div></div>
+  <canvas id="footfx"></canvas>
+  <div id="orbWrap"><canvas id="orb" aria-label="The HustleXP helper. Tap it."></canvas><img id="markHero" src="__MARK__" alt=""></div>
+  <div id="bubbles"></div>
+  <div id="status">Checking your code…</div>
+
+  <section class="pane" id="p-welcome">
+    <div class="h1" data-in>Your to-do list,<br>handled.</div>
+    <div class="sub wsub" data-in>Get quotes from local businesses.</div>
+    <div class="ctl" data-in><div class="field task" id="taskTap"><span id="taskShow"></span></div><div class="help">Type what you need, or tap an example.</div></div>
+    <div data-in><div class="link" id="seeEx">See examples</div><div class="chips hide" id="chips"></div></div>
+    <div class="spacer"></div>
+    <div data-in><div class="pill off" id="taskGo">Continue</div><div class="foot">Have an account? <b id="signIn">Sign in</b></div></div>
+  </section>
+
+  <section class="pane" id="p-chat">
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="dock" id="dock"></div>
+  </section>
+
+  <section class="pane" id="p-when">
+    <div class="h2" data-in>When do you need help?</div>
+    <div class="sub" data-in>Pick one.</div>
+    <div class="ctl" data-in><div class="opts" id="whenOpts"></div><div class="help">Tap one of the choices above.</div></div>
+    <div class="spacer"></div>
+    <div data-in><div class="pill off" id="whenGo">Continue</div></div>
+  </section>
+
+  <section class="pane" id="p-photos">
+    <div class="h2" data-in>Add photos</div>
+    <div class="sub" data-in>Optional. They help businesses see the job.</div>
+    <div class="ctl" data-in><div class="tiles" id="tiles"></div><input type="file" class="hid" id="fileIn" accept="image/*" multiple><div class="excap" id="excap" style="display:none">Example photos</div><div class="link" id="photoEx">Use example photos</div><div class="help">Add a photo, or tap Skip for now.</div></div>
+    <div class="spacer"></div>
+    <div data-in><div class="pill off" id="photoGo">Continue</div><div class="foot"><b id="photoSkip" style="color:var(--mut);font-weight:600">Skip for now</b></div></div>
+  </section>
+
+  <section class="pane" id="p-where">
+    <div class="h2" data-in>Where's the job?</div>
+    <div class="sub csub" data-in>The address where the work happens.</div>
+    <div class="ctl" data-in><div class="field" id="addrTap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color:var(--mut)"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span id="addrShow"></span></div>
+      <div class="sug" id="sug"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><div class="a" id="sugA"></div><div class="b">Use this address</div></div></div>
+      <div class="link" id="addrEx">Use an example address</div><div class="help">Type your street address, including the city.</div></div>
+    <div class="facts" data-in><div class="fact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Quotes show the business price, the HustleXP platform fee and tax before you pay.</div>
+      <div class="fact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>You can only pay businesses that have passed HustleXP verification, including proof of insurance.</div>
+      <div class="fact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11l2 2 4-4"/></svg>Every quote is reviewed by HustleXP before you see it.</div></div>
+    <div class="spacer"></div>
+    <div data-in><div class="pill off" id="addrGo">Review request</div></div>
+  </section>
+
+  <section class="pane" id="p-save">
+    <div class="h2" data-in>Save your request</div>
+    <div class="sub" data-in>Create an account to get quotes.</div>
+    <div class="recap" data-in id="recap"></div>
+    <div class="ctl opts" data-in>
+      <div class="opt" data-go="phone"><span class="l"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Continue with Apple</span></div>
+      <div class="opt" data-go="phone"><span class="l"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Continue with phone</span></div>
+      <div class="opt" data-go="phone"><span class="l"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>Continue with email</span></div>
+      <div class="opt" data-go="phone"><span class="l"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Continue with Google</span></div>
+    </div>
+    <div class="spacer"></div>
+    <div data-in><div class="foot">Already have an account? <b data-go="phone">Sign in</b></div></div>
+  </section>
+
+  <section class="pane" id="p-phone">
+    <div class="h2" data-in>Your phone number</div>
+    <div class="sub csub" data-in>We'll text you a code to sign in.</div>
+    <div class="ctl" data-in><div class="field big" id="phoneTap"><span id="phoneShow"></span></div><div class="link" id="phoneEx">Use an example number</div><div class="help">Type the 10 digits of your number.</div>
+      <div class="consent" id="sms" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span>Text me updates about my request from HustleXP. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help.</span></div></div>
+    <div class="spacer"></div>
+    <div data-in><div class="pill off" id="phoneGo">Send verification code</div></div>
+  </section>
+
+  <section class="pane" id="p-code">
+    <div class="h2" data-in>Enter the code</div>
+    <div class="sub" data-in id="codeSub">We texted you a 6-digit code.</div>
+    <div class="ctl" data-in><div class="boxes" id="boxes"></div><div class="link" id="codeEx">Use the example code</div><div class="help">Type the 6 numbers from the text message.</div><div class="tlinks"><b id="resend" role="button" tabindex="0">Resend code</b><b data-go="phone" role="button" tabindex="0">Change number</b></div></div>
+    <div class="spacer"></div>
+    <div data-in><div class="pill off" id="verify">Verify code</div></div>
+  </section>
+
+  <textarea class="hid" id="taskIn" aria-label="Describe your task"></textarea>
+  <input class="hid" id="addrIn" autocomplete="street-address" aria-label="Service address">
+  <input class="hid" id="phoneIn" inputmode="numeric" autocomplete="tel-national" maxlength="10" aria-label="Phone number">
+  <input class="hid" id="codeIn" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Six-digit code">
+  <div id="dim"></div>
+  <iframe id="engine" title="Review request" sandbox="allow-scripts allow-same-origin"></iframe>
+  <div id="end"><div class="h2" style="color:#F5F4F2">That's the flow</div><div class="sub" style="margin-top:0">Customer onboarding · round Onb-11</div><div class="pill" id="again">Start again</div></div>
+  <div class="hi"></div>
+</div></div>
+<script type="module">
+import { createOrb } from './orb.js';
+{
+const $ = id => document.getElementById(id), CB = 'cubic-bezier(0.2,0,0,1)';
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const SV = (d, w = 16) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+if (/poster/.test(location.search)) document.body.classList.add('poster');
+const vid = /video/.test(location.search);
+const EX = [
+  { t: 'Assemble a dresser that came flat-packed', s: 'Assemble furniture', h: 'Furniture assembly', m: 'FA', i: '<path d="M14 6l4 4-8 8H6v-4z"/><path d="M13 7l4 4"/>' },
+  { t: 'Move a couch up to the second floor', s: 'Move a couch', h: 'Moving help', m: 'MH', i: '<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>' },
+  { t: 'Deep clean my two-bedroom apartment', s: 'Deep cleaning', h: 'Deep cleaning', m: 'DC', i: '<path d="M12 3v6M8 9h8l1 12H7z"/>' },
+  { t: 'Rake and bag the leaves in my backyard', s: 'Yard cleanup', h: 'Yard cleanup', m: 'YC', i: '<path d="M12 21V10M12 10c-4 0-6-3-6-6 4 0 6 2 6 6zM12 13c3 0 6-2 6-6-4 0-6 2-6 6z"/>' },
+];
+const WHEN = [['As soon as possible', '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'], ['This week', '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'], ["I'm flexible", '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>']];
+
+// ---- device ----------------------------------------------------------------------------------------------------------------
+let s = 1, Hd = 852, insetTop = 47, insetBottom = 34, framed = false;
+function fit() {
+  framed = window.innerWidth >= 600; document.body.classList.toggle('framed', framed);
+  const dev = $('device');
+  if (framed) {
+    const h = vid ? window.innerHeight - 300 : Math.min(window.innerHeight - 120, 852 * 1.1); s = h / 852; Hd = 852;
+    Object.assign(dev.style, { width: 393 * s + 'px', height: 852 * s + 'px', left: (window.innerWidth - 393 * s) / 2 + 'px', top: (window.innerHeight - 852 * s) / 2 + (vid ? 70 : -10) + 'px', borderRadius: '' });
+    Object.assign($('chrome').style, vid ? { left: '64px', top: '56px', transform: 'scale(2.1)', transformOrigin: '0 0' } : { left: '32px', top: '28px' }); insetTop = 47; insetBottom = 34;
+  } else {
+    s = window.innerWidth / 393; Hd = window.innerHeight / s;
+    Object.assign(dev.style, { width: '100%', height: '100%', left: 0, top: 0, borderRadius: 0 });
+    const probe = document.createElement('div'); probe.style.cssText = 'position:fixed;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom)'; document.body.append(probe);
+    const r = getComputedStyle(probe); insetTop = parseFloat(r.top) / s || 20; insetBottom = (parseFloat(r.bottom) || 0) / s; probe.remove();
+  }
+  Object.assign($('app').style, { height: Hd + 'px', transform: `scale(${s})` }); document.documentElement.classList.toggle('compact', Hd < 760);
+  const pt = framed ? 47 : insetTop; $('top').style.top = pt + 'px'; $('segp').style.top = pt + 8 + 'px';
+  document.querySelectorAll('.pane').forEach(p => { p.style.top = (p.id === 'p-welcome' ? topY() + WT() : p.id === 'p-chat' ? topY() + CH : paneTop()) + 'px'; p.style.paddingBottom = Math.max(insetBottom + 8, 24) + 'px'; });
+  $('engine').style.height = Hd + 'px'; const fc = $('footfx'); fc.width = 393; fc.height = Math.round(Hd); fc.style.height = Hd + 'px';
+  place(true);
+}
+const topY = () => (framed ? 47 : insetTop) + 52;
+const WT = () => Hd < 760 ? Hd * 0.19 : Math.min(236, Hd * 0.28);
+const CH = 128;
+const TOPH = () => Hd < 760 ? Hd * 0.17 : Math.min(210, Hd * 0.26);
+const paneTop = () => topY() + TOPH();
+
+// ---- variant switch (preview only) -----------------------------------------------------------------------------------------
+let V = 'c';
+
+function setV(v) { V = v; const cl = document.documentElement.classList; cl.remove('va', 'vb', 'vc'); (v === 'c' ? ['va', 'vc'] : ['v' + v]).forEach(c => cl.add(c)); try { localStorage.setItem('onb7v', v); } catch (e) { /* no storage */ }
+  document.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v)); if (orb) orb.dark(v !== 'b'); }
+
+
+// ---- the orb: one place per screen, springs between them ------------------------------------------------------------------
+let orb = null; try { orb = createOrb($('orb'), { reduced }); } catch (e) { orb = null; }
+if (!orb) { const n = () => {}; orb = { set: n, hop: n, nod: n, talk: n, look: n, code: n, cheer: n, dark: n, state: 'idle' }; $('orbWrap').style.display = 'none'; }
+const ORB = orb; if (!ORB.face) ORB.face = () => {};
+let HERO = (location.search.match(/[?&]hero=(orb|faceless|mark)/) || [0, ''])[1], INTAKE = (location.search.match(/[?&]intake=(steps|chat)/) || [0, ''])[1];
+try { HERO = HERO || localStorage.getItem('onb11h') || 'orb'; INTAKE = INTAKE || localStorage.getItem('onb11i') || 'steps'; } catch (e) { HERO = HERO || 'orb'; INTAKE = INTAKE || 'steps'; }
+const MK = { hop: [{ transform: 'none' }, { transform: 'translateY(-16px) scale(1.06)', offset: 0.4 }, { transform: 'none' }], nod: [{ transform: 'none' }, { transform: 'scale(0.95, 1.05)', offset: 0.4 }, { transform: 'none' }],
+  win: [{ transform: 'none' }, { transform: 'scale(1.16) rotate(-8deg)', offset: 0.45 }, { transform: 'none' }] };
+function mark(kind) { if (HERO !== 'mark' || reduced) return; $('markHero').animate(MK[kind], { duration: kind === 'nod' ? 360 : 560, easing: 'cubic-bezier(0.34,1.4,0.5,1)' }); }
+orb = { set(st) { ORB.set(st); $('markHero').classList.toggle('sleep', st === 'verify'); mark(st === 'happy' || st === 'done' ? 'win' : 'nod'); }, cheer() { ORB.cheer(); mark('hop'); }, nod() { ORB.nod(); mark('nod'); },
+  code(n) { ORB.code(n); if (n) mark('nod'); }, talk: o => ORB.talk(o), look: (x, y) => ORB.look(x, y), hop: k => ORB.hop(k), dark: o => ORB.dark(o), get state() { return ORB.state; } };
+function setHero(h) { HERO = h; try { localStorage.setItem('onb11h', h); } catch (e) { /* no storage */ } ORB.face(h !== 'faceless'); $('orb').style.visibility = h === 'mark' ? 'hidden' : 'visible'; $('markHero').style.display = h === 'mark' ? 'block' : 'none';
+  document.querySelectorAll('[data-h]').forEach(b => b.classList.toggle('on', b.dataset.h === h)); }
+function setIntake(i) { INTAKE = i; try { localStorage.setItem('onb11i', i); } catch (e) { /* no storage */ } document.querySelectorAll('[data-i]').forEach(b => b.classList.toggle('on', b.dataset.i === i)); }
+document.querySelectorAll('[data-h]').forEach(b => b.addEventListener('click', () => setHero(b.dataset.h)));
+document.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => { setIntake(b.dataset.i); restart(); }));
+window.__orb = orb;
+const D = 0.62 * 240;   // the orb's diameter inside its 240 px canvas
+const O = { x: 196, y: 220, s: 1, vx: 0, vy: 0, vs: 0, tx: 196, ty: 220, ts: 1, fly: 0 };
+let screen = 'welcome';
+function orbTarget() {
+  const t = topY();
+  if (screen === 'welcome') return { y: topY() + WT() / 2 - 6, d: Math.min(141, (WT() - 44) * 0.8) };
+  if (screen === 'chat') return { y: topY() + CH / 2 - 4, d: 88 };
+  if (screen === 'verify') return { y: Hd * 0.42, d: 136 };
+  if (screen === 'sending') return { y: t + TOPH() * 0.5 - 6, d: Math.min(120, TOPH() - 34) };
+  return { y: t + TOPH() * 0.5 - 6, d: Math.min(120, TOPH() - 34) };
+}
+function place(snap) { $('sheet').style.top = (screen === 'verify' || screen === 'sending' ? Hd + 40 : screen === 'welcome' ? topY() + WT() : screen === 'chat' ? topY() + CH : paneTop()) + 'px'; const g = orbTarget(); O.tx = 196; O.ty = g.y; O.ts = g.d / D; if (snap || reduced) { O.x = O.tx; O.y = O.ty; O.s = O.ts; } $('bg').style.setProperty('--oy', (g.y / Hd * 100) + '%'); }
+const fx = $('footfx').getContext('2d'), light = { g: 0, target: 0 };
+let lastT = performance.now();
+(function tick(now) {
+  now = now || performance.now(); const dt = Math.min(0.033, (now - lastT) / 1000); lastT = now;
+  for (const [k, v, t] of [['x', 'vx', O.tx], ['y', 'vy', O.ty], ['s', 'vs', O.ts]]) { O[v] += ((t - O[k]) * 120 - O[v] * 17) * dt; O[k] += O[v] * dt; }
+  let fy = 0, fa = 1; if (O.fly) { const u = (now - O.fly) / 1000; fy = u > 0.12 ? -Math.pow(u - 0.12, 2) * 1500 : u * 140; fa = Math.max(0, 1 - Math.max(0, u - 0.3) * 2.4); }
+  $('orbWrap').style.transform = `translate(${O.x - 120 * O.s}px, ${O.y - 120 * O.s + fy}px) scale(${O.s})`; $('orbWrap').style.opacity = fa;
+  $('bubbles').style.top = (O.y - D * O.s / 2 - 16) + 'px';
+  light.g += (light.target - light.g) * 0.06; aurora(now / 1000, light.g);
+  requestAnimationFrame(tick);
+})();
+
+// ---- choreography: out goes up and fades; in rises one row at a time --------------------------------------------------------
+
+const STEPS = { steps: [{ when: 0, photos: 1, save: 2, phone: 2, code: 2, where: 3 }, 4], chat: [{ chat: 0, save: 1, phone: 1, code: 1, where: 2 }, 3] };
+const MOOD = { welcome: 'idle', when: 'ask', photos: 'ask', chat: 'listen', where: 'ask', save: 'happy', phone: 'listen', code: 'code' };
+function show(id, back) {
+  const prev = document.querySelector('.pane.on');
+  if (prev) { const kids = [...prev.querySelectorAll('[data-in]')];
+    kids.forEach((k, i) => k.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateY(${back ? 12 : -12}px)` }], { duration: reduced ? 1 : 220, delay: reduced ? 0 : i * 22, easing: 'ease-in', fill: 'forwards' }));
+    setTimeout(() => prev.classList.remove('on'), reduced ? 0 : 260); }
+  screen = id; const p = $('p-' + id); place(false);
+  setTimeout(() => { p.classList.add('on');
+    [...p.querySelectorAll('[data-in]')].forEach((k, i) => k.animate([{ opacity: 0, transform: `translateY(${back ? -14 : 18}px)` }, { opacity: 1, transform: 'none' }], { duration: reduced ? 1 : 520, delay: reduced ? 0 : 60 + i * 60, easing: CB, fill: 'forwards' })); }, prev && !reduced ? 200 : 0);
+  orb.set(MOOD[id]); orb.look(null);
+  const [SM, TOT] = STEPS[INTAKE], st = SM[id]; $('dash').innerHTML = st === undefined ? '' : [...Array(TOT)].map((_, i) => `<i class="${i <= st ? 'on' : ''}"></i>`).join(''); $('stepl').textContent = st === undefined ? '' : `Step ${st + 1} of ${TOT}`;
+  if (id === 'chat') chatStart();
+  if (id === 'save') { const r = $('recap'), n = state.photos.length; r.style.display = INTAKE === 'steps' ? '' : 'none';
+    r.innerHTML = `<b>${esc(state.task)} · ${esc(state.when || "I'm flexible")} · ${n ? n + (n > 1 ? ' photos' : ' photo') : 'No photos'}</b><span class="ed" role="button" tabindex="0">Edit</span>`; r.querySelector('.ed').onclick = () => show('when', true); }
+  document.querySelectorAll('.help.on').forEach(h => h.classList.remove('on'));
+  $('back').style.opacity = id === 'welcome' ? 0 : 1; $('back').style.pointerEvents = id === 'welcome' ? 'none' : 'auto';
+  clearTimeout(bubT); clearBubbles();
+  if (id === 'where') setTimeout(() => $('addrIn').focus({ preventScroll: true }), 500);
+  if (id === 'phone') setTimeout(() => $('phoneIn').focus({ preventScroll: true }), 500);
+  if (id === 'code') { $('codeIn').value = ''; lastLen = 0; showCode(); orb.code(0); setTimeout(() => $('codeIn').focus({ preventScroll: true }), 500); }
+}
+const scopeEnd = () => INTAKE === 'chat' ? 'chat' : 'photos';
+const BACK = { when: 'welcome', chat: 'welcome', photos: 'when', save: scopeEnd, phone: 'save', code: 'phone', where: scopeEnd };
+$('back').addEventListener('click', () => { const b = BACK[screen]; if (b) show(typeof b === 'function' ? b() : b, true); });
+const afterScope = () => show(state.verified ? 'where' : 'save');
+document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) show(g.dataset.go); });
+
+// ---- welcome: the orb says example requests; tap one to use it ------------------------------------------------------------
+const state = { task: '', ex: null, when: '', photos: [], where: '', phone: '' };
+let bubT = 0, bubI = 0;
+function clearBubbles() { [...$('bubbles').children].forEach(b => { b.style.opacity = 0; setTimeout(() => b.remove(), 420); }); }
+function say(e, i) {
+  const box = $('bubbles'), b = document.createElement('div'); b.className = 'bub';
+  b.innerHTML = `<span class="t"></span><span class="k"></span><span class="st">${SV(e.i, 15)}</span>`;
+  b.style.transform = 'translate(0, 34px) scale(0.2)'; b.style.opacity = '0';
+  const kids = [...box.children]; box.append(b);
+  b.querySelector('.t').textContent = e.t; const h = b.offsetHeight + 10; b.style.minHeight = (h - 10) + 'px'; b.style.width = b.offsetWidth + 1 + 'px'; b.querySelector('.t').textContent = '';
+  kids.reverse().forEach((k, j) => { const y = (+k.dataset.y || 0) + h; k.dataset.y = y; k.style.transform = `translate(0, ${-y}px) scale(${j ? 0.9 : 0.95})`; k.style.opacity = j ? '0' : '0.45'; k.style.pointerEvents = j ? 'none' : 'auto'; if (j) setTimeout(() => k.remove(), 500); });
+  requestAnimationFrame(() => requestAnimationFrame(() => { b.style.transform = 'none'; b.style.opacity = '1'; }));
+  b.addEventListener('click', () => pick(i));
+  orb.look(0.35, -0.9); orb.talk(true);
+  const t = b.querySelector('.t'); let k = 0;
+  return new Promise(res => { const iv = setInterval(() => { k++; t.textContent = e.t.slice(0, k);
+    if (k >= e.t.length) { clearInterval(iv); orb.talk(false); orb.look(null); b.querySelector('.k').remove();
+      b.querySelector('.st').animate([{ transform: 'scale(0) rotate(-30deg)' }, { transform: 'scale(1.2) rotate(8deg)', offset: 0.6 }, { transform: 'scale(1)' }], { duration: reduced ? 1 : 520, easing: 'ease-out', fill: 'forwards' }); res(); } }, reduced ? 1 : 34); });
+}
+function cycle() { clearTimeout(bubT); if (state.task || screen !== 'welcome') return; const i = bubI++ % EX.length; say(EX[i], i).then(() => { if (!state.task && screen === 'welcome') bubT = setTimeout(cycle, 1500); }); }
+function renderTask() { const v = $('taskIn').value; const nv = v.trim().length >= 6 ? nope(v) : '', wh = $('p-welcome').querySelector('.help');
+  if (nv) { wh.textContent = nv; wh.classList.add('on', 'warn'); } else if (wh.classList.contains('warn')) wh.classList.remove('on', 'warn'); $('taskShow').innerHTML = v ? esc(v) + '<span class="caret"></span>' : '<span class="ph">For example, clean my apartment</span>'; $('taskGo').classList.toggle('off', v.trim().length < 6 || !!nv); }
+function pick(i) {
+  const e = EX[i]; state.ex = e; [...$('chips').children].forEach((c, j) => c.classList.toggle('on', j === i)); clearTimeout(bubT); orb.cheer();
+  const ta = $('taskIn'); ta.value = ''; [...e.t].forEach((c, j) => setTimeout(() => { if (state.ex !== e) return; ta.value += c; state.task = ta.value.trim(); renderTask(); }, (reduced ? 0 : 16) * (j + 1)));
+}
+$('chips').innerHTML = EX.map((e, i) => `<div class="chip" data-i="${i}">${SV(e.i, 18)}${esc(e.s)}</div>`).join('');
+function showEx() { $('chips').classList.remove('hide'); $('seeEx').style.display = 'none'; }
+$('seeEx').addEventListener('click', showEx);
+$('chips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) pick(+c.dataset.i); });
+$('taskTap').addEventListener('click', () => $('taskIn').focus({ preventScroll: true }));
+$('taskIn').addEventListener('focus', () => { orb.set('listen'); });
+$('taskIn').addEventListener('blur', () => { if (screen === 'welcome') orb.set('idle'); });
+$('taskIn').addEventListener('input', () => { const wh = $('p-welcome').querySelector('.help'); if (wh.classList.contains('warn')) { wh.classList.remove('on', 'warn'); } state.task = $('taskIn').value.trim(); if (state.ex && !state.ex.t.startsWith($('taskIn').value)) { state.ex = null; [...$('chips').children].forEach(c => c.classList.remove('on')); } renderTask(); orb.nod(); if (state.task) clearTimeout(bubT); });
+var NOPE = [[/plumb|pipe|faucet|toilet|drain|water heater|sewer/i, "Plumbing isn't offered yet."], [/electric|wiring|outlet|breaker|light switch|circuit/i, "Electrical work isn't offered yet."],
+  [/babysit|nanny|child ?care|pet ?sit|dog ?walk|walk my dog|elder|senior care|caregiv/i, "Caring for people or pets isn't offered."], [/truck|haul away|haul it|deliver|tow |towing|dump run/i, "Businesses can't bring a vehicle. Moving and loading labor is fine."]];
+function nope(t) { const i = NOPE.findIndex(([r]) => r.test(t)); return i < 0 ? '' : NOPE[i][1] + (i < 3 ? ' Try something else, like cleaning or furniture assembly.' : ''); }
+$('taskGo').addEventListener('click', () => { const n = nope(state.task), h = $('p-welcome').querySelector('.help');
+  if (n) { h.textContent = n; h.classList.add('on', 'warn'); orb.nod(); if (!reduced) $('p-welcome').querySelector('.ctl').animate([{ transform: 'none' }, { transform: 'translateX(-7px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 360 }); return; }
+  $('taskIn').blur(); show(INTAKE === 'chat' ? 'chat' : 'when'); });
+$('signIn').addEventListener('click', () => { if (!state.task) pick(2); setTimeout(() => show('phone'), 300); });
+
+$('sms').addEventListener('click', () => { const on = $('sms').classList.toggle('on'); $('sms').setAttribute('aria-checked', on); });
+// ---- a greyed button tells you what it needs --------------------------------------------------------------------------------
+const FOCUS = { welcome: 'taskIn', where: 'addrIn', phone: 'phoneIn', code: 'codeIn' };
+document.addEventListener('click', e => { const p = e.target.closest('.pill.off'); if (!p) return; e.stopPropagation(); e.preventDefault();
+  const pane = document.querySelector('.pane.on'); if (!pane) return; const h = pane.querySelector('.help'), c = pane.querySelector('.ctl'); if (h) h.classList.add('on');
+  if (screen === 'welcome') { const nv = nope(state.task); if (nv) { h.textContent = nv; h.classList.add('warn'); } else { showEx(); h.textContent = 'Type what you need, or tap an example.'; h.classList.remove('warn'); } }
+  if (c && !reduced) c.animate([{ transform: 'none' }, { transform: 'translateX(-7px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(-3px)' }, { transform: 'none' }], { duration: 380, easing: 'ease-out' });
+  orb.nod(); const f = FOCUS[screen]; if (f) $(f).focus({ preventScroll: true }); }, true);
+// keyboard and screen readers: every tappable thing is a button
+function buttons() { document.querySelectorAll('.pill, .opt, .back, .chip, .sug, .link, .foot b, .tile.add').forEach(b => { if (!b.hasAttribute('role')) { b.setAttribute('role', 'button'); b.tabIndex = 0; } }); }
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.getAttribute && e.target.getAttribute('role') === 'button') { e.preventDefault(); e.target.click(); } });
+
+// ---- chat intake: the orb asks the same things in a conversation ----------------------------------------------------------
+let chatT = [], cur = { free: () => {} };
+const ICAM = '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', IPLUS = '<path d="M12 5v14M5 12h14"/>', ISKIP = '<path d="M5 12h14M13 6l6 6-6 6"/>';
+function chatReset() { chatT.forEach(clearTimeout); chatT = []; $('msgs').innerHTML = ''; $('dock').innerHTML = ''; cur.free = () => {}; }
+function addMsg(cls, html) { const m = document.createElement('div'); m.className = 'm ' + cls; m.innerHTML = html; $('msgs').append(m);
+  if (!reduced) m.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: CB }); return m; }
+function bot(html, wait = 0) { return new Promise(res => { chatT.push(setTimeout(() => { if (screen !== 'chat') return; const d = addMsg('bot dots', '<span></span><span></span><span></span>'); orb.talk(true);
+  chatT.push(setTimeout(() => { d.className = 'm bot'; d.innerHTML = html; orb.talk(false); res(); }, reduced ? 0 : 700)); }, reduced ? 0 : wait)); }); }
+function me(t) { addMsg('me', esc(t)); }
+function dock(items, composer = true) {
+  $('dock').innerHTML = items.map((it, i) => `<div class="qr${it.pri ? ' pri' : ''}" role="button" tabindex="0" data-k="${i}">${it.icon ? SV(it.icon, 18) : ''}${esc(it.t)}</div>`).join('') +
+    (composer ? `<div class="composer"><input class="cin" id="cin" placeholder="Or type a reply" aria-label="Type a reply"><div class="send" id="csend" role="button" tabindex="0" aria-label="Send">${SV('<path d="M12 19V5M5 12l7-7 7 7"/>', 20)}</div></div>` : '');
+  $('dock').querySelectorAll('.qr').forEach(q => { q.onclick = () => items[+q.dataset.k].go(); });
+  const cin = $('cin'); if (cin) { const go = () => { const v = cin.value.trim(); if (v) cur.free(v); }; $('csend').onclick = go; cin.onkeydown = e => { if (e.key === 'Enter') go(); }; }
+  if (!reduced) [...$('dock').children].forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: i * 50, easing: CB, fill: 'backwards' })); }
+async function chatStart() { chatReset(); await bot(`Got it: ${esc(state.task)}.`, 350); await bot('When do you need it done?', 120); askWhen(); }
+function askWhen() { cur.free = v => answerWhen(v); dock(WHEN.map(([t, ic]) => ({ t, icon: ic, go: () => answerWhen(t) }))); }
+async function answerWhen(t) { state.when = t; me(t); dock([], false); orb.cheer(); await bot('Want to add photos? They help businesses see the job.', 300); askPhotos(); }
+function askPhotos() { cur.free = v => { me(v); dock([], false); summary(); };
+  dock([{ t: 'Use example photos', icon: ICAM, go: () => { state.photos = PH[photoSet()].map(url => ({ url, ex: true })); showPics(); } }, { t: 'Add my own photos', icon: IPLUS, go: () => $('fileIn').click() },
+    { t: 'Skip photos', icon: ISKIP, go: () => { state.photos = []; me('Skip photos'); dock([], false); summary(); } }]); }
+function showPics() { addMsg('me pics', `<div class="thumbs">${state.photos.map(p => `<i style="background-image:url('${p.url}')"></i>`).join('')}</div>`); dock([], false); orb.cheer(); summary(); }
+async function summary() { const n = state.photos.length;
+  await bot(`Here's your request:<div class="sum"><div><span>Job</span><b>${esc(state.task)}</b></div><div><span>When</span><b>${esc(state.when)}</b></div><div><span>Photos</span><b>${n ? n + ' added' : 'None'}</b></div></div>`, 300);
+  await bot('Does that look right?', 120); cur.free = v => { me(v); dock([], false); fixIt(); };
+  dock([{ t: 'Yes, save my request', pri: true, go: () => { me('Yes, save my request'); dock([], false); orb.cheer(); chatT.push(setTimeout(afterScope, 600)); } }, { t: 'Change something', go: () => { me('Change something'); dock([], false); fixIt(); } }], false); }
+async function fixIt() { await bot('No problem. When do you need it done?', 300); askWhen(); }
+
+// ---- when -----------------------------------------------------------------------------------------------------------------
+$('whenOpts').innerHTML = WHEN.map(([t, ic]) => `<div class="opt" data-w="${esc(t)}"><span class="l">${SV(ic, 18)}${esc(t)}</span><span class="r"></span></div>`).join('');
+$('whenOpts').addEventListener('click', e => { const o = e.target.closest('.opt'); if (!o) return;
+  [...$('whenOpts').children].forEach(x => x.classList.toggle('on', x === o)); state.when = o.dataset.w; $('whenGo').classList.remove('off'); orb.cheer(); });
+$('whenGo').addEventListener('click', () => show('photos'));
+
+// ---- photos ---------------------------------------------------------------------------------------------------------------
+const svgUri = s0 => 'data:image/svg+xml;utf8,' + encodeURIComponent(s0);
+const PH = {
+  furn: [svgUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#C9C4BC"/><rect y="66" width="96" height="30" fill="#A9A39A"/><rect x="18" y="30" width="60" height="44" rx="3" fill="#8B6A4E"/><rect x="22" y="34" width="52" height="10" rx="2" fill="#9E7B5C"/><rect x="22" y="47" width="52" height="10" rx="2" fill="#9E7B5C"/><rect x="22" y="60" width="52" height="10" rx="2" fill="#9E7B5C"/></svg>'),
+         svgUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#D8D2C6"/><path d="M8 60l30-8 50 10v26H8z" fill="#B7AE9F"/><path d="M14 58l26-30 40 8-14 32z" fill="#C49A6C"/></svg>')],
+  room: [svgUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#DCD6CC"/><rect y="64" width="96" height="32" fill="#A88F74"/><rect x="54" y="16" width="28" height="34" rx="2" fill="#EEF3F7"/><rect x="10" y="44" width="34" height="24" rx="4" fill="#8E8A97"/></svg>'),
+         svgUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#E6E1D8"/><rect y="62" width="96" height="34" fill="#B49A7E"/><rect x="14" y="20" width="40" height="30" fill="#F2EEE8"/><rect x="60" y="40" width="22" height="26" rx="3" fill="#6F6B78"/></svg>')],
+  yard: [svgUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#B9C7A8"/><rect y="58" width="96" height="38" fill="#7E9A5E"/><ellipse cx="30" cy="70" rx="20" ry="8" fill="#C8782F"/><ellipse cx="62" cy="76" rx="22" ry="9" fill="#C8782F"/></svg>'),
+         svgUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#8FA874"/><g fill="#D2873A"><ellipse cx="22" cy="30" rx="8" ry="3"/><ellipse cx="60" cy="22" rx="7" ry="3"/><ellipse cx="40" cy="56" rx="9" ry="3.5"/><ellipse cx="74" cy="64" rx="8" ry="3"/></g></svg>')],
+};
+const photoSet = () => { const t = state.task.toLowerCase(); return /yard|leaf|leaves|lawn|rake|mow|garden/.test(t) ? 'yard' : /clean|paint/.test(t) ? 'room' : 'furn'; };
+function drawTiles() { setTimeout(buttons, 0);
+  const p = state.photos;
+  $('tiles').innerHTML = p.map(u => `<div class="tile" style="background-image:url('${u.url}')"></div>`).join('') +
+    (p.length < 3 ? `<div class="tile add" id="addTile" role="button" aria-label="Add photos">${SV('<path d="M12 5v14M5 12h14"/>', 24)}</div>` : '') + [...Array(Math.max(0, 2 - p.length))].map(() => '<div class="tile"></div>').join('');
+  $('photoGo').classList.toggle('off', !p.length); $('excap').style.display = p.some(u => u.ex) ? '' : 'none'; $('photoEx').style.visibility = p.length ? 'hidden' : 'visible';
+  const a = $('addTile'); if (a) a.onclick = () => $('fileIn').click();
+}
+function addPhotos(list) { list.forEach(u => { if (state.photos.length < 3) state.photos.push(u); }); drawTiles(); orb.cheer();
+  if (!reduced) [...$('tiles').children].slice(state.photos.length - list.length, state.photos.length).forEach((el, i) => el.animate([{ opacity: 0, transform: 'scale(0.6) rotate(-8deg)' }, { opacity: 1, transform: 'scale(1.06)', offset: 0.6 }, { opacity: 1, transform: 'none' }], { duration: 480, delay: i * 90, easing: CB, fill: 'backwards' })); }
+$('fileIn').addEventListener('change', e => { if (screen === 'chat') { const l = [...e.target.files].filter(f => f.type.startsWith('image/')).slice(0, 3).map(f => ({ url: URL.createObjectURL(f) })); e.target.value = ''; if (l.length) { state.photos = l; showPics(); } return; } addPhotos([...e.target.files].filter(f => f.type.startsWith('image/')).map(f => ({ url: URL.createObjectURL(f) }))); e.target.value = ''; });
+$('photoEx').addEventListener('click', () => addPhotos(PH[photoSet()].map(url => ({ url, ex: true }))));
+$('photoGo').addEventListener('click', afterScope);
+$('photoSkip').addEventListener('click', () => { state.photos = []; afterScope(); });
+
+// ---- address --------------------------------------------------------------------------------------------------------------
+function showAddr() { const v = $('addrIn').value; $('addrShow').innerHTML = v ? esc(v) + '<span class="caret"></span>' : '<span class="ph">Street address</span>';
+  const ok = v.trim().length >= 5; $('sugA').textContent = v.trim(); $('sug').classList.toggle('on', ok); $('addrGo').classList.toggle('off', !ok); $('addrEx').style.display = v ? 'none' : ''; }
+$('addrIn').addEventListener('input', () => { showAddr(); orb.nod(); }); $('addrTap').addEventListener('click', () => $('addrIn').focus({ preventScroll: true }));
+function typeInto(el, text, after, ms = 50) { el.value = ''; after(); [...text].forEach((c, i) => setTimeout(() => { el.value += c; el.dispatchEvent(new Event('input')); }, ms * (i + 1))); }
+$('addrEx').addEventListener('click', () => typeInto($('addrIn'), '123 Example Ave NE, Redmond, WA 98052', showAddr, 28));
+const useAddr = () => { if (screen !== 'where') return; state.where = $('addrIn').value.trim(); $('addrIn').blur(); orb.cheer();
+  const cur = $('p-where'); [...cur.querySelectorAll('[data-in]')].forEach((k, i) => k.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(10px)' }], { duration: 260, delay: i * 25, fill: 'forwards' }));
+  $('prog').style.opacity = 0; $('back').style.opacity = 0; screen = 'sending'; place(false); $('status').textContent = 'Sending your request…'; $('status').style.top = orbTarget().y + 78 + 'px'; $('status').style.opacity = 1;
+  setTimeout(() => { O.fly = performance.now(); }, 380); setTimeout(review, 760); setTimeout(() => { $('status').style.opacity = 0; setTimeout(() => { $('status').textContent = 'Checking your code…'; }, 400); }, 1100); };
+$('sug').addEventListener('click', useAddr); $('addrGo').addEventListener('click', useAddr);
+
+// ---- phone and code ---------------------------------------------------------------------------------------------------------
+const fmtPhone = d => { const p = (d + '··········').slice(0, 10); return `(${p.slice(0, 3)}) ${p.slice(3, 6)}-${p.slice(6)}`; };
+function showPhone() { const d = $('phoneIn').value.replace(/\D/g, '').slice(0, 10); $('phoneIn').value = d; state.phone = d;
+  let out = '', k = 0; for (const ch of fmtPhone(d)) { if (ch === '·') out += '<span class="ph">0</span>'; else if (/\d/.test(ch)) { out += ch; k++; } else out += (k < d.length || d.length === 10) ? ch : `<span class="ph">${ch}</span>`; }
+  $('phoneShow').innerHTML = out; $('phoneGo').classList.toggle('off', d.length !== 10); }
+$('phoneIn').addEventListener('input', () => { showPhone(); orb.nod(); }); $('phoneTap').addEventListener('click', () => $('phoneIn').focus({ preventScroll: true }));
+$('phoneEx').addEventListener('click', () => typeInto($('phoneIn'), '4255551234', showPhone));
+$('phoneGo').addEventListener('click', () => { $('codeSub').textContent = `We texted a code to ${fmtPhone(state.phone)}.`; show('code'); });
+let lastLen = 0;
+function showCode() { const d = $('codeIn').value.replace(/\D/g, '').slice(0, 6); $('codeIn').value = d;
+  $('boxes').innerHTML = [...Array(6)].map((_, i) => `<div class="box${i === d.length ? ' cur' : ''}">${d[i] || ''}</div>`).join('');
+  if (d.length > lastLen && !reduced) $('boxes').children[d.length - 1].animate([{ transform: 'scale(0.86)' }, { transform: 'scale(1.08)', offset: 0.6 }, { transform: 'none' }], { duration: 300, easing: CB });
+  if (d.length === 6 && lastLen < 6) setTimeout(() => { if (screen === 'code' && $('codeIn').value.length === 6) $('verify').click(); }, 650);
+  if (d.length !== lastLen) orb.code(d.length); lastLen = d.length; $('verify').classList.toggle('off', d.length !== 6); }
+$('codeIn').addEventListener('input', showCode); $('boxes').addEventListener('click', () => $('codeIn').focus({ preventScroll: true }));
+$('resend').addEventListener('click', () => { const h = $('p-code').querySelector('.help'); h.textContent = 'We sent a new code.'; h.classList.add('on'); orb.nod(); });
+$('codeEx').addEventListener('click', () => typeInto($('codeIn'), '284913', showCode, 120));
+
+// ---- verify: a commitment. The screen clears, the orb rests while the light rises, then it wins and carries you to the send -----
+let verifying = false;
+$('verify').addEventListener('click', () => {
+  if (verifying) return; verifying = true;
+  const p = $('verify'); p.classList.add('lit'); p.textContent = 'Checking…'; $('codeIn').blur(); light.target = 0.6; $('footfx').style.opacity = 1;
+  setTimeout(() => { const cur = document.querySelector('.pane.on'); [...cur.querySelectorAll('[data-in]')].forEach((k, i) => k.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(10px)' }], { duration: 300, delay: i * 30, fill: 'forwards' }));
+    $('prog').style.opacity = 0; $('back').style.opacity = 0; screen = 'verify'; place(false); orb.set('verify'); $('status').style.top = Hd * 0.42 + 100 + 'px'; $('status').style.opacity = 1; }, 500);
+  setTimeout(() => { $('status').textContent = 'Code accepted'; orb.set('done'); light.target = 0; }, 2300);
+    setTimeout(() => { $('status').style.opacity = 0; setTimeout(() => { $('status').textContent = 'Checking your code…'; }, 400); state.verified = true; p.classList.remove('lit'); p.textContent = 'Verify code'; $('footfx').style.opacity = 0; verifying = false; $('prog').style.opacity = 1; $('back').style.opacity = 1;
+    const on = document.querySelector('.pane.on'); if (on) on.classList.remove('on'); show('where'); }, 3300);
+});
+
+// ---- the light (v6 aurora) ------------------------------------------------------------------------------------------------
+function aurora(t, g) { fx.clearRect(0, 0, 393, Hd); if (g <= 0.002) return; fx.globalCompositeOperation = V !== 'b' ? 'lighter' : 'source-over';
+  const foot = fx.createRadialGradient(196, Hd + 51, 20, 196, Hd + 51, 200 + 300 * g); foot.addColorStop(0, `rgba(110,90,245,${0.75 * g})`); foot.addColorStop(0.45, `rgba(84,64,220,${0.32 * g})`); foot.addColorStop(1, 'rgba(84,64,220,0)');
+  fx.fillStyle = foot; fx.fillRect(0, 0, 393, Hd);
+  for (const [x, c] of [[0, '96,120,255'], [393, '168,120,255']]) { const cg = fx.createRadialGradient(x, Hd, 0, x, Hd, 220 + 120 * g); cg.addColorStop(0, `rgba(${c},${0.8 * g})`); cg.addColorStop(1, `rgba(${c},0)`); fx.fillStyle = cg; fx.fillRect(0, 0, 393, Hd); }
+  fx.globalCompositeOperation = 'source-over'; }
+
+// ---- the v6 engine sends the request ------------------------------------------------------------------------------------------
+function review() {
+  const e = state.ex, words = state.task.split(/\s+/).filter(Boolean);
+  const headline = e ? e.h : 'Your request', mono = e ? e.m : (words.slice(0, 2).map(w => w[0]).join('') || 'HX').toUpperCase();
+  const when = state.when || "I'm flexible", where = state.where || 'Not added', ph = state.photos.length;
+  window.__ltpCfg = { title: 'Review request', monogram: mono, toPrefix: '', payeeName: state.task.length > 34 ? state.task.slice(0, 33).trim() + '…' : state.task, headline, amount: headline,
+    context: 'Nothing is booked until you approve it.', rows: [['When', when], ['Where', where], ['Photos', ph ? `${ph} added` : 'None']],
+    label: 'Tap or swipe up to send', keepGoing: 'Keep going', releaseCaption: 'Let go to send', payingPre: 'Sending your request to ', payingName: 'local businesses',
+    successTitle: 'Request sent', successLine: 'Ready for quotes.', paidAt: '', receipt: [['Request', headline], ['When', when], ['Next', 'Local businesses quote it']],
+    insetTop: framed ? 47 : insetTop, insetBottom: framed ? 34 : insetBottom, corner: framed ? 55 : 0, reduced, enabled: true, nonce: 'proto' };
+  $('dim').style.opacity = 1;
+  setTimeout(() => { const f = $('engine'); f.style.display = 'block'; f.style.opacity = 0; f.onload = () => { if (f.src.endsWith('engine.html')) requestAnimationFrame(() => { f.style.opacity = 1; }); }; f.src = 'engine.html'; }, V === 'b' ? 480 : 200);
+}
+window.__onEngine = raw => { const m = JSON.parse(raw), f = $('engine'); if (m.type === 'pay') setTimeout(() => f.contentWindow.__ltp.set({ status: 'confirmed' }), 1400); if (m.type === 'done') $('end').style.display = 'flex'; };
+function restart() {
+  const f = $('engine'); f.onload = null; f.style.display = 'none'; f.src = 'about:blank'; $('end').style.display = 'none'; $('dim').style.opacity = 0;
+  Object.assign(state, { task: '', ex: null, when: '', photos: [], where: '', phone: '' }); ['taskIn', 'addrIn', 'phoneIn', 'codeIn'].forEach(i => { $(i).value = ''; });
+  [...$('whenOpts').children].forEach(x => x.classList.remove('on')); $('whenGo').classList.add('off'); O.fly = 0; $('prog').style.opacity = 1; $('status').style.opacity = 0; verifying = false; state.verified = false; chatReset(); $('sms').classList.remove('on'); $('p-welcome').querySelector('.help').classList.remove('on', 'warn'); [...$('chips').children].forEach(c => c.classList.remove('on')); $('chips').classList.add('hide'); $('seeEx').style.display = '';
+  renderTask(); drawTiles(); showAddr(); showPhone(); document.querySelectorAll('.pane').forEach(p => p.classList.remove('on')); bubI = 0; show('welcome');
+}
+$('again').addEventListener('click', restart); $('restart').addEventListener('click', restart);
+$('orb').addEventListener('pointerdown', () => { if (screen === 'welcome') clearTimeout(0); });
+buttons(); setV(V); setHero(HERO); setIntake(INTAKE); fit(); window.addEventListener('resize', fit); renderTask(); drawTiles(); showAddr(); showPhone(); show('welcome');
+window.__show = show; window.__state = state;
+}
+</script>
+</body></html>

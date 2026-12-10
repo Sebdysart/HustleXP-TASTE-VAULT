@@ -113,6 +113,12 @@ Locked items. A builder, critic or judge may not change these. Only Sebastian un
 | Onb-8 founder score | 80% of reference caliber | 2026-12-09 |
 | Onb-9 welcome (founder) | "way to much text needs to be very simple minimalist". Welcome is orb, headline, one short line, the field, Continue, sign in. Examples hide behind "See examples" and also appear when the greyed Continue is tapped | 2026-12-09 |
 | Onb-10 textures (founder) | Match the ssspin.io reference (05-References/external/ssspin): charcoal top area (A) or light grey top (B), every question on a white sheet with a grabber, grey fills with no outlines, one black pill, selected options turn black. Orb 20% smaller (welcome 141pt, steps 120, verify 136). C adds a full dark mode (dark sheet, white pill). The v6 review and send screens are unchanged | 2026-12-09 |
+| Onb-10 founder score | 90/100. "i think it looks good but martin hates the hero" | 2026-12-09 |
+| Onboarding look (founder) | C dark mode only ships (dark top, dark sheet, white pill). A and B are retired | 2026-12-09 |
+| Onboarding intake (founder) | Build both the fixed steps and an AI-chat intake with the orb, side by side behind a switch, to compare | 2026-12-09 |
+| Onboarding hero (founder deferred to Claude) | Martin dislikes the orb, reason unknown. Three options behind a switch for the founders to pick: orb with face, faceless orb, the HustleXP bolt mark | 2026-12-09 |
+| Onb-11 accepted (founder) | 1 sign-in after the job is confirmed and before the address; 2 "Quotes show the business price, the HustleXP platform fee and tax before you pay."; 3 "You can only pay businesses that have shown proof of insurance."; 5 "Continue with Apple" on sign-in; 6 optional, unticked text-message consent on the phone screen; 7 a "not offered yet" message for plumbing, electrical, caretaking and vehicle requests | 2026-12-09 |
+| Onb-11 declined (founder) | 4 a service-area check message on the address. Not re-pitched unless something changes | 2026-12-09 |
 
 ## Rules (always)
 - No glows, glass blur, sparkles or eyebrows. Gradients only as unlocked above.

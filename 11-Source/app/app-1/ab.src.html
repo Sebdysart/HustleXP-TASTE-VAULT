@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>HustleXP · Core screens A/B (design preview, App-1)</title>
+<meta name="claude:search" content="A clickable dark phone prototype comparing two layouts for a local-services app's request, quote and task screens, with a status band, progress list, fee breakdown, a white payment panel and a job-complete celebration. Blind A/B with switches.">
+<style>
+@font-face { font-family: Manrope; src: url(__FONT__) format('truetype'); font-weight: 200 800; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { width: 100%; height: 100%; overflow: hidden; font-family: Manrope, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+:root { --base: #0E0F11; --sheet: #17191C; --fill: #222529; --fill2: #25282C; --ink: #F5F5F7; --mut: #A4A4AA; --vio: #C4B5FD; --ok: #4ADE80; --cb: cubic-bezier(0.2,0,0,1); }
+body { background: #000; color: var(--ink); }
+body.framed { background: radial-gradient(120% 90% at 50% 38%, #F4F3F6 0%, #ECEBEF 55%, #E2E1E6 100%); }
+#device { position: absolute; overflow: hidden; background: var(--base); }
+body.framed #device { border-radius: 55px; box-shadow: 0 0 0 11px #050506, 0 0 0 14px #B9B9BE, 0 40px 80px -20px rgba(20,18,30,0.45); }
+#app { position: absolute; left: 0; top: 0; width: 393px; transform-origin: 0 0; overflow: hidden; background: var(--base); }
+#bg { position: absolute; inset: 0; background: radial-gradient(120% 50% at 20% 0%, #1D2024 0%, #121416 58%, #0D0E10 100%); }
+#glow { position: absolute; left: -10%; right: -10%; top: 0; height: var(--gh, 360px); pointer-events: none; opacity: 0; transition: opacity 600ms var(--cb);
+  background: radial-gradient(70% 60% at 50% 100%, rgba(124,58,237,0.75), rgba(124,58,237,0.25) 45%, transparent 78%); }
+body.glow #glow { opacity: calc(0.5 + var(--g, 0.5) * 0.5); }
+.sb { height: 47px; display: none; align-items: flex-end; justify-content: space-between; padding: 0 34px 8px 40px; font-size: 16px; font-weight: 700; position: absolute; left: 0; right: 0; top: 0; z-index: 20; pointer-events: none; }
+body.framed .sb { display: flex; }
+.hi { position: absolute; bottom: 8px; left: 129.5px; width: 134px; height: 5px; border-radius: 3px; background: #F5F5F7; opacity: .7; display: none; z-index: 20; }
+body.framed .hi { display: block; }
+.top { position: absolute; left: 0; right: 0; height: 52px; display: flex; align-items: center; justify-content: center; z-index: 6; }
+.back { position: absolute; left: 14px; height: 44px; padding: 0 16px 0 10px; gap: 4px; border-radius: 22px; font-size: 16px; font-weight: 700; display: flex; align-items: center; background: rgba(255,255,255,0.1); cursor: pointer; }
+.toptitle { font-size: 16px; font-weight: 700; }
+#view { position: absolute; left: 0; right: 0; bottom: 0; overflow: hidden; }
+.scroll { position: absolute; inset: 0; overflow-y: auto; scrollbar-width: none; } .scroll::-webkit-scrollbar { display: none; }
+.cat { font-size: 15px; font-weight: 600; color: var(--vio); }
+.sub { font-size: 16px; line-height: 23px; color: var(--mut); font-weight: 500; }
+/* layout X: status band + dark sheet */
+.zone { padding: 18px 22px 26px; }
+.zone .job { font-size: 15px; font-weight: 600; color: var(--mut); margin-bottom: 6px; }
+.zone .stage { font-size: 30px; line-height: 35px; font-weight: 700; letter-spacing: -0.03em; }
+.zone .sub { margin-top: 10px; }
+.sheetX { background: var(--sheet); border-radius: 30px 30px 0 0; padding: 30px 22px 230px; position: relative; min-height: 60%; box-shadow: 0 -12px 40px rgba(0,0,0,0.4); }
+.sheetX::before { content: ''; position: absolute; top: 9px; left: 50%; width: 38px; height: 5px; margin-left: -19px; border-radius: 3px; background: #3A3D42; }
+/* layout Y: single column */
+.colY { padding: 14px 22px 240px; }
+.colY .stageline { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: var(--vio); }
+.colY .stageline i { width: 9px; height: 9px; border-radius: 5px; background: #A78BFA; }
+.colY .title { margin-top: 10px; font-size: 28px; line-height: 33px; font-weight: 700; letter-spacing: -0.03em; }
+.colY .sub { margin-top: 10px; }
+.block { margin-top: 18px; background: var(--fill); border-radius: 18px; padding: 4px 16px; }
+.h3 { margin-top: 24px; font-size: 15px; font-weight: 700; color: var(--mut); }
+/* rows */
+.fact { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding: 13px 0; font-size: 16px; line-height: 22px; }
+.fact + .fact { border-top: 1px solid rgba(255,255,255,0.06); }
+.fact .l { color: var(--mut); font-weight: 500; flex: none; }
+.fact .v { text-align: right; font-weight: 600; }
+.fact .v small { display: block; font-size: 15px; font-weight: 500; color: var(--mut); }
+.fact .ok { color: var(--ok); } .fact s { color: var(--mut); font-weight: 500; margin-right: 6px; }
+.fact .act { color: var(--vio); font-weight: 700; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; margin: -11px 0; padding-left: 10px; }
+.fact.total { font-size: 18px; } .fact.total .v { font-size: 20px; }
+.thumbs { display: flex; gap: 6px; justify-content: flex-end; } .thumbs i { width: 46px; height: 46px; border-radius: 10px; background-size: cover; }
+/* progress list (X) */
+.prog { display: flex; flex-direction: column; }
+.step { display: flex; gap: 14px; align-items: flex-start; position: relative; padding: 8px 0; }
+.step .dot { flex: none; width: 24px; height: 24px; border-radius: 12px; margin-top: 1px; position: relative; box-shadow: inset 0 0 0 2px #3A3D42; }
+.step.done .dot { background: #F5F5F7; box-shadow: none; } .step.done .dot::after { content: ''; position: absolute; left: 8px; top: 4px; width: 6px; height: 11px; border: solid #111114; border-width: 0 2.4px 2.4px 0; transform: rotate(45deg); }
+.step.cur .dot { box-shadow: inset 0 0 0 2px #A78BFA; } .step.cur .dot::after { content: ''; position: absolute; inset: 6px; border-radius: 6px; background: #A78BFA; }
+.step::before { content: ''; position: absolute; left: 11px; top: 34px; bottom: -8px; width: 2px; background: #2E3135; } .step:last-child::before { display: none; }
+.step.done::before { background: #5C5F66; }
+.step .t { font-size: 17px; font-weight: 700; line-height: 23px; } .step.todo .t { color: var(--mut); font-weight: 600; }
+.step .m { font-size: 15px; color: var(--mut); font-weight: 500; line-height: 21px; }
+/* stepper (Y) */
+.stepper { margin-top: 22px; } .stepper .bar { display: flex; gap: 5px; } .stepper .bar i { flex: 1; height: 5px; border-radius: 3px; background: #2E3135; } .stepper .bar i.on { background: #F5F5F7; } .stepper .bar i.cur { background: #A78BFA; }
+.stepper .lab { margin-top: 10px; display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; color: var(--mut); } .stepper .lab b { color: var(--ink); }
+/* actions */
+.dock { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 22px 0; z-index: 5; background: linear-gradient(to bottom, rgba(14,15,17,0), var(--base) 26%); }
+body.lx .dock { background: linear-gradient(to bottom, rgba(23,25,28,0), var(--sheet) 26%); }
+.pill { position: relative; height: 58px; border-radius: 29px; background: #F5F5F7; color: #111114; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 18px; font-weight: 700; cursor: pointer; transition: transform 140ms; user-select: none; }
+.pill:active { transform: scale(0.98); } .pill.sec { background: var(--fill2); color: var(--ink); } .pill + .pill { margin-top: 8px; }
+.links { display: flex; justify-content: center; gap: 0; margin-top: 4px; } .links b { white-space: nowrap; min-height: 44px; display: flex; align-items: center; padding: 0 7px; font-size: 15px; font-weight: 600; color: var(--mut); cursor: pointer; }
+.hint { text-align: center; font-size: 15px; color: var(--mut); margin-top: 10px; }
+.spin { width: 22px; height: 22px; border-radius: 11px; border: 2.5px solid rgba(17,17,20,0.2); border-top-color: #111114; animation: sp .8s linear infinite; }
+.pill.white .spin, .pill.sec .spin { border-color: rgba(245,245,247,.25); border-top-color: #F5F5F7; }
+.chk { width: 22px; height: 22px; border-radius: 11px; background: #111114; position: relative; } .chk::after { content: ''; position: absolute; left: 8px; top: 4px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2.2px 2.2px 0; transform: rotate(45deg); }
+@keyframes sp { to { transform: rotate(360deg); } }
+/* bottom sheets */
+#scrim { position: absolute; inset: 0; background: rgba(0,0,0,0.55); opacity: 0; pointer-events: none; transition: opacity 320ms var(--cb); z-index: 12; }
+#scrim.on { opacity: 1; pointer-events: auto; }
+#bs { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 30px 30px 0 0; background: var(--sheet); padding: 30px 22px 0; transform: translateY(105%); transition: transform 480ms var(--cb), background 300ms; z-index: 13; }
+#bs.on { transform: none; } #bs::before { content: ''; position: absolute; top: 9px; left: 50%; width: 38px; height: 5px; margin-left: -19px; border-radius: 3px; background: #3A3D42; }
+#bs.white { background: #FFFFFF; color: #111114; } #bs.white::before { background: #D6D6DB; }
+#bs.white .sub, #bs.white .fact .l, #bs.white .fact .v small { color: #5E5E64; } #bs.white .fact + .fact { border-top-color: #EDEDF0; } #bs.white .fact s { color: #5E5E64; }
+#bs.white .pill { background: #111114; color: #fff; } #bs.white .pill .spin { border-color: rgba(255,255,255,.25); border-top-color: #fff; } #bs.white .pill .chk { background: #fff; } #bs.white .pill .chk::after { border-color: #111114; }
+#bs.white .block { background: #F3F3F5; } #bs.white .links b { color: #5E5E64; }
+.bsh { font-size: 26px; line-height: 31px; font-weight: 700; letter-spacing: -0.03em; }
+.x { position: absolute; right: 14px; top: 14px; width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; cursor: pointer; background: rgba(127,127,140,0.18); }
+.opts { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
+.opt { min-height: 58px; border-radius: 16px; background: var(--fill); display: flex; align-items: center; justify-content: space-between; padding: 0 18px; font-size: 17px; font-weight: 700; cursor: pointer; }
+.opt small { display: block; font-size: 15px; font-weight: 500; color: var(--mut); }
+.opt.on { background: #F5F5F7; color: #111114; } .opt.on small { color: #5E5E64; }
+.code { margin: 22px 0 8px; font-size: 44px; font-weight: 700; letter-spacing: 0.08em; text-align: center; }
+.proofs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 18px; } .proofs i { aspect-ratio: 1; border-radius: 14px; background-size: cover; }
+.toast { position: absolute; left: 22px; right: 22px; bottom: 110px; background: #F5F5F7; color: #111114; border-radius: 16px; padding: 14px 16px; font-size: 16px; font-weight: 600; z-index: 15; opacity: 0; transform: translateY(10px); transition: opacity 300ms, transform 300ms var(--cb); pointer-events: none; }
+.toast.on { opacity: 1; transform: none; }
+/* win */
+#win { position: absolute; inset: 0; z-index: 16; pointer-events: none; display: none; }
+#win canvas { position: absolute; inset: 0; }
+#win .msg { position: absolute; left: 0; right: 0; top: 40%; text-align: center; opacity: 0; }
+#win .msg .ck { width: 72px; height: 72px; border-radius: 36px; background: #F5F5F7; margin: 0 auto 18px; position: relative; } #win .msg .ck::after { content: ''; position: absolute; left: 27px; top: 15px; width: 14px; height: 30px; border: solid #111114; border-width: 0 4px 4px 0; transform: rotate(45deg); }
+#win .msg .t { font-size: 32px; font-weight: 700; letter-spacing: -0.03em; } #win .msg .s { font-size: 17px; color: var(--mut); margin-top: 8px; }
+#edge { position: absolute; inset: 0; z-index: 17; pointer-events: none; opacity: 0; border-radius: inherit; }
+#edge::before, #edge::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 3px; background: conic-gradient(from var(--a, 0deg), #A78BFA, #67E8F9, #F0ABFC, #FDE68A, #A78BFA);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+#edge::after { filter: blur(10px); opacity: .8; padding: 6px; }
+/* preview chrome */
+#chrome { position: absolute; display: none; color: #6E6A75; font-size: 14px; font-weight: 600; width: 300px; }
+body.framed #chrome { display: block; }
+#chrome .restart { cursor: pointer; color: #6D28D9; }
+.segl { font-size: 12px; font-weight: 700; color: #6E6A75; margin: 14px 0 6px; }
+.seg { display: inline-flex; padding: 3px; border-radius: 12px; background: rgba(20,18,30,0.07); }
+.seg button { border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 700; color: #6E6A75; padding: 7px 12px; border-radius: 9px; cursor: pointer; }
+.seg button.on { background: #fff; color: #15121B; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+body.poster #chrome .seg, body.poster #chrome .segl { display: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style></head>
+<body>
+<div id="chrome"><div style="display:flex;align-items:center;gap:10px"><img src="__MARK__" width="22" height="22" alt="">Design preview · Core screens A/B, round App-1</div>
+  <div style="margin-top:6px;font-weight:500">Businesses, prices and photos are illustrative. <span class="restart" id="restart">Restart</span></div>
+  <div class="segl">Screen</div><div class="seg"><button data-s="request">Request</button><button data-s="proposal">Proposal</button><button data-s="task">Task</button></div>
+  <div class="segl">Layout</div><div class="seg"><button data-l="x">X</button><button data-l="y">Y</button></div>
+  <div class="segl">Status band</div><div class="seg"><button data-b="charcoal">Charcoal</button><button data-b="glow">Violet glow</button></div>
+  <div class="segl">Job-complete moment (Task)</div><div class="seg"><button data-w="flood">Flood + edge</button><button data-w="edge">Edge + check</button></div>
+</div>
+<div id="device"><div id="app">
+  <div id="bg"></div><div id="glow"></div>
+  <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="top" id="top"><div class="back" id="back" role="button" tabindex="0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></div><div class="toptitle" id="toptitle"></div></div>
+  <div id="view"></div>
+  <div id="scrim"></div><div id="bs" role="dialog" aria-modal="true"></div>
+  <div class="toast" id="toast" role="status"></div>
+  <div id="win"><canvas id="wc"></canvas><div class="msg"><div class="ck"></div><div class="t">Job complete</div><div class="s">You confirmed the agreed work.</div></div></div>
+  <div id="edge"></div>
+  <div class="hi"></div>
+</div></div>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const q = new URLSearchParams(location.search); if (q.has('poster')) document.body.classList.add('poster');
+const P = { s: q.get('s') || 'request', l: q.get('l') || 'x', b: q.get('b') || 'charcoal', w: q.get('w') || 'flood' };
+const svg = s => 'data:image/svg+xml;utf8,' + encodeURIComponent(s);
+const LAWN = [svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#9DB7D4"/><rect y="40" width="96" height="56" fill="#5F9447"/><path d="M0 52h96M0 64h96M0 76h96M0 88h96" stroke="#6FA653" stroke-width="5"/><rect x="62" y="22" width="26" height="22" fill="#D8CFC2"/></svg>'),
+  svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#5F9447"/><path d="M-10 10l120 60M-10 30l120 60M-10 50l120 60M-10-10l120 60" stroke="#6FA653" stroke-width="7"/></svg>'),
+  svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#A9C2DA"/><rect y="56" width="96" height="40" fill="#5F9447"/><rect x="10" y="50" width="76" height="8" fill="#B9B1A3"/><path d="M0 70h96M0 84h96" stroke="#6FA653" stroke-width="5"/></svg>')];
+const S = { paid: false, completed: false, chose: null };
+
+// ---- the three screens, one data model, two layouts -------------------------------------------------------------------
+function data(s) {
+  if (s === 'request') return { top: 'Request', cat: 'Assembly & mounting', job: 'Assemble an IKEA desk', stage: 'Waiting for quotes', glow: 0.35,
+    support: 'Sent to every eligible local business. HustleXP checks each quote before you see it.',
+    steps: [['done', 'Request sent', 'Nov 30'], ['cur', 'Quotes', 'None yet'], ['todo', 'Approve and pay', 'Nothing is booked until you do'], ['todo', 'Work done', '']], stepN: 2,
+    facts: [['When', 'Flexible', 'Within 2 weeks'], ['Where', '123 Example Ave NE', '<span class="ok">✓</span> Address confirmed'], ['Work', '3 activities', '', 'See all'], ['Photos', 'None yet', 'Photos help businesses quote']],
+    primary: ['Add photos', () => toast('Photo picker would open here.')], links: ['Share request', 'Contact support', 'Delete request'] };
+  if (s === 'proposal') return { top: 'Proposal', cat: 'Assemble an IKEA desk', job: 'Business 236405 · Verified business', stage: S.paid ? 'Paid. Your task is set.' : 'Your first quote is ready', glow: 0.6,
+    support: S.paid ? 'Business 236405 has your date. Work continues in your task.' : 'Reviewed by HustleXP before it reached you. The legal name shows before you pay.',
+    steps: [['done', 'Request sent', 'Nov 30'], ['done', 'Quotes', '1 ready'], [S.paid ? 'done' : 'cur', 'Approve and pay', S.paid ? 'Paid Dec 9' : 'Nothing is booked until you do'], [S.paid ? 'cur' : 'todo', 'Work done', S.paid ? 'Scheduled ' + (S.chose || 'Dec 11') : '']], stepN: S.paid ? 4 : 3,
+    money: true, facts: [['Window', 'Dec 10 – Dec 13', ''], ['Work', '1. Assemble an IKEA desk', 'Assembly only, customer supplies the parts'], ['Quote valid until', 'Dec 12, 5:00 PM', '']],
+    primary: S.paid ? ['View task', () => go('task')] : ['Choose a date', dateSheet], secondary: S.paid ? null : ['Message', () => toast('The conversation would open here.')], links: S.paid ? [] : ['Decline'] };
+  return { top: 'Task', cat: 'Lawn care', job: 'Mow the lawn', stage: S.completed ? 'Job complete' : 'Proof is in. Check it.', glow: S.completed ? 0.8 : 0.5,
+    support: S.completed ? 'You confirmed the agreed work was done. Leave a review when you have a minute.' : 'Share your completion code only if the work matches what you agreed.',
+    steps: [['done', 'Paid', '$87.39 · Dec 2'], ['done', 'Scheduled', 'Dec 9'], [S.completed ? 'done' : 'cur', 'Proof submitted', 'Today, 2:14 PM'], [S.completed ? 'done' : 'todo', 'You confirm', S.completed ? 'Today' : ''], [S.completed ? 'cur' : 'todo', 'Leave a review', '']], stepN: S.completed ? 5 : 3,
+    facts: [['Agreed', '1. Mow the lawn', 'Lawn care'], ['Business', 'Business 236405', '', 'Message'], ['Proof', S.completed ? '3 photos' : '<span class="thumbs">' + LAWN.map(u => `<i style="background-image:url('${u}')"></i>`).join('') + '</span>', '']],
+    primary: S.completed ? ['Leave a review', () => toast('The review form would open here.')] : ['Review completion proof', proofSheet], links: ['Photos', 'Activity', 'Help'] };
+}
+const moneyRows = wh => `<div class="block">
+  <div class="fact"><span class="l">Business price</span><span class="v">$80.00</span></div>
+  <div class="fact"><span class="l">HustleXP platform fee</span><span class="v"><s>$6.00</s>$0.00<small>First job, no fee</small></span></div>
+  <div class="fact"><span class="l">Tax</span><span class="v">$8.08</span></div>
+  <div class="fact total"><span class="l">Total</span><span class="v">$88.08</span></div></div>`;
+const factHTML = f => `<div class="fact"><span class="l">${f[0]}</span><span class="v">${f[1]}${f[2] ? `<small>${f[2]}</small>` : ''}</span>${f[3] ? `<span class="act" role="button" tabindex="0">${f[3]}</span>` : ''}</div>`;
+const stepsHTML = st => `<div class="prog">${st.map(([c, t, m]) => `<div class="step ${c}"><span class="dot"></span><div><div class="t">${t}</div>${m ? `<div class="m">${m}</div>` : ''}</div></div>`).join('')}</div>`;
+
+function render(animate) {
+  const d = data(P.s); $('toptitle').textContent = d.top; document.documentElement.style.setProperty('--g', d.glow);
+  document.body.classList.toggle('glow', P.b === 'glow'); document.body.classList.toggle('lx', P.l === 'x');
+  const actions = `<div class="dock" id="dock">${d.primary ? `<div class="pill" id="primary" role="button" tabindex="0">${esc(d.primary[0])}</div>` : ''}${d.secondary ? `<div class="pill sec" id="secondary" role="button" tabindex="0">${esc(d.secondary[0])}</div>` : ''}
+    ${d.links.length ? `<div class="links">${d.links.map(l => `<b role="button" tabindex="0">${esc(l)}</b>`).join('')}</div>` : '<div style="height:12px"></div>'}</div>`;
+  let h;
+  if (P.l === 'x') {
+    h = `<div class="scroll" id="sc"><div class="zone"><div class="cat">${esc(d.cat)}</div><div class="job">${esc(d.job)}</div><div class="stage">${esc(d.stage)}</div><div class="sub">${esc(d.support)}</div></div>
+      <div class="sheetX">${stepsHTML(d.steps)}${d.money ? '<div class="h3">Quote</div>' + moneyRows() : ''}<div class="h3">Details</div><div class="block">${d.facts.map(factHTML).join('')}</div></div></div>${actions}`;
+  } else {
+    const n = d.steps.length;
+    h = `<div class="scroll" id="sc"><div class="colY"><div class="stageline"><i></i>${esc(d.stage)}</div><div class="title">${esc(P.s === 'proposal' ? 'Business 236405' : d.job)}</div>
+      <div class="sub">${esc(P.s === 'proposal' ? d.cat + ' · Verified business' : d.cat)}</div><div class="sub">${esc(d.support)}</div>
+      <div class="stepper"><div class="bar">${d.steps.map(([c]) => `<i class="${c === 'done' ? 'on' : c === 'cur' ? 'cur' : ''}"></i>`).join('')}</div><div class="lab"><b>${esc(d.steps.find(x => x[0] === 'cur') ? d.steps.find(x => x[0] === 'cur')[1] : 'All done')}</b><span>Step ${d.stepN} of ${n}</span></div></div>
+      ${d.money ? '<div class="h3">Quote</div>' + moneyRows() : ''}<div class="h3">Details</div><div class="block">${d.facts.map(factHTML).join('')}</div></div></div>${actions}`;
+  }
+  $('view').innerHTML = h;
+  if (d.primary) $('primary').onclick = d.primary[1]; if (d.secondary) $('secondary').onclick = d.secondary[1];
+  $('view').querySelectorAll('.links b, .act').forEach(b => { b.onclick = () => toast(b.textContent + ' would open here.'); });
+  document.querySelectorAll('[data-s]').forEach(b => b.classList.toggle('on', b.dataset.s === P.s)); document.querySelectorAll('[data-l]').forEach(b => b.classList.toggle('on', b.dataset.l === P.l));
+  document.querySelectorAll('[data-b]').forEach(b => b.classList.toggle('on', b.dataset.b === P.b)); document.querySelectorAll('[data-w]').forEach(b => b.classList.toggle('on', b.dataset.w === P.w));
+  requestAnimationFrame(() => { const z = $('view').querySelector(P.l === 'x' ? '.zone' : '.stepper'); if (z) document.documentElement.style.setProperty('--gh', (insetTop + 52 + z.offsetTop + z.offsetHeight + (P.l === 'x' ? 30 : -10)) + 'px'); });
+  if (animate && !reduced) {
+    const parts = P.l === 'x' ? [...$('view').querySelectorAll('.zone > *'), $('view').querySelector('.sheetX')] : [...$('view').querySelectorAll('.colY > *')];
+    parts.forEach((p, i) => p.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 40 + i * 50, easing: 'cubic-bezier(0.2,0,0,1)', fill: 'backwards' }));
+    $('view').querySelectorAll('.step.done .dot').forEach((dt, i) => dt.animate([{ transform: 'scale(0.4)', opacity: 0 }, { transform: 'scale(1.12)', opacity: 1, offset: 0.6 }, { transform: 'none' }], { duration: 420, delay: 300 + i * 120, easing: 'ease-out', fill: 'backwards' }));
+  }
+}
+function go(s) { P.s = s; render(true); }
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); }
+
+// ---- the commitment pill: spinner, then a check (state from the "server", not timers chained to the UI) ------------------
+function commit(pill, label, ms, then) { if (pill.dataset.busy) return; pill.dataset.busy = 1; pill.innerHTML = '<span class="spin"></span>';
+  setTimeout(() => { pill.innerHTML = `<span class="chk"></span>${label}`; if (!reduced) pill.animate([{ transform: 'scale(0.97)' }, { transform: 'scale(1.02)', offset: 0.6 }, { transform: 'none' }], { duration: 320 }); setTimeout(then, 650); }, reduced ? 0 : ms); }
+
+// ---- sheets ------------------------------------------------------------------------------------------------------------
+function openSheet(html, white) { const bs = $('bs'); bs.className = white ? 'white' : ''; bs.innerHTML = `<div class="x" id="bsx" role="button" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div>` + html + `<div style="height:${insetBottom + 14}px"></div>`;
+  requestAnimationFrame(() => { bs.classList.add('on'); $('scrim').classList.add('on'); }); $('bsx').onclick = closeSheet; }
+function closeSheet() { $('bs').classList.remove('on'); $('scrim').classList.remove('on'); }
+$('scrim').onclick = closeSheet;
+function dateSheet() {
+  openSheet(`<div class="bsh">Choose a date</div><div class="sub" style="margin-top:8px">Business 236405 can come within Dec 10 – Dec 13.</div>
+    <div class="opts" id="dates">${[['Wed, Dec 10', '9 AM – 12 PM'], ['Thu, Dec 11', '1 PM – 4 PM'], ['Sat, Dec 13', '10 AM – 1 PM']].map(([a, b]) => `<div class="opt" data-d="${a}"><span>${a}<small>${b}</small></span></div>`).join('')}</div>
+    <div style="margin-top:18px"><div class="pill" id="toPay" role="button" style="opacity:.45">Continue to payment</div><div class="hint" id="dHint">Pick a date to continue.</div></div>`);
+  $('dates').onclick = e => { const o = e.target.closest('.opt'); if (!o) return; [...$('dates').children].forEach(x => x.classList.toggle('on', x === o)); S.chose = o.dataset.d.replace(/^\w+, /, ''); $('toPay').style.opacity = 1; $('dHint').textContent = ''; };
+  $('toPay').onclick = () => { if (!S.chose) { $('dHint').textContent = 'Pick a date to continue.'; return; } closeSheet(); setTimeout(paySheet, 380); };
+}
+function paySheet() {
+  openSheet(`<div class="bsh">Pay to book</div><div class="sub" style="margin-top:8px">Example Assembly Co. (Business 236405) · ${esc(S.chose)}</div>${moneyRows()}
+    <div style="margin-top:18px"><div class="pill" id="pay" role="button">Pay $88.08</div><div class="hint">Lift to pay is off in this build, so this is a tap button.</div></div>`, true);
+  $('pay').onclick = () => commit($('pay'), 'Paid', 1100, () => { closeSheet(); S.paid = true; setTimeout(() => { render(true); toast('Paid. Business 236405 has your date.'); }, 380); });
+}
+function proofSheet() {
+  openSheet(`<div class="bsh">Check the work</div><div class="sub" style="margin-top:8px">Business 236405 sent these today at 2:14 PM.</div><div class="proofs">${LAWN.map(u => `<i style="background-image:url('${u}')"></i>`).join('')}</div>
+    <div class="block"><div class="fact"><span class="l">Agreed</span><span class="v">1. Mow the lawn</span></div></div>
+    <div style="margin-top:18px"><div class="pill" id="match" role="button">It matches. Show my code</div><div class="links"><b id="notRight">Something's not right</b></div></div>`);
+  $('notRight').onclick = () => toast('Help and corrective work would open here.');
+  $('match').onclick = () => { $('bs').innerHTML = $('bs').innerHTML; codeStep(); };
+}
+function codeStep() {
+  openSheet(`<div class="bsh">Read this code to the business</div><div class="sub" style="margin-top:8px">Only share it if the work matches.</div><div class="code">482 913</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:10px;color:var(--mut);font-size:16px;font-weight:600;min-height:44px"><span class="spin" style="border-color:rgba(245,245,247,.25);border-top-color:#F5F5F7"></span>Waiting for Business 236405 to enter it…</div>`);
+  setTimeout(() => { closeSheet(); setTimeout(win, 380); }, reduced ? 600 : 2600);
+}
+
+// ---- the job-complete moment: flood + iridescent edge, or edge + check ---------------------------------------------------
+function win() {
+  const W = $('win'), c = $('wc'), x = c.getContext('2d'), msg = W.querySelector('.msg'), edge = $('edge');
+  c.width = 393 * 2; c.height = Hd * 2; c.style.height = Hd + 'px'; c.style.width = '393px'; x.scale(2, 2);
+  W.style.display = 'block'; const t0 = performance.now(), flood = P.w === 'flood' && !reduced;
+  const ang = { a: 0 }; edge.style.opacity = 0;
+  (function f(now) {
+    const t = (now - t0) / 1000; x.clearRect(0, 0, 393, Hd);
+    if (flood) {
+      const rise = Math.min(1, Math.max(0, t / 0.65)), e = 1 - Math.pow(1 - rise, 3), y = Hd - e * (Hd + 60), a = Math.max(0, 1 - Math.max(0, t - 0.75) / 0.4);
+      if (a > 0) { const g = x.createLinearGradient(0, y, 0, Hd); g.addColorStop(0, `rgba(167,139,250,${a})`); g.addColorStop(1, `rgba(109,40,217,${a})`); x.fillStyle = g; x.beginPath(); x.moveTo(0, Hd);
+        for (let i = 0; i <= 393; i += 6) x.lineTo(i, y + Math.sin(i / 34 + t * 9) * 14 * (1 - e * 0.6) + Math.sin(i / 17 - t * 6) * 6); x.lineTo(393, Hd); x.closePath(); x.fill(); }
+      if (t > 0.7) { x.fillStyle = `rgba(14,15,17,${Math.min(0.97, (t - 0.7) / 0.3) * (t > 2.4 ? Math.max(0, 1 - (t - 2.4) / 0.4) : 1)})`; x.fillRect(0, 0, 393, Hd); }
+    } else if (t < 2.8) { x.fillStyle = `rgba(14,15,17,${Math.min(0.95, t / 0.3) * (t > 2.4 ? Math.max(0, 1 - (t - 2.4) / 0.4) : 1)})`; x.fillRect(0, 0, 393, Hd); }
+    const showAt = flood ? 0.8 : 0.15, mo = t < showAt ? 0 : t > 2.4 ? Math.max(0, 1 - (t - 2.4) / 0.35) : Math.min(1, (t - showAt) / 0.3);
+    msg.style.opacity = mo; msg.style.transform = `scale(${0.9 + 0.1 * Math.min(1, mo * 1.2)})`;
+    edge.style.opacity = t < showAt ? 0 : t > 2.5 ? Math.max(0, 1 - (t - 2.5) / 0.5) : Math.min(1, (t - showAt) / 0.3);
+    edge.style.setProperty('--a', (reduced ? 0 : t * 140) + 'deg');
+    if (t < 3.1) requestAnimationFrame(f); else { W.style.display = 'none'; edge.style.opacity = 0; S.completed = true; render(true); }
+  })(t0);
+}
+
+// ---- device fit --------------------------------------------------------------------------------------------------------
+let s = 1, Hd = 852, insetTop = 47, insetBottom = 34, framed = false;
+function fit() {
+  framed = innerWidth >= 600; document.body.classList.toggle('framed', framed); const dev = $('device');
+  if (framed) { const h = Math.min(innerHeight - 120, 852 * 1.1); s = h / 852; Hd = 852; insetTop = 47; insetBottom = 34;
+    Object.assign(dev.style, { width: 393 * s + 'px', height: 852 * s + 'px', left: Math.max(340, (innerWidth - 393 * s) / 2) + 'px', top: (innerHeight - 852 * s) / 2 + 'px' });
+    Object.assign($('chrome').style, { left: '32px', top: '28px' }); $('edge').style.borderRadius = 55 / s + 'px';
+  } else { s = innerWidth / 393; Hd = innerHeight / s; Object.assign(dev.style, { width: '100%', height: '100%', left: 0, top: 0 });
+    const pr = document.createElement('div'); pr.style.cssText = 'position:fixed;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom)'; document.body.append(pr);
+    const r = getComputedStyle(pr); insetTop = parseFloat(r.top) / s || 20; insetBottom = (parseFloat(r.bottom) || 0) / s; pr.remove(); $('edge').style.borderRadius = '0'; }
+  Object.assign($('app').style, { height: Hd + 'px', transform: `scale(${s})` });
+  $('top').style.top = insetTop + 'px'; $('view').style.top = insetTop + 52 + 'px'; $('view').style.height = Hd - insetTop - 52 + 'px';
+  document.documentElement.style.setProperty('--ib', insetBottom + 'px');
+}
+document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { P.s = b.dataset.s; render(true); });
+document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { P.l = b.dataset.l; render(true); });
+document.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { P.b = b.dataset.b; render(false); });
+document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { P.w = b.dataset.w; render(false); });
+$('back').onclick = () => toast('Back would return to Requests.');
+$('restart').onclick = () => { Object.assign(S, { paid: false, completed: false, chose: null }); closeSheet(); render(true); };
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.getAttribute && e.target.getAttribute('role') === 'button') { e.preventDefault(); e.target.click(); } });
+const st = document.createElement('style'); st.textContent = '.dock { padding-bottom: calc(var(--ib) + 10px); }'; document.head.append(st);
+addEventListener('resize', fit); fit(); render(true);
+window.__P = P; window.__S = S; window.__render = render; window.__win = win;
+})();
+</script>
+</body></html>

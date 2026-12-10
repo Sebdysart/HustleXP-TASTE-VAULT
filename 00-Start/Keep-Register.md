@@ -110,6 +110,8 @@ Locked items. A builder, critic or judge may not change these. Only Sebastian un
 | Onb-7 direction (founder) | Strip it down: one question per screen, big orb above a big headline, one control, progress dashes; no sky scene, orbit or step list. Push the live shader orb further (free, live, interactive). Built as Onb-7; awaiting the founder's score | 2026-12-09 |
 | Onb-8 any-age rule (founder) | "any age should be able to go through the flow with ease". Every onboarding screen: text at least 15px (body 16–18px), contrast at least 4.5:1, tap targets at least 44px, a labelled Back button, "Step X of 4" text, no moving or cycling content to read, and a greyed button explains what it needs instead of doing nothing | 2026-12-09 |
 | Unlock: Lift to pay v6 (accessibility) | Founder unlocked the v6 component for an accessibility fallback: a tap (or Enter/Space, screen reader) sends, and the pill rises by itself; swipe still works. Label "Tap or swipe up to send". Review text sizes raised (rows 15.5px, captions 15px, Done 17px). Martin's implementation needs the same fallback | 2026-12-09 |
+| Onb-8 founder score | 80% of reference caliber | 2026-12-09 |
+| Onb-9 welcome (founder) | "way to much text needs to be very simple minimalist". Welcome is orb, headline, one short line, the field, Continue, sign in. Examples hide behind "See examples" and also appear when the greyed Continue is tapped | 2026-12-09 |
 
 ## Rules (always)
 - No glows, glass blur, sparkles or eyebrows. Gradients only as unlocked above.

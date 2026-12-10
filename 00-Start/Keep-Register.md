@@ -112,6 +112,7 @@ Locked items. A builder, critic or judge may not change these. Only Sebastian un
 | Unlock: Lift to pay v6 (accessibility) | Founder unlocked the v6 component for an accessibility fallback: a tap (or Enter/Space, screen reader) sends, and the pill rises by itself; swipe still works. Label "Tap or swipe up to send". Review text sizes raised (rows 15.5px, captions 15px, Done 17px). Martin's implementation needs the same fallback | 2026-12-09 |
 | Onb-8 founder score | 80% of reference caliber | 2026-12-09 |
 | Onb-9 welcome (founder) | "way to much text needs to be very simple minimalist". Welcome is orb, headline, one short line, the field, Continue, sign in. Examples hide behind "See examples" and also appear when the greyed Continue is tapped | 2026-12-09 |
+| Onb-10 textures (founder) | Match the ssspin.io reference (05-References/external/ssspin): charcoal top area (A) or light grey top (B), every question on a white sheet with a grabber, grey fills with no outlines, one black pill, selected options turn black. Orb 20% smaller (welcome 141pt, steps 120, verify 136). The v6 review and send screens are unchanged | 2026-12-09 |
 
 ## Rules (always)
 - No glows, glass blur, sparkles or eyebrows. Gradients only as unlocked above.

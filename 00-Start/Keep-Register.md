@@ -152,3 +152,6 @@ Locked items. A builder, critic or judge may not change these. Only Sebastian un
 | App revamp: panels (founder) | Dark panels everywhere except a white panel at payment. The Lift to pay v6 review and send is dark and locked; how the two fit together is open | 2026-12-09 |
 | App revamp: Lift to pay in checkout (founder) | Ships behind its switch; the tap button is the default | 2026-12-09 |
 | App revamp: A/B (founder) | Layouts X (status band + panel) and Y (single column) on request waiting, open proposal and proof ready; founders score blind | 2026-12-09 |
+| App-1 founder scores | Layout X 7/10, layout Y 6/10. Status band: charcoal. "couldn't really tell a difference" between the two win moments; "basic polish nothing unique" | 2026-12-09 |
+| App revamp: layout (founder) | Layout X (status band over a dark panel) with the charcoal band. Y and the violet glow are retired | 2026-12-09 |
+| App revamp: data first (founder) | Martin adds the first-job no-fee flag and an "insured" field before checkout work starts | 2026-12-09 |

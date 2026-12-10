@@ -146,3 +146,9 @@ Locked items. A builder, critic or judge may not change these. Only Sebastian un
 - Business steps copy.
 - The 64px section headings.
 - One section spacing value throughout.
+| App revamp: quick fixes (founder) | The recon's quick fixes (fee label, sign-out confirm, dates, hide task ID, Home card, header clipping) wait for the design system | 2026-12-09 |
+| App revamp: status band (founder) | Decide on the prototype: charcoal band with the stage in words vs violet glow by stage, both built in App-1 | 2026-12-09 |
+| App revamp: job-complete moment (founder) | Decide on the prototype: violet flood + iridescent edge vs iridescent edge + check, both built in App-1 | 2026-12-09 |
+| App revamp: panels (founder) | Dark panels everywhere except a white panel at payment. The Lift to pay v6 review and send is dark and locked; how the two fit together is open | 2026-12-09 |
+| App revamp: Lift to pay in checkout (founder) | Ships behind its switch; the tap button is the default | 2026-12-09 |
+| App revamp: A/B (founder) | Layouts X (status band + panel) and Y (single column) on request waiting, open proposal and proof ready; founders score blind | 2026-12-09 |

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>HustleXP · Core screens (design preview, App-3)</title>
+<meta name="claude:search" content="A clickable dark phone prototype of a local-services app's request, quote and task screens modelled on order-tracking, payment-detail and ride-tracking layouts: a step tracker with the customer's photos, a big quote amount with the business avatar, and a map with a sliding panel for the task.">
+<style>
+@font-face { font-family: Geist; src: url(__GEIST__) format('woff2'); font-weight: 100 900; }
+@font-face { font-family: Manrope; src: url(__FONT__) format('truetype'); font-weight: 200 800; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { width: 100%; height: 100%; overflow: hidden; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+html { --ff: Geist, system-ui, sans-serif; } html.manrope { --ff: Manrope, sans-serif; }
+body { font-family: var(--ff); background: #000; color: #F5F5F7; }
+:root { --base: #0B0C0E; --raise: #161719; --raise2: #1E2023; --line: rgba(255,255,255,0.07); --ink: #F5F5F7; --mut: #A1A1A8; --ok: #34D399; --vio: #A78BFA; --cb: cubic-bezier(0.2,0,0,1); }
+body.framed { background: radial-gradient(120% 90% at 50% 38%, #F4F3F6 0%, #ECEBEF 55%, #E2E1E6 100%); }
+#device { position: absolute; overflow: hidden; background: var(--base); }
+body.framed #device { border-radius: 55px; box-shadow: 0 0 0 11px #050506, 0 0 0 14px #B9B9BE, 0 40px 80px -20px rgba(20,18,30,0.45); }
+#app { position: absolute; left: 0; top: 0; width: 393px; transform-origin: 0 0; overflow: hidden; background: var(--base); }
+.sb { height: 47px; display: none; align-items: flex-end; justify-content: space-between; padding: 0 34px 8px 40px; font-size: 16px; font-weight: 600; position: absolute; left: 0; right: 0; top: 0; z-index: 30; pointer-events: none; }
+body.framed .sb { display: flex; }
+.hi { position: absolute; bottom: 8px; left: 129.5px; width: 134px; height: 5px; border-radius: 3px; background: #F5F5F7; opacity: .7; display: none; z-index: 30; } body.framed .hi { display: block; }
+#view { position: absolute; inset: 0; }
+.scroll { position: absolute; inset: 0; overflow-y: auto; scrollbar-width: none; } .scroll::-webkit-scrollbar { display: none; }
+.nav { position: absolute; left: 0; right: 0; height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; z-index: 10; }
+.circ { width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; background: rgba(30,32,35,0.82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); cursor: pointer; box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.08); }
+.backlbl { height: 44px; padding: 0 16px 0 10px; border-radius: 22px; display: flex; align-items: center; gap: 4px; font-size: 16px; font-weight: 600; background: rgba(30,32,35,0.82); backdrop-filter: blur(16px); cursor: pointer; box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.08); }
+.pad { padding: 0 20px; }
+.lt { font-size: 34px; line-height: 38px; font-weight: 700; letter-spacing: -0.035em; }
+.meta { font-size: 15px; color: var(--mut); font-weight: 500; margin-top: 6px; }
+.body { font-size: 16px; line-height: 23px; color: var(--mut); }
+/* Apple-order tracker */
+.track { margin-top: 26px; } .track .bar { position: relative; height: 4px; border-radius: 2px; background: #2A2C30; } .track .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: var(--ink); width: 0; transition: width 900ms var(--cb); }
+.track .dots { position: absolute; inset: -6px 0; display: flex; justify-content: space-between; } .track .dots i { width: 16px; height: 16px; border-radius: 8px; background: #2A2C30; box-shadow: 0 0 0 3px var(--base); transition: background 400ms; } .track .dots i.on { background: var(--ink); }
+.track .dots i.cur { background: var(--ink); animation: pulse 1.8s ease-out infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 3px var(--base), 0 0 0 3px rgba(245,245,247,.5); } 100% { box-shadow: 0 0 0 3px var(--base), 0 0 0 14px rgba(245,245,247,0); } }
+.track .lab { display: flex; justify-content: space-between; margin-top: 14px; font-size: 15px; font-weight: 600; color: #8A8A91; } .track .lab span.on { color: var(--ink); }
+.track .lab span:nth-child(2), .track .lab span:nth-child(3) { text-align: center; }
+/* grouped list */
+.group { margin-top: 28px; } .gh { font-size: 15px; font-weight: 600; color: var(--mut); margin: 0 4px 8px; }
+.list { background: var(--raise); border-radius: 18px; overflow: hidden; }
+.row { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 12px 16px; font-size: 17px; position: relative; cursor: default; }
+.row + .row::before { content: ''; position: absolute; top: 0; left: 16px; right: 0; height: 0.5px; background: rgba(255,255,255,0.1); }
+.row .k { color: var(--mut); flex: none; min-width: 92px; } .row .v { flex: 1; text-align: right; font-weight: 500; } .row .v small { display: block; font-size: 15px; color: var(--mut); font-weight: 500; }
+.row.link { cursor: pointer; } .row.link .v { color: var(--ink); } .row .chev { flex: none; color: #6E6E75; }
+.row.btn { justify-content: center; font-weight: 600; cursor: pointer; } .row.red { color: #FF6B6B; }
+.row:active { background: rgba(255,255,255,0.04); }
+.photo { margin-top: 26px; border-radius: 22px; overflow: hidden; position: relative; aspect-ratio: 16/10; background: #1B1C1F; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo .cap { position: absolute; left: 12px; bottom: 12px; padding: 6px 12px; border-radius: 14px; background: rgba(11,12,14,0.72); backdrop-filter: blur(12px); font-size: 15px; font-weight: 600; }
+.photo .cnt { position: absolute; right: 12px; bottom: 12px; padding: 6px 12px; border-radius: 14px; background: rgba(11,12,14,0.72); backdrop-filter: blur(12px); font-size: 15px; font-weight: 600; }
+/* Cash-app detail */
+.center { text-align: center; } .av { width: 76px; height: 76px; border-radius: 38px; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 700; background: linear-gradient(160deg, #8B5CF6, #5B21B6); color: #fff; box-shadow: 0 10px 30px -10px rgba(124,58,237,0.6); position: relative; }
+.av .vb { position: absolute; right: -2px; bottom: -2px; width: 26px; height: 26px; border-radius: 13px; background: var(--ok); box-shadow: 0 0 0 3px var(--base); display: flex; align-items: center; justify-content: center; }
+.who { margin-top: 14px; font-size: 19px; font-weight: 600; } .who small { display: block; margin-top: 4px; font-size: 15px; color: var(--mut); font-weight: 500; }
+.amt { margin-top: 22px; font-size: 68px; line-height: 70px; font-weight: 700; letter-spacing: -0.045em; } .amt sup { font-size: 34px; vertical-align: 26px; margin-right: 2px; letter-spacing: 0; }
+.chip { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; min-height: 36px; padding: 0 14px; border-radius: 18px; background: var(--raise2); font-size: 15px; font-weight: 600; }
+.chip.ok { color: var(--ok); background: rgba(52,211,153,0.12); }
+.acts { display: flex; justify-content: center; gap: 28px; margin-top: 24px; } .acts div { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--mut); cursor: pointer; }
+.acts .ic { width: 56px; height: 56px; border-radius: 28px; background: var(--raise2); display: flex; align-items: center; justify-content: center; color: var(--ink); }
+.foot { margin-top: 16px; font-size: 15px; color: var(--mut); text-align: center; line-height: 21px; }
+/* Uber map + sheet */
+.map { position: absolute; left: 0; right: 0; top: 0; height: 52%; overflow: hidden; }
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mapchip { position: absolute; left: 50%; transform: translateX(-50%); padding: 10px 16px; border-radius: 22px; background: #F5F5F7; color: #0B0C0E; font-size: 15px; font-weight: 700; white-space: nowrap; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.6); }
+.pin { position: absolute; width: 22px; height: 22px; border-radius: 11px; background: #F5F5F7; box-shadow: 0 0 0 6px rgba(245,245,247,0.18), 0 0 0 14px rgba(245,245,247,0.08); }
+.pin::after { content: ''; position: absolute; inset: 7px; border-radius: 4px; background: #0B0C0E; }
+.ush { position: absolute; left: 0; right: 0; bottom: 0; top: 44%; background: var(--raise); border-radius: 26px 26px 0 0; box-shadow: 0 -10px 40px rgba(0,0,0,0.55); }
+.ush::before { content: ''; position: absolute; top: 8px; left: 50%; width: 36px; height: 5px; margin-left: -18px; border-radius: 3px; background: #3A3C41; z-index: 2; }
+.ush .scroll { padding: 24px 20px 200px; }
+.st { font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.03em; }
+.seg { display: flex; gap: 4px; margin-top: 16px; } .seg i { flex: 1; height: 4px; border-radius: 2px; background: #2E3034; position: relative; overflow: hidden; } .seg i.on { background: var(--ink); }
+.seg i.cur::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, var(--ink), transparent); animation: sweep 1.6s ease-in-out infinite; } @keyframes sweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+.seglab { display: flex; justify-content: space-between; margin-top: 10px; font-size: 15px; font-weight: 600; color: var(--mut); } .seglab b { color: var(--ink); }
+.person { display: flex; align-items: center; gap: 14px; margin-top: 22px; padding: 14px 0; border-top: 0.5px solid rgba(255,255,255,0.1); border-bottom: 0.5px solid rgba(255,255,255,0.1); }
+.person .av { width: 52px; height: 52px; font-size: 20px; margin: 0; } .person .av .vb { width: 20px; height: 20px; border-radius: 10px; }
+.person .nm { flex: 1; font-size: 17px; font-weight: 600; } .person .nm small { display: block; font-size: 15px; color: var(--mut); font-weight: 500; margin-top: 2px; }
+.person .ic { width: 48px; height: 48px; border-radius: 24px; background: var(--raise2); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.strip { display: flex; gap: 10px; margin-top: 18px; overflow-x: auto; scrollbar-width: none; } .strip img { width: 148px; height: 148px; border-radius: 18px; object-fit: cover; flex: none; }
+/* dock + pills */
+.dock { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 20px 0; z-index: 12; background: linear-gradient(to bottom, rgba(11,12,14,0), var(--base) 30%); }
+.dock.r { background: linear-gradient(to bottom, rgba(22,23,25,0), var(--raise) 30%); }
+.pill { height: 58px; border-radius: 29px; background: #F5F5F7; color: #0B0C0E; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 18px; font-weight: 600; cursor: pointer; user-select: none; transition: transform 140ms var(--cb); }
+.pill:active { transform: scale(0.98); }
+.spin { width: 22px; height: 22px; border-radius: 11px; border: 2.5px solid rgba(11,12,14,0.2); border-top-color: #0B0C0E; animation: sp .8s linear infinite; } @keyframes sp { to { transform: rotate(360deg); } }
+.chk { width: 22px; height: 22px; border-radius: 11px; background: #0B0C0E; position: relative; } .chk::after { content: ''; position: absolute; left: 8px; top: 4px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2.2px 2.2px 0; transform: rotate(45deg); }
+/* sheets */
+#scrim { position: absolute; inset: 0; background: rgba(0,0,0,0.6); opacity: 0; pointer-events: none; transition: opacity 320ms var(--cb); z-index: 20; } #scrim.on { opacity: 1; pointer-events: auto; }
+#bs { position: absolute; left: 8px; right: 8px; bottom: 8px; border-radius: 34px; background: var(--raise); padding: 26px 20px 20px; transform: translateY(110%); transition: transform 460ms var(--cb); z-index: 21; }
+#bs.on { transform: none; } #bs.white { background: #FFFFFF; color: #0B0C0E; } #bs.white .body, #bs.white .row .k, #bs.white .row .v small { color: #5C5C63; } #bs.white .list { background: #F2F2F5; } #bs.white .row + .row::before { background: rgba(0,0,0,0.08); }
+#bs.white .pill { background: #0B0C0E; color: #fff; } #bs.white .pill .spin { border-color: rgba(255,255,255,0.25); border-top-color: #fff; } #bs.white .pill .chk { background: #fff; } #bs.white .pill .chk::after { border-color: #0B0C0E; }
+.bsh { font-size: 26px; line-height: 30px; font-weight: 700; letter-spacing: -0.03em; padding-right: 50px; }
+.x { position: absolute; right: 14px; top: 14px; width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; cursor: pointer; background: rgba(127,127,140,0.16); }
+.opts { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; } .opt { min-height: 60px; border-radius: 16px; background: var(--raise2); display: flex; flex-direction: column; justify-content: center; padding: 0 18px; font-size: 17px; font-weight: 600; cursor: pointer; } .opt small { font-size: 15px; font-weight: 500; color: var(--mut); }
+.opt.on { background: #F5F5F7; color: #0B0C0E; } .opt.on small { color: #5C5C63; }
+.code { margin: 24px 0 10px; font-size: 52px; font-weight: 700; letter-spacing: 0.06em; text-align: center; }
+.wait { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; font-size: 16px; color: var(--mut); font-weight: 600; } .wait .spin { border-color: rgba(245,245,247,0.25); border-top-color: #F5F5F7; }
+.toast { position: absolute; left: 20px; right: 20px; bottom: 112px; background: #F5F5F7; color: #0B0C0E; border-radius: 18px; padding: 14px 16px; font-size: 16px; font-weight: 600; z-index: 25; opacity: 0; transform: translateY(10px); transition: opacity 300ms, transform 300ms var(--cb); pointer-events: none; } .toast.on { opacity: 1; transform: none; }
+#edge { position: absolute; inset: 0; z-index: 26; pointer-events: none; opacity: 0; }
+#edge::before, #edge::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 3px; background: conic-gradient(from var(--a, 0deg), #A78BFA, #67E8F9, #F0ABFC, #FDE68A, #A78BFA);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; } #edge::after { filter: blur(10px); opacity: .8; padding: 6px; }
+#winCard { position: absolute; left: 20px; right: 20px; bottom: 118px; padding: 18px; border-radius: 22px; background: #F5F5F7; color: #0B0C0E; display: flex; gap: 14px; align-items: center; opacity: 0; z-index: 27; pointer-events: none; }
+#winCard .c2 { flex: none; width: 44px; height: 44px; border-radius: 22px; background: #0B0C0E; position: relative; } #winCard .c2::after { content: ''; position: absolute; left: 16px; top: 9px; width: 9px; height: 18px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+#winCard b { display: block; font-size: 18px; } #winCard span { font-size: 15px; color: #5C5C63; font-weight: 500; }
+/* chrome */
+#chrome { position: absolute; display: none; color: #6E6A75; font-size: 14px; font-weight: 600; width: 300px; font-family: Manrope, sans-serif; } body.framed #chrome { display: block; }
+#chrome a, #chrome .restart { cursor: pointer; color: #6D28D9; text-decoration: none; }
+.segl { font-size: 12px; font-weight: 700; color: #6E6A75; margin: 14px 0 6px; } .sw { display: inline-flex; padding: 3px; border-radius: 12px; background: rgba(20,18,30,0.07); }
+.sw button { border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 700; color: #6E6A75; padding: 7px 12px; border-radius: 9px; cursor: pointer; } .sw button.on { background: #fff; color: #15121B; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+body.poster #chrome .sw, body.poster #chrome .segl { display: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style></head>
+<body>
+<div id="chrome"><div style="display:flex;align-items:center;gap:10px"><img src="__MARK__" width="22" height="22" alt="">Design preview · Core screens, round App-3</div>
+  <div style="margin-top:6px;font-weight:500">Businesses, prices, map and photos are illustrative. <span class="restart" id="restart">Restart</span></div>
+  <div class="segl">Screen</div><div class="sw"><button data-s="request">Request</button><button data-s="proposal">Proposal</button><button data-s="task">Task</button></div>
+  <div class="segl">Type</div><div class="sw"><button data-f="geist">Geist</button><button data-f="manrope">Manrope</button></div>
+  <div style="margin-top:14px">Modelled on: Request = Apple order tracking · Proposal = Cash App / Revolut detail · Task = Uber tracking</div>
+  <div style="margin-top:10px"><a href="app2.html">App-2</a> · <a href="app1.html">App-1</a></div>
+</div>
+<div id="device"><div id="app">
+  <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+  <div id="view"></div>
+  <div id="scrim"></div><div id="bs" role="dialog" aria-modal="true"></div>
+  <div class="toast" id="toast" role="status"></div>
+  <div id="edge"></div><div id="winCard"><span class="c2"></span><div><b>Job complete</b><span>You confirmed the agreed work.</span></div></div>
+  <div class="hi"></div>
+</div></div>
+<script>
+(() => {
+const $ = id => document.getElementById(id), reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const q = new URLSearchParams(location.search); if (q.has('poster')) document.body.classList.add('poster');
+const P = { s: q.get('s') || 'request', f: q.get('f') || 'geist' }, S = { paid: false, proof: q.get('t') === 'proof', done: false, date: null, slot: null };
+const I = (d, w = 20, sw = 2) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const BACK = `<div class="backlbl" id="back" role="button" tabindex="0">${I('<path d="M15 5l-7 7 7 7"/>', 18, 2.4)}<span>Back</span></div>`;
+const MORE = `<div class="circ" role="button" aria-label="More" tabindex="0">${I('<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>')}</div>`;
+const CHEV = `<span class="chev">${I('<path d="M9 6l6 6-6 6"/>', 16, 2.2)}</span>`;
+const VB = `<span class="vb">${I('<path d="M6 12.5l4 4 8-9"/>', 14, 3)}</span>`;
+const IMG = { req: 'img/proof1.jpg', p2: 'img/proof3.jpg', bag: 'img/proof2.jpg' };
+let s = 1, Hd = 852, insetTop = 47, insetBottom = 34, framed = false;
+
+// ---------- Request · modelled on Apple order tracking ----------
+function request() {
+  return `<div class="nav" style="top:${insetTop}px">${BACK}${MORE}</div>
+  <div class="scroll"><div class="pad" style="padding-top:${insetTop + 64}px;padding-bottom:60px">
+    <div class="lt">Waiting for quotes</div><div class="meta">Rake and bag the leaves · Requested Nov 30</div>
+    <div class="track"><div class="bar"><div class="fill" id="fill"></div><div class="dots"><i class="on"></i><i class="cur"></i><i></i><i></i></div></div>
+      <div class="lab"><span class="on">Requested</span><span class="on">Quotes</span><span>Booked</span><span>Done</span></div></div>
+    <p class="body" style="margin-top:18px">Sent to every eligible local business. HustleXP checks each quote before you see it. Nothing is booked until you choose and pay.</p>
+    <div class="photo"><img src="${IMG.req}" alt="Your photo of the backyard"><span class="cap">Your photos</span><span class="cnt">2</span></div>
+    <div class="group"><div class="gh">Details</div><div class="list">
+      <div class="row"><span class="k">When</span><span class="v">Flexible<small>Within 2 weeks</small></span></div>
+      <div class="row"><span class="k">Where</span><span class="v">123 Example Ave NE<small>Redmond · address confirmed</small></span></div>
+      <div class="row link"><span class="k">Work</span><span class="v">3 activities</span>${CHEV}</div>
+      <div class="row link"><span class="k">Photos</span><span class="v">2 added</span>${CHEV}</div></div></div>
+    <div class="group"><div class="list"><div class="row btn link">Share request</div><div class="row btn link">Contact support</div></div></div>
+    <div class="group" style="margin-top:12px"><div class="list"><div class="row btn red link">Delete request</div></div></div>
+  </div></div>`;
+}
+// ---------- Proposal · modelled on Cash App / Revolut detail ----------
+function proposal() {
+  const paid = S.paid;
+  return `<div class="nav" style="top:${insetTop}px">${BACK}${MORE}</div>
+  <div class="scroll"><div class="pad center" style="padding-top:${insetTop + 74}px;padding-bottom:200px">
+    <div class="av">B${VB}</div><div class="who">${paid ? 'Example Yard Co.' : 'Business 236405'}<small>Verified business · Yard cleanup</small></div>
+    <div class="amt" id="amt"><sup>$</sup>132.12</div>
+    ${paid ? `<div class="chip ok">${I('<path d="M6 12.5l4 4 8-9"/>', 16, 3)}Paid · ${esc(S.date)}, ${esc(S.slot)}</div>` : `<div class="chip">${I('<path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.4 7.2 17.9l.9-5.4-3.9-3.8 5.4-.8z"/>', 15, 2)}First job · no HustleXP platform fee</div>`}
+    <div class="acts"><div><span class="ic">${I('<path d="M4 5h16v11H8l-4 4z"/>')}</span>Message</div>${paid ? `<div><span class="ic">${I('<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>')}</span>Calendar</div>` : `<div><span class="ic">${I('<path d="M6 6l12 12M18 6L6 18"/>')}</span>Decline</div>`}<div><span class="ic">${I('<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>')}</span>Help</div></div>
+    <div class="group" style="text-align:left"><div class="list">
+      <div class="row"><span class="k">Business price</span><span class="v">$120.00</span></div>
+      <div class="row"><span class="k">HustleXP platform fee</span><span class="v"><s style="color:var(--mut);margin-right:6px">$9.00</s>$0.00</span></div>
+      <div class="row"><span class="k">Tax</span><span class="v">$12.12</span></div>
+      <div class="row"><span class="k" style="color:var(--ink);font-weight:600">Total</span><span class="v" style="font-weight:700">$132.12</span></div></div></div>
+    <div class="group" style="text-align:left"><div class="gh">Proposal</div><div class="list">
+      <div class="row"><span class="k">Window</span><span class="v">Dec 10 – Dec 13</span></div>
+      <div class="row"><span class="k">Work</span><span class="v">Rake and bag leaves<small>Backyard · bags left at the curb</small></span></div>
+      <div class="row"><span class="k">Valid until</span><span class="v">Dec 12, 5:00 PM</span></div>
+      <div class="row link"><span class="k">Reviewed</span><span class="v">By HustleXP</span>${CHEV}</div></div></div>
+    <div class="foot">${paid ? 'Work continues in your task.' : 'The business’s legal name is shown before you pay.'}</div>
+  </div></div>
+  <div class="dock" style="padding-bottom:${insetBottom + 12}px"><div class="pill" id="primary" role="button" tabindex="0">${paid ? 'View task' : 'Choose a date'}</div></div>`;
+}
+// ---------- Task · modelled on Uber tracking ----------
+function mapSVG() {
+  let r = ''; const rnd = (a => () => (a = (a * 9301 + 49297) % 233280) / 233280)(7);
+  for (let i = 0; i < 9; i++) { const y = 30 + i * 52 + rnd() * 16; r += `<path d="M-20 ${y} C 120 ${y + 18 - rnd() * 36}, 260 ${y - 10 + rnd() * 20}, 420 ${y + 6}" stroke="#202227" stroke-width="${i % 3 ? 7 : 12}" fill="none"/>`; }
+  for (let i = 0; i < 7; i++) { const x = 20 + i * 62 + rnd() * 20; r += `<path d="M${x} -20 C ${x + 20 - rnd() * 40} 160, ${x - 14 + rnd() * 28} 300, ${x + 8} 520" stroke="#202227" stroke-width="${i % 3 ? 6 : 11}" fill="none"/>`; }
+  return `<svg viewBox="0 0 393 480" preserveAspectRatio="xMidYMid slice"><rect width="393" height="480" fill="#111215"/>
+    <path d="M250 60 q60 10 90 60 t40 120 l40 0 0-200z" fill="#13241C"/><path d="M-10 300 q80 -20 140 20 t120 40 l-10 140 -260 0z" fill="#13241C" opacity=".8"/>
+    <path d="M300 330 q50 -10 110 30 l0 140 -140 0z" fill="#0F1A26"/>${r}
+    <path d="M60 470 C 120 380, 150 300, 196 248" stroke="#F5F5F7" stroke-opacity=".25" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/></svg>`;
+}
+function task() {
+  const st = S.done ? 4 : S.proof ? 2 : 1, segs = ['Paid', 'Scheduled', 'Proof', 'You confirm', 'Review'];
+  const head = S.done ? ['Job complete', 'Thanks for confirming. A short review helps neighbours choose.'] : S.proof ? ['Proof is in. Check it.', 'Share your completion code only if the work matches what you agreed.'] : ['Coming Dec 11', '1 PM – 4 PM. Business 236405 will message you when they’re on the way.'];
+  return `<div class="map">${mapSVG()}<div class="pin" style="left:185px;top:${Hd * 0.52 * 0.5 - 11}px"></div>
+    <div class="mapchip" style="top:${Hd * 0.52 * 0.5 - 62}px">${S.done ? 'Done · today' : S.proof ? 'Proof sent · 2:14 PM' : 'Dec 11 · 1 – 4 PM'}</div></div>
+  <div class="nav" style="top:${insetTop}px">${BACK}${MORE}</div>
+  <div class="ush" id="ush"><div class="scroll">
+    <div class="st">${head[0]}</div><p class="body" style="margin-top:8px">${head[1]}</p>
+    <div class="seg">${segs.map((_, i) => `<i class="${i < st ? 'on' : i === st ? 'cur' : ''}"></i>`).join('')}</div>
+    <div class="seglab"><b>${segs[Math.min(st, 4)]}</b><span>Step ${Math.min(st + 1, 5)} of 5</span></div>
+    <div class="person"><div class="av">B${VB}</div><div class="nm">Business 236405<small>Verified business · Yard cleanup</small></div><div class="ic" role="button" tabindex="0" aria-label="Message">${I('<path d="M4 5h16v11H8l-4 4z"/>')}</div></div>
+    ${S.proof || S.done ? `<div class="strip"><img src="${IMG.bag}" alt="Proof photo: bagged leaves"><img src="${IMG.p2}" alt="Proof photo: the backyard"></div>` : ''}
+    <div class="group"><div class="list">
+      <div class="row"><span class="k">Agreed</span><span class="v">Rake and bag leaves<small>Backyard · bags at the curb</small></span></div>
+      <div class="row"><span class="k">Where</span><span class="v">123 Example Ave NE<small>Redmond</small></span></div>
+      <div class="row"><span class="k">Paid</span><span class="v">$132.12<small>Dec 9 · first job, no fee</small></span></div>
+      <div class="row link"><span class="k">Activity</span><span class="v">4 updates</span>${CHEV}</div></div></div>
+    <div class="group" style="margin-top:12px"><div class="list"><div class="row btn link">Get help with this task</div></div></div>
+  </div></div>
+  <div class="dock r" style="padding-bottom:${insetBottom + 12}px">${S.done ? '<div class="pill" id="primary">Leave a review</div>' : S.proof ? '<div class="pill" id="primary">Review completion proof</div>' : '<div class="pill" id="primary">Add to calendar</div>'}</div>`;
+}
+function render(anim) {
+  document.documentElement.classList.toggle('manrope', P.f === 'manrope');
+  $('view').innerHTML = P.s === 'request' ? request() : P.s === 'proposal' ? proposal() : task();
+  document.querySelectorAll('[data-s]').forEach(b => b.classList.toggle('on', b.dataset.s === P.s)); document.querySelectorAll('[data-f]').forEach(b => b.classList.toggle('on', b.dataset.f === P.f));
+  $('back').onclick = () => toast('Back would return to Requests.');
+  $('view').querySelectorAll('.row.link, .acts > div, .person .ic, .circ').forEach(e => { e.onclick = () => toast((e.textContent.trim() || 'That') + ' would open here.'); });
+  const pr = $('primary'); if (pr) pr.onclick = P.s === 'proposal' ? (S.paid ? () => go('task') : dateSheet) : S.done ? () => toast('The review form would open here.') : S.proof ? proofSheet : () => { S.proof = true; render(true); toast('Demo: jumped ahead to proof submitted.'); };
+  const fill = $('fill'); if (fill) requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.width = '33.3%'; }));
+  if (!anim || reduced) { if (fill) fill.style.width = '33.3%'; return; }
+  const E = 'cubic-bezier(0.2,0,0,1)';
+  if (P.s === 'task') { $('ush').animate([{ transform: 'translateY(60%)' }, { transform: 'none' }], { duration: 640, easing: E }); document.querySelector('.pin').animate([{ transform: 'scale(0)' }, { transform: 'scale(1.2)', offset: 0.7 }, { transform: 'none' }], { duration: 520, delay: 300, easing: 'ease-out', fill: 'backwards' }); document.querySelector('.mapchip').animate([{ opacity: 0, transform: 'translate(-50%, 8px)' }, { opacity: 1, transform: 'translate(-50%, 0)' }], { duration: 420, delay: 520, easing: E, fill: 'backwards' }); return; }
+  const items = [...document.querySelectorAll('.pad > *')]; items.forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: i * 45, easing: E, fill: 'backwards' }));
+  if (P.s === 'proposal') countUp($('amt'), 132.12);
+}
+function countUp(el, to) { const t0 = performance.now(); (function f(n) { const k = Math.min(1, (n - t0) / 700), e = 1 - Math.pow(1 - k, 3); el.innerHTML = `<sup>$</sup>${(to * e).toFixed(2)}`; if (k < 1) requestAnimationFrame(f); })(t0); }
+function go(sc) { P.s = sc; render(true); }
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2000); }
+function commit(pill, label, ms, then) { if (pill.dataset.busy) return; pill.dataset.busy = 1; pill.innerHTML = '<span class="spin"></span>'; setTimeout(() => { pill.innerHTML = `<span class="chk"></span>${label}`; setTimeout(then, 650); }, reduced ? 0 : ms); }
+function openSheet(html, white) { $('toast').classList.remove('on'); const bs = $('bs'); bs.className = white ? 'white' : ''; bs.style.bottom = Math.max(8, insetBottom - 18) + 'px';
+  bs.innerHTML = `<div class="x" id="bsx" role="button" aria-label="Close">${I('<path d="M6 6l12 12M18 6L6 18"/>', 18, 2.4)}</div>` + html; requestAnimationFrame(() => { bs.classList.add('on'); $('scrim').classList.add('on'); }); $('bsx').onclick = closeSheet; }
+function closeSheet() { $('bs').classList.remove('on'); $('scrim').classList.remove('on'); } $('scrim').onclick = closeSheet;
+function dateSheet() {
+  openSheet(`<div class="bsh">Choose a date</div><p class="body" style="margin-top:8px">Business 236405 can come Dec 10 – Dec 13.</p>
+    <div class="opts" id="dates">${[['Wed, Dec 10', '9 AM – 12 PM'], ['Thu, Dec 11', '1 PM – 4 PM'], ['Sat, Dec 13', '10 AM – 1 PM']].map(([a, b]) => `<div class="opt" data-d="${a}" data-s="${b}">${a}<small>${b}</small></div>`).join('')}</div>
+    <div style="margin-top:16px"><div class="pill" id="toPay" style="opacity:.45">Continue</div><p class="body" id="dh" style="text-align:center;margin-top:10px;font-size:15px">Pick a date to continue.</p></div>`);
+  $('dates').onclick = e => { const o = e.target.closest('.opt'); if (!o) return; [...$('dates').children].forEach(x => x.classList.toggle('on', x === o)); S.date = o.dataset.d.replace(/^\w+, /, ''); S.slot = o.dataset.s; $('toPay').style.opacity = 1; $('dh').textContent = ''; };
+  $('toPay').onclick = () => { if (!S.date) return; closeSheet(); setTimeout(paySheet, 360); };
+}
+function paySheet() {
+  openSheet(`<div class="bsh">Pay to book</div><p class="body" style="margin-top:8px">Example Yard Co. (Business 236405) · ${esc(S.date)}, ${esc(S.slot)}</p>
+    <div class="list" style="margin-top:16px"><div class="row"><span class="k">Business price</span><span class="v">$120.00</span></div><div class="row"><span class="k">HustleXP platform fee</span><span class="v">$0.00<small>First job</small></span></div><div class="row"><span class="k">Tax</span><span class="v">$12.12</span></div><div class="row"><span class="k" style="color:#0B0C0E;font-weight:600">Total</span><span class="v" style="font-weight:700">$132.12</span></div></div>
+    <div style="margin-top:16px"><div class="pill" id="pay">Pay $132.12</div><p class="body" style="text-align:center;margin-top:10px;font-size:15px">Lift to pay is off in this build, so this is a tap button.</p></div>`, true);
+  $('pay').onclick = () => commit($('pay'), 'Paid', 1000, () => { closeSheet(); S.paid = true; setTimeout(() => render(true), 360); });
+}
+function proofSheet() {
+  openSheet(`<div class="bsh">Check the work</div><p class="body" style="margin-top:8px">Business 236405 sent these today at 2:14 PM.</p><div class="strip"><img src="${IMG.bag}" alt=""><img src="${IMG.p2}" alt=""></div>
+    <div style="margin-top:18px"><div class="pill" id="match">It matches. Show my code</div><div class="row btn link" id="nr" style="color:var(--mut)">Something's not right</div></div>`);
+  $('nr').onclick = () => toast('Help and corrective work would open here.');
+  $('match').onclick = () => { openSheet(`<div class="bsh">Read this code to the business</div><p class="body" style="margin-top:8px">Only share it if the work matches.</p><div class="code">482 913</div><div class="wait"><span class="spin"></span>Waiting for Business 236405 to enter it…</div>`);
+    setTimeout(() => { closeSheet(); setTimeout(win, 360); }, reduced ? 500 : 2400); };
+}
+function win() { const e = $('edge'), c = $('winCard'), t0 = performance.now();
+  (function f(n) { const t = (n - t0) / 1000, inn = Math.min(1, t / 0.35), out = t > 2.1 ? Math.max(0, (2.6 - t) / 0.5) : 1;
+    e.style.opacity = inn * out; e.style.setProperty('--a', (reduced ? 0 : t * 300) + 'deg'); c.style.opacity = inn * out; c.style.transform = `translateY(${(1 - inn) * 24}px)`;
+    if (t < 2.6) requestAnimationFrame(f); else { e.style.opacity = 0; c.style.opacity = 0; S.done = true; render(false); const u = $('ush'); if (u && !reduced) u.animate([{ transform: 'translateY(6px)' }, { transform: 'none' }], { duration: 400 }); } })(t0); }
+function fit() {
+  framed = innerWidth >= 600; document.body.classList.toggle('framed', framed); const dev = $('device');
+  if (framed) { const h = Math.min(innerHeight - 120, 852 * 1.1); s = h / 852; Hd = 852; insetTop = 47; insetBottom = 34;
+    Object.assign(dev.style, { width: 393 * s + 'px', height: 852 * s + 'px', left: Math.max(340, (innerWidth - 393 * s) / 2) + 'px', top: (innerHeight - 852 * s) / 2 + 'px' }); Object.assign($('chrome').style, { left: '32px', top: '28px' }); $('edge').style.borderRadius = 55 / s + 'px';
+  } else { s = innerWidth / 393; Hd = innerHeight / s; Object.assign(dev.style, { width: '100%', height: '100%', left: 0, top: 0 });
+    const pr = document.createElement('div'); pr.style.cssText = 'position:fixed;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom)'; document.body.append(pr); const r = getComputedStyle(pr);
+    insetTop = parseFloat(r.top) / s || 20; insetBottom = (parseFloat(r.bottom) || 0) / s; pr.remove(); $('edge').style.borderRadius = 0; }
+  Object.assign($('app').style, { height: Hd + 'px', transform: `scale(${s})` }); render(false);
+}
+document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => go(b.dataset.s));
+document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { P.f = b.dataset.f; render(false); });
+$('restart').onclick = () => { Object.assign(S, { paid: false, proof: false, done: false, date: null, slot: null }); closeSheet(); render(true); };
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.getAttribute && e.target.getAttribute('role') === 'button') { e.preventDefault(); e.target.click(); } });
+addEventListener('resize', fit); fit(); render(true); window.__S = S; window.__P = P;
+})();
+</script>
+</body></html>

@@ -156,3 +156,4 @@ Locked items. A builder, critic or judge may not change these. Only Sebastian un
 | App revamp: layout (founder) | Layout X (status band over a dark panel) with the charcoal band. Y and the violet glow are retired | 2026-12-09 |
 | App revamp: data first (founder) | Martin adds the first-job no-fee flag and an "insured" field before checkout work starts | 2026-12-09 |
 | App-2 founder score | 6/10 (down from 7): "we still dont stand out still basic level app not enterprise polish level" | 2026-12-09 |
+| App-3 references | Request copies Apple order tracking, proposal copies Cash App / Revolut detail, task copies Uber tracking; customer photos and an address map are the main visuals (founder pick) | 2026-12-09 |

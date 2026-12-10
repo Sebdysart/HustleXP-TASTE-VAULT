@@ -21,3 +21,5 @@ status: awaiting-founder-score
 **Checks.** A and B at 393×852 and B at 375×667, end to end; no console errors.
 
 Preview: https://claude.ai/artifact/GBDMJGtdZGFuJYFxhMgphS
+
+**Added the same day: C, full dark mode** (founder asked "is there a dark mode version as well?"). The charcoal top plus a dark sheet (#17191C), dark grey fills, a white main button with dark text, and selected options turned white. It leads straight into the dark v6 review and send with no change of look. Contrast: secondary text 7.1:1, placeholder 5.4:1. Checked at 393×852 and 375×667, no console errors.

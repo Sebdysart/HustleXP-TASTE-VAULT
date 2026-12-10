@@ -54,3 +54,32 @@ R("function place(snap) { const g = orbTarget();", "function place(snap) { $('sh
 R("$('status').style.top = Hd * 0.42 + 120 + 'px';", "$('status').style.top = Hd * 0.42 + 100 + 'px';")
 (here / 'proto10.src.html').write_text(s)
 print('ok')
+
+# ---- C: full dark mode (dark top and a dark sheet) ----
+s = (here / 'proto10.src.html').read_text()
+DARK = '''<style id="dark">
+html.vc #sheet, html.vc .pane { --ink: #F5F5F7; --mut: #A4A4AA; --dim: #9C9CA2; --surf: #25282C; --opt: #222529; color: var(--ink); }
+html.vc #sheet { background: #17191C; box-shadow: 0 -12px 40px rgba(0,0,0,0.45); } html.vc #sheet::before { background: #3A3D42; }
+html.vc .field, html.vc .tile, html.vc .box { background: #25282C; } html.vc .opt, html.vc .chip { background: #222529; }
+html.vc .opt .r { box-shadow: inset 0 0 0 1.5px #55585E; } html.vc .chip svg { color: #F5F5F7; }
+html.vc .opt.on, html.vc .chip.on { background: #F5F5F7; color: #111114; } html.vc .opt.on svg, html.vc .chip.on svg { color: #111114; }
+html.vc .opt.on .r { background: #111114; } html.vc .opt.on .r::after { border-color: #fff; }
+html.vc .link { color: #F5F5F7; background: #25282C; }
+html.vc .tile.add { box-shadow: inset 0 0 0 1.5px #3E4146; color: #A4A4AA; }
+html.vc .sug { box-shadow: inset 0 0 0 1px #2E3135; } html.vc .sug svg { stroke: #F5F5F7; }
+html.vc .box.cur { box-shadow: inset 0 0 0 2px #F5F5F7; } html.vc .caret { background: #F5F5F7; }
+html.vc .pill { background: #F5F5F7; color: #111114; } html.vc .pill.off { background: #2A2D31; color: #8E8E94; }
+html.vc .foot b, html.vc .help { color: #F5F5F7; } html.vc .hi { background: #F5F5F7; }
+</style>'''
+def R2(a, b):
+    global s
+    assert a in s, a[:80]; s = s.replace(a, b, 1)
+R2('</head>', DARK + '\n</head>')
+R2('<button data-v="b">B · Light top</button>', '<button data-v="b">B · Light top</button><button data-v="c">C · Dark mode</button>')
+R2('<button data-v="b">B</button></div>', '<button data-v="b">B</button><button data-v="c">C</button></div>')
+R2("let V = /[?&]v=b/.test(location.search) ? 'b' : 'a';", "let V = (location.search.match(/[?&]v=([abc])/) || [0, 'a'])[1];")
+R2("document.documentElement.className = 'v' + v;", "const cl = document.documentElement.classList; cl.remove('va', 'vb', 'vc'); (v === 'c' ? ['va', 'vc'] : ['v' + v]).forEach(c => cl.add(c));")
+R2("if (orb) orb.dark(v === 'a'); }", "if (orb) orb.dark(v !== 'b'); }")
+R2("fx.globalCompositeOperation = V === 'a' ? 'lighter' : 'source-over';", "fx.globalCompositeOperation = V !== 'b' ? 'lighter' : 'source-over';")
+(here / 'proto10.src.html').write_text(s)
+print('dark ok')

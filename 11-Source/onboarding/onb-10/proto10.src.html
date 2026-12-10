@@ -137,16 +137,30 @@ html.va #sheet { box-shadow: 0 -12px 40px rgba(0,0,0,0.35); } html.vb #sheet { b
 #footfx { z-index: 5; } .top { z-index: 7; } #dim { z-index: 8; } #engine { z-index: 9; } #end { z-index: 10; } #segp { z-index: 11; }
 .help { color: #111114; }
 </style>
+<style id="dark">
+html.vc #sheet, html.vc .pane { --ink: #F5F5F7; --mut: #A4A4AA; --dim: #9C9CA2; --surf: #25282C; --opt: #222529; color: var(--ink); }
+html.vc #sheet { background: #17191C; box-shadow: 0 -12px 40px rgba(0,0,0,0.45); } html.vc #sheet::before { background: #3A3D42; }
+html.vc .field, html.vc .tile, html.vc .box { background: #25282C; } html.vc .opt, html.vc .chip { background: #222529; }
+html.vc .opt .r { box-shadow: inset 0 0 0 1.5px #55585E; } html.vc .chip svg { color: #F5F5F7; }
+html.vc .opt.on, html.vc .chip.on { background: #F5F5F7; color: #111114; } html.vc .opt.on svg, html.vc .chip.on svg { color: #111114; }
+html.vc .opt.on .r { background: #111114; } html.vc .opt.on .r::after { border-color: #fff; }
+html.vc .link { color: #F5F5F7; background: #25282C; }
+html.vc .tile.add { box-shadow: inset 0 0 0 1.5px #3E4146; color: #A4A4AA; }
+html.vc .sug { box-shadow: inset 0 0 0 1px #2E3135; } html.vc .sug svg { stroke: #F5F5F7; }
+html.vc .box.cur { box-shadow: inset 0 0 0 2px #F5F5F7; } html.vc .caret { background: #F5F5F7; }
+html.vc .pill { background: #F5F5F7; color: #111114; } html.vc .pill.off { background: #2A2D31; color: #8E8E94; }
+html.vc .foot b, html.vc .help { color: #F5F5F7; } html.vc .hi { background: #F5F5F7; }
+</style>
 </head>
 <body>
 <div id="chrome"><div style="display:flex;align-items:center;gap:10px"><img src="__MARK__" width="22" height="22" alt="">Design preview · Customer onboarding, round Onb-10</div>
   <div style="margin-top:6px;font-weight:500">Businesses, requests and photos are illustrative. <span class="restart" id="restart">Restart</span> · <a href="onb1.html">Onb-1</a></div>
-  <div class="seg" id="seg"><button data-v="a">A · Dark top</button><button data-v="b">B · Light top</button></div></div>
+  <div class="seg" id="seg"><button data-v="a">A · Dark top</button><button data-v="b">B · Light top</button><button data-v="c">C · Dark mode</button></div></div>
 <div id="device"><div id="app">
   <div id="bg"></div>
   <div id="sheet"></div>
   <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
-  <div class="seg" id="segp"><button data-v="a">A</button><button data-v="b">B</button></div>
+  <div class="seg" id="segp"><button data-v="a">A</button><button data-v="b">B</button><button data-v="c">C</button></div>
   <div class="top" id="top"><div class="back" id="back" role="button" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></div><div class="prog" id="prog"><div class="stepl" id="stepl"></div><div class="dash" id="dash"></div></div></div>
   <canvas id="footfx"></canvas>
   <div id="orbWrap"><canvas id="orb" aria-label="The HustleXP helper. Tap it."></canvas></div>
@@ -269,10 +283,10 @@ const TOPH = () => Math.min(210, Hd * 0.26);
 const paneTop = () => topY() + TOPH();
 
 // ---- variant switch (preview only) -----------------------------------------------------------------------------------------
-let V = /[?&]v=b/.test(location.search) ? 'b' : 'a';
+let V = (location.search.match(/[?&]v=([abc])/) || [0, 'a'])[1];
 try { const m = localStorage.getItem('onb7v'); if (m && !/[?&]v=/.test(location.search)) V = m; } catch (e) { /* no storage */ }
-function setV(v) { V = v; document.documentElement.className = 'v' + v; try { localStorage.setItem('onb7v', v); } catch (e) { /* no storage */ }
-  document.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v)); if (orb) orb.dark(v === 'a'); }
+function setV(v) { V = v; const cl = document.documentElement.classList; cl.remove('va', 'vb', 'vc'); (v === 'c' ? ['va', 'vc'] : ['v' + v]).forEach(c => cl.add(c)); try { localStorage.setItem('onb7v', v); } catch (e) { /* no storage */ }
+  document.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v)); if (orb) orb.dark(v !== 'b'); }
 document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => setV(b.dataset.v)));
 
 // ---- the orb: one place per screen, springs between them ------------------------------------------------------------------
@@ -442,7 +456,7 @@ $('verify').addEventListener('click', () => {
 });
 
 // ---- the light (v6 aurora) ------------------------------------------------------------------------------------------------
-function aurora(t, g) { fx.clearRect(0, 0, 393, Hd); if (g <= 0.002) return; fx.globalCompositeOperation = V === 'a' ? 'lighter' : 'source-over';
+function aurora(t, g) { fx.clearRect(0, 0, 393, Hd); if (g <= 0.002) return; fx.globalCompositeOperation = V !== 'b' ? 'lighter' : 'source-over';
   const foot = fx.createRadialGradient(196, Hd + 51, 20, 196, Hd + 51, 200 + 300 * g); foot.addColorStop(0, `rgba(110,90,245,${0.75 * g})`); foot.addColorStop(0.45, `rgba(84,64,220,${0.32 * g})`); foot.addColorStop(1, 'rgba(84,64,220,0)');
   fx.fillStyle = foot; fx.fillRect(0, 0, 393, Hd);
   for (const [x, c] of [[0, '96,120,255'], [393, '168,120,255']]) { const cg = fx.createRadialGradient(x, Hd, 0, x, Hd, 220 + 120 * g); cg.addColorStop(0, `rgba(${c},${0.8 * g})`); cg.addColorStop(1, `rgba(${c},0)`); fx.fillStyle = cg; fx.fillRect(0, 0, 393, Hd); }

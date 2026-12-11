@@ -171,3 +171,4 @@ Locked items. A builder, critic or judge may not change these. Only Sebastian un
 | App lists (founder) | Keep the open receipt rows (no filled boxes) for facts and the price breakdown | 2026-12-10 |
 | App-7 founder score | 7/10 | 2026-12-10 |
 | App-8 picks (founder) | Build the custom icon set; design-system spec not yet; founder has background black-texture screens to review | 2026-12-10 |
+| App texture unlock (founder) | "yes build it": the three-blacks depth system (lit canvas, raised tiles, sunk wells), violet-tinted, light from the upper left. Lifts Brand-from-the-Mark's flat-fill rule for the app only, limited to one canvas light + tile rims; no 3D clay icons | 2026-12-10 |

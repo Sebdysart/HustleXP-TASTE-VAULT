@@ -174,3 +174,4 @@ Locked items. A builder, critic or judge may not change these. Only Sebastian un
 | App texture unlock (founder) | "yes build it": the three-blacks depth system (lit canvas, raised tiles, sunk wells), violet-tinted, light from the upper left. Lifts Brand-from-the-Mark's flat-fill rule for the app only, limited to one canvas light + tile rims; no 3D clay icons | 2026-12-10 |
 | App-9 founder/Martin review | Martin: "too old, doesnt feel futuristic, modern". Texture tiles and grain read dated | 2026-12-10 |
 | App-10 glass pass (proposed) | Liquid Glass direction: flat Night content layer, floating glass controls, one glass action bar, scroll-edge blur, sheets morph out of the pressed control. References: Apple Liquid Glass gallery, Maps/Find My, Wallet | 2026-12-10 |
+| App-10 founder score | 7.5/10 on "modern futuristic vibes" ("better"). Glass direction holds | 2026-12-10 |

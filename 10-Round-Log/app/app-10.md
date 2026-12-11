@@ -26,3 +26,5 @@
 **Open for Martin:** whether our Expo version can render native glass, or whether production fakes it with blur.
 
 **Checks:** request, proposal, the date morph mid-frame, the pay morph mid-frame, task, proof sheet and a scrolled request at 393×852; no console errors.
+
+**Founder review:** 7.5/10, "better" on modern/futuristic.

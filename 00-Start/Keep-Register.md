@@ -167,3 +167,6 @@ Locked items. A builder, critic or judge may not change these. Only Sebastian un
 | App-6 motion language (proposed) | From the pay moment: blur-in entrances, breathing point of light for live states (tracker, map pin), counting amounts with grey cents, drawn fee strike, developing proof photos, and completion as the same contained sequence in the code sheet, then the iridescent edge | 2026-12-10 |
 | Canvas unlock (founder) | "the black on the screens and input and clear price input boxes need to be changed": the pure-black canvas (light rule) and dark-only are unlocked for App-7. Layout stays ("the layout seems good"). Options built: Light (default), Night #13111A, App-6 black | 2026-12-10 |
 | App-7 open lists (proposed) | Facts and the price breakdown as open receipt rows with hairlines, no filled boxes; Total under a 1.5px rule | 2026-12-10 |
+| App canvas (founder) | Night: lifted violet-night #13111A, sheets #1C1A25. Replaces pure black app-wide; Light and App-6 black declined. The white pay panel stays the one white surface | 2026-12-10 |
+| App lists (founder) | Keep the open receipt rows (no filled boxes) for facts and the price breakdown | 2026-12-10 |
+| App-7 founder score | 7/10 | 2026-12-10 |

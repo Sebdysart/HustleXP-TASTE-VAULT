@@ -8,7 +8,8 @@ R('Design preview · Core screens, round App-6', 'Design preview · Core screens
 R('<a href="app5.html">App-5</a> ·', '<a href="app6.html">App-6</a> · <a href="app5.html">App-5</a> ·')
 R('<div class="segl">Look</div><div class="sw"><button data-g="on">HustleXP</button><button data-g="off">App-3 (Uber look)</button></div>',
   '<div class="segl">Canvas</div><div class="sw"><button data-c="light">Light</button><button data-c="night">Night</button><button data-c="app6">App-6 black</button></div>')
-R("const P = { s: q.get('s') || 'request', g: q.get('g') || 'on' }", "const P = { s: q.get('s') || 'request', g: 'on', c: q.get('c') || 'light' }")
+R("const P = { s: q.get('s') || 'request', g: q.get('g') || 'on' }", "const P = { s: q.get('s') || 'request', g: 'on', c: q.get('c') || 'night' }")
+R("<button data-c=\"light\">Light</button><button data-c=\"night\">Night</button>", "<button data-c=\"night\">Night</button><button data-c=\"light\">Light</button>")
 R("document.documentElement.classList.toggle('sig', P.g === 'on');",
   "document.documentElement.classList.toggle('sig', P.g === 'on'); const H = document.documentElement.classList; H.toggle('light', P.c === 'light'); H.toggle('night', P.c === 'night'); H.toggle('open', P.c !== 'app6');")
 R("document.querySelectorAll('[data-g]').forEach(b => b.classList.toggle('on', b.dataset.g === P.g));", "document.querySelectorAll('[data-c]').forEach(b => b.classList.toggle('on', b.dataset.c === P.c));")

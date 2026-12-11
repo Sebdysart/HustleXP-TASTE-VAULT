@@ -26,3 +26,5 @@
 **Fix:** the blue focus ring on Back after a tap. Focus now shows only for keyboard, as a lavender ring.
 
 **Checks:** request, proposal, date, pay, paid, task, code and complete on Light and Night at 393×852, no console errors.
+
+**Founder review:** 7/10. Canvas: Night. Open rows: keep. Night is now the default in the preview.

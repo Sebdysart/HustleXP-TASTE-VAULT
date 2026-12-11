@@ -170,3 +170,4 @@ Locked items. A builder, critic or judge may not change these. Only Sebastian un
 | App canvas (founder) | Night: lifted violet-night #13111A, sheets #1C1A25. Replaces pure black app-wide; Light and App-6 black declined. The white pay panel stays the one white surface | 2026-12-10 |
 | App lists (founder) | Keep the open receipt rows (no filled boxes) for facts and the price breakdown | 2026-12-10 |
 | App-7 founder score | 7/10 | 2026-12-10 |
+| App-8 picks (founder) | Build the custom icon set; design-system spec not yet; founder has background black-texture screens to review | 2026-12-10 |

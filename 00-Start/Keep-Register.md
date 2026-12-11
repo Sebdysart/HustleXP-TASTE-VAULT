@@ -175,3 +175,4 @@ Locked items. A builder, critic or judge may not change these. Only Sebastian un
 | App-9 founder/Martin review | Martin: "too old, doesnt feel futuristic, modern". Texture tiles and grain read dated | 2026-12-10 |
 | App-10 glass pass (proposed) | Liquid Glass direction: flat Night content layer, floating glass controls, one glass action bar, scroll-edge blur, sheets morph out of the pressed control. References: Apple Liquid Glass gallery, Maps/Find My, Wallet | 2026-12-10 |
 | App-10 founder score | 7.5/10 on "modern futuristic vibes" ("better"). Glass direction holds | 2026-12-10 |
+| App-11 additions (founder: "execute all of it") | Live Activity + Dynamic Island, tilted 3D map with light trail, Geist Mono for data only, reactive glass, live shimmer on the map chip. ETA/on-the-way needs business location data (Martin) | 2026-12-10 |

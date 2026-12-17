@@ -199,3 +199,4 @@ Locked items. A builder, critic or judge may not change these. Only Sebastian un
 | Plumbing, Electrical, Auto help | Show as "Coming soon" on /get-help (live lists them as available; Dec 9 note said not offered) | gh-1 review |
 | gh-2 accepted suggestions | Services above How it works on phone; Enter sends (Shift+Enter new line); QR code for Text a photo on desktop. Declined: character on composer | gh-1 review |
 | Open for gh-2 | Hero + composer, How it works + trust, FAQ + footer (not locked) | gh-1 review |
+| gh-2 built (2026-12-16) | Same preview link; judge pass applied; three tile photos are placeholders until the founder generates them (08-Assets/get-help-tile-photos.md). Waiting on founder score | 2026-12-16 |

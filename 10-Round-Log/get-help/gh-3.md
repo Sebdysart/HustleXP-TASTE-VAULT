@@ -32,3 +32,22 @@ The rest of the page stays dark (#0C0914 canvas). A switch sits at the bottom: H
 ## Still to come
 - The photo prompts drop to two: Renovation and Electrical. Auto is Coming soon and keeps its placeholder until the founder decides. Painting is solved by his painter photo.
 - A blind judge pass on gh-3 is running. Its brief is `brief-judge-3.md`.
+
+## Blind judge (gh-3)
+- **Overall gap:** −0.5 on desktop and phone (gh-2 was −0.8 and −0.4). gh-3 beats the live page by 2 to 4.5 points in every section.
+- **Violet hero vs dark:** violet is clearly stronger, by 1 point on desktop and 1.5 on phone. The judge recommends keeping violet and retiring the dark variant.
+- **Welcoming?** "Not yet, but close in the first screen": the page drops back to near-black below the hero.
+
+### Applied
+- Send is now a solid ink pill, never shown as disabled. Sending an empty box shows a prompt to describe the job.
+- The surfaces below the hero are warmer: canvas #0F0B18, band #191128, fragments #221A33, support card #1D1830.
+- The tile scrim is stronger at the top left, where the titles sit, so they read over busy photos.
+- On phone, each step's number and title now sit above its own card, with 32 px between steps.
+- Content bug: the "Fix a faucet" chip offered plumbing, which is Coming soon. It's now "Rake leaves", which fills "Rake and bag the leaves in my backyard" (Onb-3 string).
+
+### Not applied (locks)
+- Tile titles at the bottom left: the tile layout is locked.
+- A service strip overlapping the hero edge: a new section.
+- Moving the Coming soon pills.
+
+All three go to the founder as suggestions.

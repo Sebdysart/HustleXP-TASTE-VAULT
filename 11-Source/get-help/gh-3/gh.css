@@ -468,3 +468,17 @@ html.gh.fd { scrollbar-gutter: auto; }
 .fd.hv .nav:not(.is-solid) .nav-cta:hover > span { background: #f1eaff; }
 @media (min-width: 1200px) { .fd .gh-sig-l { top: 300px; } .fd .gh-sig-r { top: 330px; } }
 @media (min-width: 1200px) { .fd:not(.hv) .gh-top { padding-bottom: 140px; } }
+
+/* gh-3 judge pass */
+.fd { --fd-canvas: #0f0b18; --fd-band: #191128; }
+.fd.hv .gx-send { background: #18122b; color: #ffffff; cursor: pointer; }
+.fd.hv .gx-send:hover { background: #2a2140; }
+.fd .gh-frag { background: #221a33; }
+.fd .help.card { background: #1d1830; }
+.fd .gs::before { background: linear-gradient(90deg, rgba(12, 8, 20, 0.86) 0%, rgba(12, 8, 20, 0.5) 38%, rgba(12, 8, 20, 0) 70%), linear-gradient(180deg, rgba(12, 8, 20, 0.55) 0%, rgba(12, 8, 20, 0) 40%), linear-gradient(0deg, rgba(12, 8, 20, 0.45) 0%, rgba(12, 8, 20, 0) 35%); }
+.fd .gh-frag:has(> .fr-row:only-child) { align-items: flex-start; }
+@media (max-width: 959px) {
+  .fd .gh-steps { gap: 32px; }
+  .fd .gh-step { flex-direction: column-reverse; }
+  .fd .gh-step .title { margin: 0 4px 10px; }
+}

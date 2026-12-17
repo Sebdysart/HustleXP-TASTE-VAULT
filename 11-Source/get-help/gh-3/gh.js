@@ -132,7 +132,7 @@
   var photos = [];
   var PH = text.getAttribute('placeholder');
   function grow() { text.style.height = 'auto'; text.style.height = Math.min(text.scrollHeight, 260) + 'px'; }
-  function syncSend() { var on = text.value.trim().length > 0; form.classList.toggle('used', on || photos.length > 0); send.classList.toggle('on', on); send.setAttribute('aria-disabled', on ? 'false' : 'true'); }
+  function syncSend() { var on = text.value.trim().length > 0; form.classList.toggle('used', on || photos.length > 0); send.classList.toggle('on', on); }
   text.addEventListener('input', function () { grow(); syncSend(); syncChips(); status.textContent = ''; });
   function renderAttached() {
     var tags = CATS.filter(function (c) { return chosen[c.k] && chosen[c.k].length; }).map(function (c) {

@@ -200,3 +200,7 @@ Locked items. A builder, critic or judge may not change these. Only Sebastian un
 | gh-2 accepted suggestions | Services above How it works on phone; Enter sends (Shift+Enter new line); QR code for Text a photo on desktop. Declined: character on composer | gh-1 review |
 | Open for gh-2 | Hero + composer, How it works + trust, FAQ + footer (not locked) | gh-1 review |
 | gh-2 built (2026-12-16) | Same preview link; judge pass applied; three tile photos are placeholders until the founder generates them (08-Assets/get-help-tile-photos.md). Waiting on founder score | 2026-12-16 |
+| gh-2 score | Founder **6/10** (2026-12-16): "like the direction were going going but doesn't look as welcoming and friendly as this light mode" (the light-mode reference he meant did not come through; asked) | 2026-12-16 |
+| gh-2 locks | Hero + composer, How it works (+ trust, but see below), FAQ, text-a-photo footer + QR **locked as Keep** (structure and copy), on top of tiles + picker | gh-2 review |
+| gh-3 accepted suggestions | Hero signature moment (one framed generated photo/clip with the composer); one-line tile captions on desktop (unlocks tile copy only); regenerate the Painting photo (4th prompt); cut the trust row (accepted suggestion overrides the How it works + trust lock for that row only) | gh-2 review |
+| Theme question (open) | Light mode vs the locked dark theme (Round D) for /get-help: waiting on his reference and scope | gh-2 review |

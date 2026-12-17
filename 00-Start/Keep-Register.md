@@ -183,3 +183,13 @@ Locked items. A builder, critic or judge may not change these. Only Sebastian un
 | App-16 reference pass (founder: "execute until we match refrence caliber") | Apple Pay-style pay sheet (no dev note, holds-payment line), Resy-style day tiles + window chip, Wallet-style hero on request (Delete → More + confirm), Thumbtack-style business tile + credential badges, street-level map | 2026-12-10 |
 | App-17 second reference pass (founder: "yep execute") | "You're booked" screen after paying; date said once on scheduled task; calm review status card (no fake price, no dead button); request what-happens-next + photo tip; PIN-box code naming the business; quieter map | 2026-12-10 |
 | App design archived (founder: "save it and archive this design") | App-17 frozen as the archived app design in `12-Archive/app-design-2026-12-16/`. New rounds start from 11-Source/app/app-17 | 2026-12-16 |
+
+## /get-help revamp
+| Item | Decision | Since |
+|---|---|---|
+| gh-1 scope (founder form) | All six fixes: hero, composer, steps + trust in the dead band, service tiles, text-a-photo + footer, service picker tiles | 2026-12-16 |
+| gh-1 headline | Keep "What can we help you with?" | 2026-12-16 |
+| gh-1 extras | Accepted: photo button in the composer, short FAQ, service area chips. Declined: live request card | 2026-12-16 |
+| gh-1 fee lines | Both allowed on /get-help: the 7.5% HustleXP platform fee (FAQ) and "No HustleXP platform fee on your first job." | 2026-12-16 |
+| gh-1 references | v0 / Perplexity (composer as hero), Thumbtack (how it works), Apple Get Support (service tiles), Airbnb amenities (picker) | 2026-12-16 |
+| gh-1 built (2026-12-16) | Preview https://claude.ai/artifact/YachaYUDaKmtRaXRqTF5gY; critic + blind judge applied (round log `10-Round-Log/get-help/gh-1.md`). Waiting on founder score | 2026-12-16 |

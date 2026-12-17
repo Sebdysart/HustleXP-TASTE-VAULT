@@ -193,3 +193,9 @@ Locked items. A builder, critic or judge may not change these. Only Sebastian un
 | gh-1 fee lines | Both allowed on /get-help: the 7.5% HustleXP platform fee (FAQ) and "No HustleXP platform fee on your first job." | 2026-12-16 |
 | gh-1 references | v0 / Perplexity (composer as hero), Thumbtack (how it works), Apple Get Support (service tiles), Airbnb amenities (picker) | 2026-12-16 |
 | gh-1 built (2026-12-16) | Preview https://claude.ai/artifact/YachaYUDaKmtRaXRqTF5gY; critic + blind judge applied (round log `10-Round-Log/get-help/gh-1.md`). Waiting on founder score | 2026-12-16 |
+| gh-1 score | Founder **5/10** (2026-12-16). No note yet on why (asked in the gh-2 form) | 2026-12-16 |
+| Service tiles + picker | **Locked as Keep** (layout, picker, states) | gh-1 review |
+| Tile imagery (unlock) | Founder: "use the AI generated images instead of animated characters" on /get-help. Unlocks the 3D-character lock for /get-help tiles only; landing unchanged unless he says so | gh-1 review |
+| Plumbing, Electrical, Auto help | Show as "Coming soon" on /get-help (live lists them as available; Dec 9 note said not offered) | gh-1 review |
+| gh-2 accepted suggestions | Services above How it works on phone; Enter sends (Shift+Enter new line); QR code for Text a photo on desktop. Declined: character on composer | gh-1 review |
+| Open for gh-2 | Hero + composer, How it works + trust, FAQ + footer (not locked) | gh-1 review |

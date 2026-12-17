@@ -5,7 +5,9 @@ tags: [hustlexp, assets, get-help]
 status: active
 ---
 
-# /get-help service tile photos: three prompts
+# /get-help service tile photos: prompts
+
+> **Update gh-3 (2026-12-16):** Painting, Cleaning and Handyman now use the founder's own dusk photos from his bold violet preview. Still needed: **Renovation** and **Electrical** (and Auto, which is Coming soon). Match the founder's dusk look rather than overcast daylight: blue-hour exterior light, warm interior light, a dark left third.
 
 The founder asked for AI-generated photos instead of the 3D characters on /get-help (gh-1 review). Six tiles already have approved photos. Three have none: Renovation, Auto help and Electrical. In gh-2 they show placeholder photos:
 - **Renovation:** the fence still.
